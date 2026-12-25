@@ -2,6 +2,7 @@
 
 Small browser games. No build step: open `play/index.html` in any folder.
 
+- [The Dog and the Tablecloth](https://sean-prototypes.pages.dev/dog-and-tablecloth/): He can't reach the roast, but he can reach the tablecloth. Pull it so the food comes and the glasses stay. Eleven tables and an ending.
 - [Home Time](https://sean-prototypes.pages.dev/home-time/): Lead a line of skating children, swing it like a whip, and let the last ones slide home. Five evenings.
 - [Where They Fall](https://sean-prototypes.pages.dev/where-they-fall/): Tower defense where the land is made of what you kill. Bodies pile into ridges, ridges bend the road, and towers stand on ridges.
 - [Dolls of Everyone](https://sean-prototypes.pages.dev/dolls-of-everyone/): Carry a doll of Dad and he walks when you walk. Get everyone home to their own mat. Thirteen levels.
