@@ -25,8 +25,6 @@ function owned(o) {
   if (o.kind === 'tower') { const n = s.towers.filter(t => t.type === o.type).length; return n ? 'You have ' + n : 'You have none'; }
   return o.kind === 'up' ? 'Fits ' + s.towers.filter(t => G.canUse(s, o, t.c)).length + ' of ' + s.towers.length + (s.towers.length === 1 ? ' tower' : ' towers') : '';
 }
-/* the same for the card screen, in one short line, until that creature has been sent once */
-const NEWFOE = { boulder: 'Boulders dig fast. One body makes a ridge.', slime: 'Slimes are fast and leave a slowing slick.', giant: 'A giant puts out 4 lamps if it gets in.', moth: 'Moths fly over ridges.', seed: 'Seeds keep growing where they fall.', mole: 'Moles go under ridges.' };
 /* what is in the next wave, in words, and which creatures a tower hits harder */
 const MANY = { pebble: 'pebbles', boulder: 'boulders', slime: 'slimes', moth: 'moths', seed: 'seeds', mole: 'moles', giant: 'giants' }, coming = () => { const n = {}; for (const [k, m] of G.waveDef(s.wave + 1)) n[k] = (n[k] || 0) + m; return n; }, nOf = (k, n) => n + ' ' + (n === 1 ? MANY[k].slice(0, -1) : MANY[k]);
 const prey = type => Object.keys(G.PREY).filter(k => G.PREY[k] === type), twice = list => ({ 2: 'Double', 3: 'Triple' }[G.T.prey] || G.T.prey + ' times') + ' damage to ' + list.join(' and ');
@@ -57,7 +55,7 @@ const KI = { pause: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h
 const PIC = {}; const pic = k => PIC[k] ? '<img alt="" src="' + PIC[k] + '">' : ICON[k] || '<svg viewBox="0 0 48 48"></svg>';
 
 let s, mode = 'title', paused = false, speed = 1, acc = 0, prev = 0, armed = -1, sel = 0, drag = null, saw = {}, sayLock = 0, dragged = false, moved = 0, best = store.get().best || 0;
-let rush = 0, builtAt = -1e9, pickedAt = -1e9, aimedAt = -1e9, sentAt = -1e9, met = false, fell = null, relit = false, teach = null, missT = 0; const marks = new Map(); V.markAt = marks; V.state = () => s; S.mute(!!store.get().mute);
+let rush = 0, builtAt = -1e9, pickedAt = -1e9, sentAt = -1e9, met = false, fell = null, relit = false, teach = null, missT = 0; const marks = new Map(); V.markAt = marks; V.state = () => s; S.mute(!!store.get().mute);
 const fresh = seed => { const first = !store.get().runs; s = G.create(seed === undefined ? (Math.random() * 1e9) | 0 : seed, { first: first ? 1 : 0 }); };
 const urlSeed = (/seed=(\d+)/.exec(location.hash) || [])[1];
 
@@ -112,7 +110,7 @@ function top() {
 function owed() { const can = i => { const it = s.hand[i]; if (!it || it.kind !== 'tower') return false; for (let c = 0; c < G.N; c++) if (G.canUse(s, it, c)) return true; return false; }; if (can(armed)) return armed; for (let i = s.hand.length; i--;) if (can(i)) return i; return -1; }
 function dock() {
   const play = mode === 'play', ready = play && s.phase === 'ready', over = play && (s.phase === 'won' || s.phase === 'lost'); const wants = ready ? owed() : -1; $('dock').hidden = play && (s.phase === 'cards' || over); $('cards').hidden = !(play && s.phase === 'cards'); $('say').hidden = !play || over || s.phase === 'cards'; $('end').hidden = !over;
-  if (!V.reach) $('go').style.minWidth = ''; $('go').hidden = !(mode === 'title' || ready); $('go').textContent = mode === 'title' ? 'Start' : V.reach ? 'Build here' : wants >= 0 ? 'Place your ' + NAME[s.hand[wants].type] : s.wave === 0 ? 'Let them come' : 'Send wave ' + (s.wave + 1); $('skip').hidden = wants < 0; const sv = store.get().run; $('alt').hidden = !(mode === 'title' && sv); if (sv) $('alt').textContent = 'Carry on, wave ' + (sv.wave + 1);
+  $('go').hidden = !(mode === 'title' || ready); $('go').textContent = mode === 'title' ? 'Start' : V.reach ? 'Build here' : wants >= 0 ? 'Place your ' + NAME[s.hand[wants].type] : s.wave === 0 ? 'Let them come' : 'Send wave ' + (s.wave + 1); $('skip').hidden = wants < 0; const sv = store.get().run; $('alt').hidden = !(mode === 'title' && sv); if (sv) $('alt').textContent = 'Carry on, wave ' + (sv.wave + (sv.phase === 'ready' ? 1 : 0));
   if (ready) { const sum = {}; G.waveDef(s.wave + 1).forEach(g => sum[g[0]] = (sum[g[0]] || 0) + g[1]); $('next').innerHTML = Object.keys(sum).map(k => '<span>' + pic(k) + sum[k] + '</span>').join(''); $('next').setAttribute('aria-label', 'Next: ' + Object.keys(sum).map(k => sum[k] + ' ' + k).join(', ')); } else $('next').innerHTML = '';
   $('hand').innerHTML = ''; if (play && !over && s.phase !== 'cards') s.hand.forEach((it, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = pic(it.type) + NAME[it.type]; b.setAttribute('aria-pressed', i === armed); b.onclick = () => { S.wake(); S.tap(); arm(armed === i ? -1 : i); }; $('hand').append(b); });
   top(); hint();
@@ -125,12 +123,6 @@ function look(c, mouse) {
 /* a finger that misses still shows the nearest ridge; building there takes a tap on the ridge itself */
 const NEAR = 1.15, WIDE = 2.4;
 function siteNear(x, y, far) { let b = -1, bd = far || NEAR; for (const q of V.sites || []) { const p = V.project(G.X(q), G.Y(q)), k = Math.hypot(p[0] - x, p[1] - y) / V.cellPx(); if (k < bd) { bd = k; b = q; } } return b; }
-/* the ridge the main button offers: the most road within the flag's reach (a drum: the most towers in its circle), not on a ridge the road digs through; ties go to the ridge nearest the road */
-function bestSite() {
-  const it = s.hand[armed], road = G.roadOf(s), far = (a, b) => Math.hypot(G.X(a) - G.X(b), G.Y(a) - G.Y(b)); let b = -1, bv = -1e9;
-  for (const c of V.sites || []) { const t = { type: it.type, c, up: {} }, R = G.reachOf(s, t); let v = road.filter(r => far(r, c) <= R).length - Math.min(...road.map(r => far(r, c))) / 100; if (it.type === 'drum') v += 100 * s.towers.filter(q => q.type !== 'drum' && far(q.c, c) <= G.radiusOf(t)).length; if (road.includes(c)) v -= 1000; if (v > bv) { bv = v; b = c; } }
-  return b;
-}
 function build(c) { const it = s.hand[armed]; if (!G.use(s, armed, c)) return false; const t = it.kind === 'tower' ? s.towers[s.towers.length - 1] : null; arm(-1); drain(); if (t) { if (s.phase === 'ready') newest = { id: t.id, wave: s.wave, killed: s.stat.killed }; sel = V.sel = t.id; apart(t, s); builtAt = performance.now(); } save(); if (t && !saw['flag-' + t.type]) { saw['flag-' + t.type] = 1; store.set({ saw }); say(FLAG[t.type], 5000); later(5100); } return true; }
 function arm(i) { armed = i; const it = s.hand[i]; V.sites = V.reach = null; if (it) { V.sites = []; for (let c = 0; c < G.N; c++) if (G.canUse(s, it, c) && (it.kind !== 'land' || s.heft[c] || it.type === 'cairn' && G.Y(c) > 0 && G.roadOf(s).includes(c))) V.sites.push(c); sel = V.sel = 0; } dock(); }
 /* one line on why lamps went out, from the engine's count of the wave */
@@ -152,28 +144,25 @@ let newest = null;
 function newDid() { const q = newest, t = q && q.wave === s.wave - 1 && s.towers.find(t => t.id === q.id); newest = null; return t && t.kills ? ' Your new ' + NAME[t.type].toLowerCase() + ' killed ' + t.kills + ' of ' + (s.stat.killed - q.killed) + '.' : ''; }
 /* a tap meant for a button that stood here a moment ago must not take a card: for half a second, while they fade in, cards can't be pressed */
 let waitCards = 0;
-function deal() { back = copy();
+function deal() {
   $('deal').classList.add('wait'); clearTimeout(waitCards); waitCards = setTimeout(() => $('deal').classList.remove('wait'), 500);
-  $('deal').innerHTML = ''; $('why').textContent = fell ? 'They dug out your ' + NAME[fell].toLowerCase() + '. It fell with the ridge.' : s.lostHere ? (s.lostHere === 1 ? 'One lamp went out.' : s.lostHere + ' lamps went out.') + (whyOut() || ' Let nothing in and one is lit again.') : relit ? 'Nothing got in, so a lamp is lit again.' : 'Nothing got in.'; if (s.wave > 15) $('why').textContent = ''; $('why').textContent = ($('why').textContent + (giantDid() || (s.lostHere ? '' : newDid()))).trim(); $('soon').textContent = 'Next: ' + Object.entries(coming()).map(([k, n]) => nOf(k, n)).join(', ') + '.'; $('newfoe').textContent = NEWFOE[Object.keys(coming()).find(k => NEWFOE[k] && !saw[k])] || '';
+  $('deal').innerHTML = ''; $('why').textContent = fell ? 'They dug out your ' + NAME[fell].toLowerCase() + '. It fell with the ridge.' : s.lostHere ? (s.lostHere === 1 ? 'One lamp went out.' : s.lostHere + ' lamps went out.') + (whyOut() || ' Let nothing in and one is lit again.') : relit ? 'Nothing got in, so a lamp is lit again.' : 'Nothing got in.'; if (s.wave > 15) $('why').textContent = ''; $('why').textContent = ($('why').textContent + (giantDid() || (s.lostHere ? '' : newDid()))).trim(); $('soon').textContent = 'Next: ' + Object.entries(coming()).map(([k, n]) => nOf(k, n)).join(', ') + '.';
   s.offer.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; const F = facts(o), own = owned(o);
     b.innerHTML = '<span class="pic">' + pic(o.type) + '<small>' + (KIND[o.type] || KIND[o.kind]) + '</small></span><span class="nm"><b>' + NAME[o.type] + '</b><small>' + own + '</small></span><span class="tx">' + textOf(o) + beats(o) + '</span><span class="fx">' + F.map(f => '<span' + (f[1] === 'same' || f[1] === 'none' ? ' class="no"' : '') + '><small>' + f[0] + '</small>' + f[1] + '</span>').join('') + '</span>';
     b.setAttribute('aria-label', (KIND[o.type] || KIND[o.kind]) + ': ' + NAME[o.type] + '. ' + (textOf(o) + beats(o)).replace(/<[^>]*>/g, '') + ' ' + F.map(f => f[0] + ' ' + f[1]).join(', ') + '.' + (own ? ' ' + own + '.' : '')); b.onclick = () => pick(i); $('deal').append(b); });
 }
 function pick(i) { if (s.phase !== 'cards' || !G.choose(s, i)) return; pickedAt = performance.now(); S.wake(); S.tap(); const it = s.hand[s.hand.length - 1]; if (it.type === 'lamp') { G.use(s, s.hand.length - 1, 0); drain(); arm(-1); } else arm(s.hand.length - 1); save(); }
-/* the run as it stood at the last cards. Most lost runs go from ten lamps to none in one wave, so that wave can be played again with another card */
-let back = null; const copy = () => JSON.parse(JSON.stringify(Object.assign({}, s, { ev: [], f: 0, fu: 0, rd: 0 })));
-function replay() { S.wake(); S.tap(); const n = back.wave + 1; begin(JSON.parse(JSON.stringify(back))); save(); if (s.phase === 'cards') $('why').textContent = 'Back before wave ' + n + '. Try another card, or other flags.'; }
 function finish() {
-  const won = s.phase === 'won'; if (s.wave > best) { best = s.wave; store.set({ best }); } if (won) back = null; store.set({ run: back }); const n = s.stat.killed; let ridges = 0; for (let c = 0; c < G.N; c++) if (!s.rock[c] && s.heft[c] >= G.RIDGE) ridges++;
+  const won = s.phase === 'won'; if (s.wave > best) { best = s.wave; store.set({ best }); } store.set({ run: null }); const n = s.stat.killed; let ridges = 0; for (let c = 0; c < G.N; c++) if (!s.rock[c] && s.heft[c] >= G.RIDGE) ridges++;
   $('endh').textContent = won ? 'You held till morning' : 'The house is dark'; $('endp').textContent = won ? n + ' of them are part of the hill now. ' + s.lit + (s.lit === 1 ? ' window' : ' windows') + ' still lit.' : 'You held until wave ' + s.wave + '.' + (whyOut() || ' ' + n + ' fell, and ' + (ridges === 1 ? 'one ridge stands.' : ridges + ' ridges stand.'));
-  $('enda').innerHTML = ''; const add = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; $('enda').append(b); }; if (won) { add('Keep going', () => { V.day = .25; V.dayGoal = .25; G.keepGoing(s); drain(); deal(); arm(-1); }); add('New field', again); } else if (back) { add('Replay wave ' + (back.wave + 1), replay); add('Start over', again); } else add('Try again', again); dock();
+  $('enda').innerHTML = ''; const add = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; $('enda').append(b); }; if (won) { add('Keep going', () => { V.day = .25; V.dayGoal = .25; G.keepGoing(s); drain(); deal(); arm(-1); }); add('New field', again); } else add('Try again', again); dock();
 }
-function save() { if (mode === 'play' && (s.phase === 'ready' || s.phase === 'cards') && s.wave) store.set({ run: copy(), runs: 1 }); }
+function save() { if (mode === 'play' && (s.phase === 'ready' || s.phase === 'cards') && s.wave) store.set({ run: JSON.parse(JSON.stringify(Object.assign({}, s, { ev: [], f: 0, fu: 0, rd: 0 }))), runs: 1 }); }
 
 /* ---- starting ---- */
-function begin(from) { mode = 'play'; newest = null; fell = null; relit = false; back = null; giants = slowFor = 0; made = []; before = null; teach = null; paused = false; armed = -1; sel = V.sel = s.towers[0] ? s.towers[0].id : 0; V.sites = null; acc = 0; saw = store.get().saw || {}; if (from) { s = from; G.refresh(s); s.ev = []; marks.clear(); V.newGround(s); back = copy(); if (s.phase === 'cards') deal(); } V.roadVer = -1; V.touchLamps(); setDay(true); arm(-1); if (s.towers[0] && !from) sel = V.sel = s.towers[0].id; }
-function again() { S.wake(); S.tap(); store.set({ runs: 1, run: null }); fresh(urlSeed === undefined ? undefined : +urlSeed); V.title = 0; marks.clear(); V.newGround(s); V.day = 0; begin(); }
-$('go').onclick = () => { S.wake(); S.tap(); if (mode === 'title') return begin(); if (s.phase !== 'ready' || performance.now() - builtAt < 600) return; if (V.reach) { if (performance.now() - aimedAt > 350) build(V.reach.c); return; } const w = owed(); if (w >= 0) { if (armed !== w) arm(w); V.nudge = V.time; aimedAt = performance.now(); $('go').style.minWidth = $('go').offsetWidth + 'px'; /* so a second tap in the same place can't land on the button beside it */ look(bestSite(), mousey); return; } send(); };
+function begin(from) { mode = 'play'; newest = null; giants = slowFor = 0; made = []; before = null; teach = null; paused = false; armed = -1; sel = V.sel = s.towers[0] ? s.towers[0].id : 0; V.sites = null; acc = 0; saw = store.get().saw || {}; if (from) { s = from; G.refresh(s); s.ev = []; marks.clear(); V.newGround(s); if (s.phase === 'cards') deal(); } V.roadVer = -1; V.touchLamps(); setDay(true); arm(-1); if (s.towers[0] && !from) sel = V.sel = s.towers[0].id; }
+function again() { S.wake(); S.tap(); store.set({ runs: 1 }); fresh(urlSeed === undefined ? undefined : +urlSeed); V.title = 0; marks.clear(); V.newGround(s); V.day = 0; begin(); }
+$('go').onclick = () => { S.wake(); S.tap(); if (mode === 'title') return begin(); if (s.phase !== 'ready' || performance.now() - builtAt < 600) return; if (V.reach) { build(V.reach.c); return; } const w = owed(); if (w >= 0) { if (armed !== w) arm(w); V.nudge = V.time; return; } send(); };
 $('skip').onclick = () => { if (mode !== 'play' || s.phase !== 'ready' || performance.now() - Math.max(builtAt, pickedAt) < 600) return; S.wake(); S.tap(); send(); };
 function send() { if (armed >= 0) arm(-1); G.waveDef(s.wave + 1).forEach(g => { if (MEET[g[0]]) saw[g[0]] = 1; }); if (G.roadOf(s).some(c => s.heft[c] >= G.RIDGE && !s.rock[c])) saw.warned = 1; store.set({ saw }); if (G.start(s)) { V.ghost = null; drain(); dock(); } }
 $('free').onclick = () => { S.wake(); S.tap(); for (const o of plan()) G.moveMark(s, o.t.id, o.x, o.y); if (!saw.freed) { saw.freed = 1; store.set({ saw }); hint(); } dragged = true; save(); };

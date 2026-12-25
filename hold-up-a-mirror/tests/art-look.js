@@ -1,0 +1,23 @@
+// node art-look.js out : every figure in every state, turned ones, and every ground with its things, from ./play/art.js
+const P=require('puppeteer-core'),fs=require('fs');(async()=>{const O=process.argv[2]+'/',b=await P.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}),p=(await b.pages())[0];
+p.on('pageerror',e=>console.log('PAGE ERROR '+e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>console.log(m.text()));
+await p.setContent('<body style="margin:0"><canvas id=c style="display:block"></canvas>');await p.evaluate(fs.readFileSync(__dirname+'/play/art.js','utf8'));
+const shot=async(n,f,...a)=>{const [w,h]=await p.evaluate(f,...a);await p.setViewport({width:w,height:h,deviceScaleFactor:1});await p.screenshot({path:O+n+'.png'})};
+await p.evaluate(()=>{window.cv=document.getElementById('c');window.size=(w,h)=>{cv.width=w;cv.height=h;window.g=cv.getContext('2d');return [w,h]};
+ window.put=(n,s,o,x,y,k,face=1,turn=0)=>{g.save();g.translate(x,y);g.scale(k,k);g.rotate(turn);g.scale(face,1);try{ART.fig[n](g,s,o)}catch(e){console.log('FAIL '+n+' '+s+' '+e.message)}g.restore()}});
+const rows=(list,turn,K,W,bg)=>{const MID={moon:1,pizza:1,bite:1,mouse:1,sausage:1,canary:1,feathers:1,eyes:1},cells=[],by={};let x=0,y=0,rh=0;
+ for(const [n,s,o] of list){const S=ART.SIZE[n]||[14,8],w=Math.max(S[0]+(n==='prince'?18:n==='cat'?16:8),16)*K,h=(S[1]+(n==='cat'?27:n==='prince'?16:n==='sunflower'&&s==='happy'?32:n==='jug'?4:8))*K;if(x+w>W){x=0;y+=rh+22;rh=0}cells.push([n,s,o,x,y,w]);x+=w;rh=Math.max(rh,h);by[y]=rh}
+ const r=size(W,Math.ceil(y+rh+22));g.fillStyle=bg;g.fillRect(0,0,...r);g.font='11px sans-serif';g.textAlign='center';let i=0;
+ for(const [n,s,o,x,y,w] of cells){const h=by[y],up=turn&&i%2,f=turn?(i%4<2?-1:1):1;put(n,s,o,x+w/2,MID[n]?y+h/2:n==='water'?y+4:up?y+h*.08:y+h-(n==='cat'?9:3)*K,K,f,up&&n!=='water'?Math.PI:0);g.fillStyle='#35292f';g.fillText(n+' '+(s||'')+(o&&o.holds?' '+o.holds:''),x+w/2,y+h+13);i++}return r};
+const A=[['moon','half'],['moon','half',{mood:'happy'}],['moon','full'],['moon','full',{mood:'asleep'}],...['ida','boy','kid','lily','drac','rival'].flatMap(n=>['calm','happy','sad'].map(s=>[n,s])),['lily','hold'],['drac','squint'],['drac','hide'],['grandma','stuck'],['grandma','up'],
+ ['prince','calm'],['prince','vain'],['prince','swoon'],['prince','calm',{holds:'sausage'}],['prince','calm',{holds:'cage'}],...['lap','sit','hiss','run','full'].map(s=>['cat',s]),['screen'],['candle','lit'],['lamp'],['plant'],['candleSmall'],['dog','calm'],['dog','happy'],['cage','bird'],['cage','open'],['canary','fly'],['feathers'],['sausage'],['mouse']];
+const B=[['sunflower','thirsty'],['sunflower','happy'],['jug','full'],['jug','empty'],['bowl','fish'],['bowl','empty'],['fish','flop'],['water','',{h:40}],['prince','swoon'],['drac','squint'],['bite']];
+await shot('a-figures',rows,A,false,3.9,1300,'#dfd3bd');await shot('b-turned',rows,A.concat(B.slice(0,8)),true,2.6,1300,'#dfd3bd');
+await shot('c-later',rows,B.map(([n,s,o])=>[n,s,{...o,t:1.35}]),false,3.9,1000,'#cfc0d3');await shot('d-big',rows,B.slice(0,7),false,9,1300,'#cfc0d3');
+const LV={1:[['moon','half',58,46,1,.314]],2:[['ida','calm',32,118],['boy','calm',78,118]],3:[['kid','calm',14,114],...[29,36,51].map(x=>['candleSmall','',x,79])],4:[['pizza','',50,70],['bite','',65,45],['mouse','',81,88,-1]],5:[['drac','calm',27,118],['lily','calm',53,118],['rival','calm',81,118,-1]],
+ 6:[['lamp','',86,118],['grandma','stuck',34,118],['cat','lap',42,94]],7:[['candle','lit',50,118],['lily','calm',88,118],['drac','squint',65,118]],8:[['screen','',74,118],['prince','calm',38,118,1,0,{holds:'sausage'}],['sausage','',54,64.5],['dog','calm',13,118]],
+ 9:[['sunflower','thirsty',30,118],['jug','full',70,118],['bowl','fish',84,56]],10:[['plant','',88,118],['cage','bird',46,82],['prince','calm',30,118,-1,0,{holds:'cage'}],['cat','sit',46,118]],
+ '9b':[['sunflower','happy',30,118],['jug','empty',34,56,1,-1.9],['jug','full',70,118],['water','',27,68,1,0,{h:49}],['fish','flop',54,118],['bowl','empty',84,56]],'11':[['prince','swoon',36,118],['prince','swoon',72,118,-1]]};
+await shot('e-levels',LV=>{const K=3.9,W=390,H=546,k=Object.keys(LV),r=size(W*4+30,(H+10)*Math.ceil(k.length/4));g.fillStyle='#fff';g.fillRect(0,0,...r);
+ k.forEach((n,i)=>{g.save();g.translate(i%4*(W+10),Math.floor(i/4)*(H+10));g.beginPath();g.rect(0,0,W,H);g.clip();g.scale(K,K);ART.ground(parseInt(n)).draw(g);for(const [f,s,x,y,face=1,turn=0,o] of LV[n])put(f,s,o,x,y,1,face,turn);g.restore()});return r},LV);
+console.log('done');await b.close()})().catch(e=>{console.log('FATAL '+e.stack);process.exit(1)});

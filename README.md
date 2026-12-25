@@ -2,6 +2,7 @@
 
 Small browser games. No build step: open `play/index.html` in any folder.
 
+- [Hold Up a Mirror](https://sean-prototypes.pages.dev/hold-up-a-mirror/): What's behind the mirror is gone, what's in front of it is there twice. Then the people in the picture notice. Ten pictures, and everybody at the end.
 - [You're the Sea](https://sean-prototypes.pages.dev/youre-the-sea/): Drag the water up and down the beach. Everybody there wants something from you. Eleven beaches, and then the evening.
 - [Everyone's Standing](https://sean-prototypes.pages.dev/everyones-standing/): You drive the bus, and everybody in it is standing up. Eight levels, and then the last bus home.
 - [You Turn the Rope](https://sean-prototypes.pages.dev/turn-the-rope/): Everybody else jumps. You turn the rope. Nine levels, and then everybody at once.
