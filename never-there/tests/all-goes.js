@@ -1,0 +1,8 @@
+// Draws every allowed crop once with the page's own drawing. LV="1,2" node all-goes.js -> out/<level>/<l-r-b-t>.jpg + say.json, and start.jpg (the untouched photo on a phone)
+const P=require('puppeteer-core'),fs=require('fs'),N=require('./play/engine.js'),V=require('./play/levels.js');
+(async()=>{const b=await P.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}),jobs=[];let errs=0,n=0;const say={};
+for(const lv of process.env.LV.split(',').map(Number)){fs.mkdirSync('out/'+lv,{recursive:true});say[lv]={};const c=N.crops();while(c.length)jobs.push([lv,c.splice(0,18)])}
+await Promise.all([1,2,3,4].map(async k=>{const p=await(await b.createBrowserContext()).newPage();p.on('pageerror',e=>{errs++;console.log('PAGEERROR',e.message)});await p.setViewport({width:390,height:700,deviceScaleFactor:1,hasTouch:true,isMobile:true});await p.goto('file://'+__dirname+'/play/index.html');
+ if(k===1)for(const lv in say){const g=await p.evaluate(i=>{__never.open(i);__never.crop([0,12,0,14]);return __never.geo()},lv-1);await p.screenshot({path:`out/${lv}/start.jpg`,type:'jpeg',quality:85});say[lv].geo=g}
+ while(jobs.length){const[lv,cs]=jobs.shift();const r=await p.evaluate((i,cs)=>cs.map(c=>__never.strip(i,c)),lv-1,cs);r.forEach((x,j)=>{n++;const key=cs[j].join('-');fs.writeFileSync(`out/${lv}/${key}.jpg`,Buffer.from(x.img.split(',')[1],'base64'));say[lv][key]=[x.outcome,x.line]})}}));
+for(const lv in say)fs.writeFileSync(`out/${lv}/say.json`,JSON.stringify(say[lv]));console.log('crops drawn:',n,'errors',errs);await b.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});

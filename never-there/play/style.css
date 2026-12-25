@@ -1,0 +1,51 @@
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#f3b61f;color:#211d19;font:700 17px/1.25 "Avenir Next Condensed","Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+main{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{padding:12px 14px 4px}
+h1{font-size:24px;line-height:1.1;text-wrap:balance}
+#goal{margin-top:3px;font-size:18px}
+#stage{position:relative;min-height:0;touch-action:none;cursor:grab}
+#stage.done{cursor:default}
+#photo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.edge{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;outline:none}
+.edge:focus-visible{outline:3px solid #211d19;outline-offset:-4px;background:#fff6}
+#stage.done .edge{display:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#foot{padding:2px 14px 10px;text-align:center}
+#line{min-height:26px;font-size:20px;line-height:26px}
+#act{height:76px;display:flex;gap:12px;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:0;min-height:46px;padding:0 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #211d19;outline-offset:3px}
+#shutter{width:72px;height:72px;padding:6px;border:5px solid #211d19;border-radius:50%}
+#shutter i{display:block;width:100%;height:100%;border-radius:50%;background:#211d19;transition:transform .1s}
+#shutter:active i,#shutter:disabled i{transform:scale(.82)}
+#shutter:focus-visible{outline-offset:4px}
+#undo,#next{min-width:136px;height:56px;font-size:21px;border:3px solid #211d19}
+#undo.main,#next.main{background:#211d19;color:#fff}
+#row{display:flex;justify-content:space-between}
+#row button{padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-size:17px;min-width:48px}
+#panel{position:fixed;inset:0;background:#f3b61f;display:grid;place-items:center;padding:16px;overflow:auto}
+#panel>div{width:min(100%,420px)}
+h2{font-size:28px;margin-bottom:14px}
+#dots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+#dots button{padding:0;aspect-ratio:1;border:3px solid #211d19;font-size:22px;position:relative;overflow:hidden}
+#dots button.done{background:#fbf9f4;border-color:#fbf9f4}
+#dots canvas{position:absolute;inset:0;width:100%;height:100%}
+#dots b{position:absolute;left:0;bottom:0;background:#fbf9f4;padding:2px 7px 0;font-size:17px}
+#dots button:disabled{border:2px dashed #6b500b;color:#5a430a;cursor:default}
+#shut{border:3px solid #211d19;min-width:110px}
+@media(max-height:600px) and (max-aspect-ratio:1/1){header{padding-top:7px}h1{font-size:20px}#goal{font-size:16px;margin-top:0}#act{height:64px}#shutter{width:60px;height:60px}#undo,#next{height:50px}#foot{padding-bottom:3px}#line{font-size:18px;min-height:24px;line-height:24px}}
+@media(min-aspect-ratio:1/1){
+main{grid-template-columns:minmax(0,1.35fr) minmax(230px,1fr);grid-template-rows:1fr auto;column-gap:8px;max-width:1240px;margin:auto}
+#stage{grid-column:1;grid-row:1/3}
+header{grid-column:2;grid-row:1;align-self:end;padding:14px 20px 0 8px}
+#foot{grid-column:2;grid-row:2;text-align:left;padding:10px 20px 14px 8px;align-self:start}
+main{grid-template-rows:minmax(0,.8fr) minmax(0,1fr)}
+#act{justify-content:flex-start}#row{justify-content:flex-start;gap:24px}
+#line{min-height:52px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:480px){#dots{grid-template-columns:repeat(7,1fr)}#panel>div{width:min(100%,600px)}h2{margin-bottom:8px;font-size:22px}#undo,#next{min-width:104px}}
+@media(min-width:1000px) and (min-height:620px){h1{font-size:44px}#goal{font-size:24px;margin-top:10px}#line{font-size:26px;line-height:32px;min-height:64px}#act{height:110px}#shutter{width:96px;height:96px}#row button{font-size:21px}main{column-gap:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

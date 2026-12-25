@@ -1,0 +1,1421 @@
+{
+ "pack": "doubles",
+ "schema": 1,
+ "seed": 606,
+ "rules": {
+  "stars_per_unit": 2,
+  "torus": false
+ },
+ "puzzles": [
+  {
+   "id": "doubles-01",
+   "variant": "doubles",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     2,
+     2,
+     1,
+     1,
+     3
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     1,
+     4,
+     4,
+     3,
+     5
+    ],
+    [
+     0,
+     1,
+     4,
+     4,
+     3,
+     3,
+     5
+    ],
+    [
+     0,
+     3,
+     6,
+     4,
+     3,
+     3,
+     5
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     5,
+     5
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     5,
+     1
+    ],
+    [
+     1,
+     3,
+     2
+    ],
+    [
+     2,
+     1,
+     1
+    ],
+    [
+     2,
+     6,
+     1
+    ],
+    [
+     3,
+     4,
+     2
+    ],
+    [
+     4,
+     0,
+     1
+    ],
+    [
+     4,
+     6,
+     1
+    ],
+    [
+     5,
+     2,
+     2
+    ],
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     6,
+     5,
+     1
+    ]
+   ],
+   "grade": {
+    "steps": 9,
+    "visible_steps": 8,
+    "by_rule": {
+     "last-cell": 6,
+     "shape-double": 0,
+     "touches-all": 2,
+     "confine-1": 0,
+     "two-line": 0,
+     "two-line-cap": 0,
+     "confine-2": 0,
+     "confine-3": 0,
+     "lookahead": 1
+    },
+    "clue_steps": 0,
+    "clue_share": 0.0,
+    "variant_share": 0.0,
+    "first_rule": "last-cell",
+    "hardest_rule": "lookahead",
+    "first_double_step": 1,
+    "band": 3
+   },
+   "doubles": 3,
+   "split_rows": 4,
+   "split_cols": 4,
+   "all_touching_regions": 1,
+   "region_sizes": [
+    1,
+    2,
+    5,
+    5,
+    10,
+    12,
+    14
+   ],
+   "one_cell_regions": 1,
+   "giveaway_doubles": 2
+  },
+  {
+   "id": "doubles-02",
+   "variant": "doubles",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     2,
+     2,
+     2
+    ],
+    [
+     1,
+     1,
+     3,
+     3,
+     3,
+     4,
+     2
+    ],
+    [
+     1,
+     5,
+     5,
+     6,
+     3,
+     4,
+     4
+    ],
+    [
+     1,
+     6,
+     6,
+     6,
+     3,
+     3,
+     4
+    ],
+    [
+     1,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     6,
+     1
+    ],
+    [
+     1,
+     4,
+     2
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     3,
+     5,
+     2
+    ],
+    [
+     4,
+     1,
+     2
+    ],
+    [
+     5,
+     3,
+     2
+    ],
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     6,
+     6,
+     1
+    ]
+   ],
+   "grade": {
+    "steps": 23,
+    "visible_steps": 12,
+    "by_rule": {
+     "last-cell": 7,
+     "shape-double": 4,
+     "touches-all": 6,
+     "confine-1": 2,
+     "two-line": 0,
+     "two-line-cap": 2,
+     "confine-2": 0,
+     "confine-3": 0,
+     "lookahead": 2
+    },
+    "clue_steps": 6,
+    "clue_share": 0.261,
+    "variant_share": 0.261,
+    "first_rule": "shape-double",
+    "hardest_rule": "lookahead",
+    "first_double_step": 8,
+    "band": 3
+   },
+   "doubles": 4,
+   "split_rows": 3,
+   "split_cols": 3,
+   "all_touching_regions": 1,
+   "region_sizes": [
+    2,
+    4,
+    4,
+    5,
+    6,
+    14,
+    14
+   ],
+   "one_cell_regions": 0,
+   "giveaway_doubles": 1
+  },
+  {
+   "id": "doubles-03",
+   "variant": "doubles",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     2,
+     3,
+     3,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     2,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     2,
+     2,
+     4,
+     4,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     5,
+     5,
+     5,
+     3
+    ],
+    [
+     6,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ],
+    [
+     6,
+     6,
+     6,
+     6,
+     0,
+     0,
+     3
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     1,
+     6,
+     1
+    ],
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     3,
+     5,
+     2
+    ],
+    [
+     4,
+     3,
+     2
+    ],
+    [
+     5,
+     0,
+     1
+    ],
+    [
+     5,
+     6,
+     1
+    ],
+    [
+     6,
+     2,
+     1
+    ],
+    [
+     6,
+     4,
+     1
+    ]
+   ],
+   "grade": {
+    "steps": 21,
+    "visible_steps": 14,
+    "by_rule": {
+     "last-cell": 8,
+     "shape-double": 2,
+     "touches-all": 4,
+     "confine-1": 1,
+     "two-line": 1,
+     "two-line-cap": 2,
+     "confine-2": 0,
+     "confine-3": 0,
+     "lookahead": 3
+    },
+    "clue_steps": 5,
+    "clue_share": 0.238,
+    "variant_share": 0.238,
+    "first_rule": "shape-double",
+    "hardest_rule": "lookahead",
+    "first_double_step": 6,
+    "band": 3
+   },
+   "doubles": 3,
+   "split_rows": 4,
+   "split_cols": 4,
+   "all_touching_regions": 1,
+   "region_sizes": [
+    2,
+    3,
+    5,
+    8,
+    8,
+    9,
+    14
+   ],
+   "one_cell_regions": 0,
+   "giveaway_doubles": 1
+  },
+  {
+   "id": "doubles-04",
+   "variant": "doubles",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     2
+    ],
+    [
+     4,
+     0,
+     1,
+     1,
+     5,
+     5,
+     2
+    ],
+    [
+     4,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     4,
+     4,
+     4,
+     4,
+     1,
+     1
+    ],
+    [
+     4,
+     6,
+     6,
+     6,
+     4,
+     4,
+     1
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     4,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     6,
+     1
+    ],
+    [
+     2,
+     3,
+     2
+    ],
+    [
+     3,
+     5,
+     2
+    ],
+    [
+     4,
+     0,
+     1
+    ],
+    [
+     4,
+     2,
+     1
+    ],
+    [
+     5,
+     4,
+     1
+    ],
+    [
+     5,
+     6,
+     1
+    ],
+    [
+     6,
+     1,
+     2
+    ]
+   ],
+   "grade": {
+    "steps": 28,
+    "visible_steps": 16,
+    "by_rule": {
+     "last-cell": 7,
+     "shape-double": 3,
+     "touches-all": 4,
+     "confine-1": 2,
+     "two-line": 2,
+     "two-line-cap": 6,
+     "confine-2": 0,
+     "confine-3": 0,
+     "lookahead": 4
+    },
+    "clue_steps": 11,
+    "clue_share": 0.393,
+    "variant_share": 0.393,
+    "first_rule": "shape-double",
+    "hardest_rule": "lookahead",
+    "first_double_step": 7,
+    "band": 3
+   },
+   "doubles": 3,
+   "split_rows": 4,
+   "split_cols": 4,
+   "all_touching_regions": 1,
+   "region_sizes": [
+    2,
+    3,
+    3,
+    8,
+    10,
+    10,
+    13
+   ],
+   "one_cell_regions": 0,
+   "giveaway_doubles": 1
+  },
+  {
+   "id": "doubles-05",
+   "variant": "doubles",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     1,
+     1,
+     1,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     4,
+     4,
+     1,
+     2,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     5,
+     2,
+     2,
+     2,
+     3,
+     5
+    ],
+    [
+     0,
+     0,
+     5,
+     5,
+     5,
+     2,
+     3,
+     5
+    ],
+    [
+     0,
+     0,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    [
+     6,
+     0,
+     0,
+     5,
+     7,
+     7,
+     7,
+     5
+    ],
+    [
+     6,
+     6,
+     0,
+     5,
+     5,
+     6,
+     7,
+     7
+    ],
+    [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    [
+     0,
+     3,
+     2
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     2,
+     4,
+     2
+    ],
+    [
+     3,
+     6,
+     2
+    ],
+    [
+     4,
+     0,
+     1
+    ],
+    [
+     4,
+     2,
+     1
+    ],
+    [
+     5,
+     5,
+     1
+    ],
+    [
+     5,
+     7,
+     1
+    ],
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     6,
+     2,
+     1
+    ],
+    [
+     7,
+     5,
+     1
+    ],
+    [
+     7,
+     7,
+     1
+    ]
+   ],
+   "grade": {
+    "steps": 22,
+    "visible_steps": 14,
+    "by_rule": {
+     "last-cell": 8,
+     "shape-double": 4,
+     "touches-all": 5,
+     "confine-1": 2,
+     "two-line": 0,
+     "two-line-cap": 2,
+     "confine-2": 0,
+     "confine-3": 0,
+     "lookahead": 1
+    },
+    "clue_steps": 6,
+    "clue_share": 0.273,
+    "variant_share": 0.273,
+    "first_rule": "shape-double",
+    "hardest_rule": "lookahead",
+    "first_double_step": 5,
+    "band": 3
+   },
+   "doubles": 4,
+   "split_rows": 4,
+   "split_cols": 4,
+   "all_touching_regions": 1,
+   "region_sizes": [
+    2,
+    4,
+    7,
+    7,
+    7,
+    10,
+    11,
+    16
+   ],
+   "one_cell_regions": 0,
+   "giveaway_doubles": 1
+  },
+  {
+   "id": "doubles-06",
+   "variant": "doubles",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     4,
+     4,
+     4,
+     4
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     4,
+     4
+    ],
+    [
+     5,
+     5,
+     6,
+     5,
+     4,
+     5,
+     5,
+     4
+    ],
+    [
+     7,
+     7,
+     6,
+     6,
+     4,
+     4,
+     5,
+     4
+    ],
+    [
+     7,
+     7,
+     7,
+     6,
+     6,
+     4,
+     4,
+     4
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     5,
+     2
+    ],
+    [
+     2,
+     7,
+     2
+    ],
+    [
+     3,
+     3,
+     2
+    ],
+    [
+     4,
+     0,
+     1
+    ],
+    [
+     4,
+     6,
+     1
+    ],
+    [
+     5,
+     2,
+     1
+    ],
+    [
+     5,
+     4,
+     1
+    ],
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     6,
+     6,
+     1
+    ],
+    [
+     7,
+     2,
+     1
+    ],
+    [
+     7,
+     4,
+     1
+    ]
+   ],
+   "grade": {
+    "steps": 28,
+    "visible_steps": 16,
+    "by_rule": {
+     "last-cell": 8,
+     "shape-double": 2,
+     "touches-all": 7,
+     "confine-1": 1,
+     "two-line": 2,
+     "two-line-cap": 1,
+     "confine-2": 0,
+     "confine-3": 0,
+     "lookahead": 7
+    },
+    "clue_steps": 5,
+    "clue_share": 0.179,
+    "variant_share": 0.179,
+    "first_rule": "shape-double",
+    "hardest_rule": "lookahead",
+    "first_double_step": 7,
+    "band": 3
+   },
+   "doubles": 4,
+   "split_rows": 4,
+   "split_cols": 4,
+   "all_touching_regions": 1,
+   "region_sizes": [
+    2,
+    4,
+    5,
+    5,
+    11,
+    11,
+    12,
+    14
+   ],
+   "one_cell_regions": 0,
+   "giveaway_doubles": 1
+  },
+  {
+   "id": "doubles-07",
+   "variant": "doubles",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     0,
+     3,
+     4,
+     0,
+     1,
+     1,
+     1,
+     5
+    ],
+    [
+     0,
+     3,
+     4,
+     0,
+     0,
+     0,
+     4,
+     5
+    ],
+    [
+     0,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     4,
+     5
+    ],
+    [
+     4,
+     4,
+     6,
+     6,
+     5,
+     5,
+     4,
+     5
+    ],
+    [
+     4,
+     6,
+     6,
+     6,
+     7,
+     5,
+     5,
+     5
+    ],
+    [
+     6,
+     6,
+     7,
+     7,
+     7,
+     5,
+     5,
+     5
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    [
+     0,
+     7,
+     2
+    ],
+    [
+     1,
+     5,
+     2
+    ],
+    [
+     2,
+     3,
+     2
+    ],
+    [
+     3,
+     1,
+     2
+    ],
+    [
+     4,
+     4,
+     1
+    ],
+    [
+     4,
+     6,
+     1
+    ],
+    [
+     5,
+     0,
+     1
+    ],
+    [
+     5,
+     2,
+     1
+    ],
+    [
+     6,
+     4,
+     1
+    ],
+    [
+     6,
+     6,
+     1
+    ],
+    [
+     7,
+     0,
+     1
+    ],
+    [
+     7,
+     2,
+     1
+    ]
+   ],
+   "grade": {
+    "steps": 27,
+    "visible_steps": 16,
+    "by_rule": {
+     "last-cell": 8,
+     "shape-double": 3,
+     "touches-all": 7,
+     "confine-1": 3,
+     "two-line": 0,
+     "two-line-cap": 3,
+     "confine-2": 0,
+     "confine-3": 0,
+     "lookahead": 3
+    },
+    "clue_steps": 6,
+    "clue_share": 0.222,
+    "variant_share": 0.222,
+    "first_rule": "shape-double",
+    "hardest_rule": "lookahead",
+    "first_double_step": 13,
+    "band": 3
+   },
+   "doubles": 4,
+   "split_rows": 4,
+   "split_cols": 4,
+   "all_touching_regions": 1,
+   "region_sizes": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    11,
+    16,
+    16
+   ],
+   "one_cell_regions": 0,
+   "giveaway_doubles": 1
+  },
+  {
+   "id": "doubles-08",
+   "variant": "doubles",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     4,
+     4,
+     4,
+     4,
+     4,
+     1,
+     1,
+     2
+    ],
+    [
+     4,
+     5,
+     5,
+     5,
+     4,
+     4,
+     2,
+     2
+    ],
+    [
+     4,
+     5,
+     5,
+     5,
+     5,
+     4,
+     4,
+     2
+    ],
+    [
+     5,
+     5,
+     6,
+     6,
+     4,
+     4,
+     4,
+     7
+    ],
+    [
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     7
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     3,
+     2
+    ],
+    [
+     2,
+     5,
+     2
+    ],
+    [
+     3,
+     0,
+     1
+    ],
+    [
+     3,
+     2,
+     1
+    ],
+    [
+     4,
+     7,
+     2
+    ],
+    [
+     5,
+     2,
+     1
+    ],
+    [
+     5,
+     4,
+     1
+    ],
+    [
+     6,
+     6,
+     2
+    ],
+    [
+     7,
+     0,
+     1
+    ],
+    [
+     7,
+     4,
+     1
+    ]
+   ],
+   "grade": {
+    "steps": 42,
+    "visible_steps": 23,
+    "by_rule": {
+     "last-cell": 9,
+     "shape-double": 5,
+     "touches-all": 5,
+     "confine-1": 4,
+     "two-line": 0,
+     "two-line-cap": 9,
+     "confine-2": 0,
+     "confine-3": 0,
+     "lookahead": 10
+    },
+    "clue_steps": 14,
+    "clue_share": 0.333,
+    "variant_share": 0.333,
+    "first_rule": "shape-double",
+    "hardest_rule": "lookahead",
+    "first_double_step": 18,
+    "band": 3
+   },
+   "doubles": 5,
+   "split_rows": 3,
+   "split_cols": 3,
+   "all_touching_regions": 1,
+   "region_sizes": [
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    14,
+    16
+   ],
+   "one_cell_regions": 0,
+   "giveaway_doubles": 1
+  }
+ ]
+}

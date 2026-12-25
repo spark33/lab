@@ -1,0 +1,1138 @@
+{
+ "pack": "nearsight",
+ "schema": 1,
+ "seed": 303,
+ "rules": {
+  "stars_per_unit": 1,
+  "torus": false
+ },
+ "puzzles": [
+  {
+   "id": "nearsight-01",
+   "variant": "nearsight",
+   "size": 6,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     2,
+     2
+    ],
+    [
+     0,
+     3,
+     3,
+     2,
+     2,
+     2
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     2,
+     2
+    ],
+    [
+     4,
+     3,
+     5,
+     5,
+     5,
+     2
+    ],
+    [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ]
+   ],
+   "clues": {
+    "arrows": [
+     {
+      "r": 2,
+      "c": 1,
+      "dirs": [
+       "down"
+      ]
+     },
+     {
+      "r": 2,
+      "c": 3,
+      "dirs": [
+       "up"
+      ]
+     },
+     {
+      "r": 4,
+      "c": 1,
+      "dirs": [
+       "down"
+      ]
+     }
+    ]
+   },
+   "solution": [
+    0,
+    3,
+    5,
+    2,
+    4,
+    1
+   ],
+   "grade": {
+    "steps": 5,
+    "by_rule": {
+     "single": 2,
+     "clue": 3,
+     "confine": 0,
+     "lookahead": 0
+    },
+    "clue_steps": 3,
+    "clue_share": 0.6,
+    "first_rule": "clue",
+    "hardest_rule": "clue",
+    "band": 1
+   },
+   "region_sizes": [
+    3,
+    4,
+    6,
+    7,
+    7,
+    9
+   ],
+   "regions_alone_solutions": 17,
+   "region_quality": {
+    "spread": 3.0,
+    "compact": 0.688,
+    "score": 0.488,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "nearsight-02",
+   "variant": "nearsight",
+   "size": 6,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     2,
+     3
+    ],
+    [
+     4,
+     4,
+     2,
+     2,
+     2,
+     3
+    ],
+    [
+     4,
+     4,
+     4,
+     2,
+     2,
+     3
+    ],
+    [
+     4,
+     4,
+     4,
+     2,
+     2,
+     3
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     5,
+     3
+    ]
+   ],
+   "clues": {
+    "arrows": [
+     {
+      "r": 2,
+      "c": 3,
+      "dirs": [
+       "right"
+      ]
+     },
+     {
+      "r": 5,
+      "c": 2,
+      "dirs": [
+       "left"
+      ]
+     }
+    ]
+   },
+   "solution": [
+    3,
+    0,
+    4,
+    2,
+    5,
+    1
+   ],
+   "grade": {
+    "steps": 8,
+    "by_rule": {
+     "single": 4,
+     "clue": 4,
+     "confine": 0,
+     "lookahead": 0
+    },
+    "clue_steps": 4,
+    "clue_share": 0.5,
+    "first_rule": "clue",
+    "hardest_rule": "clue",
+    "band": 1
+   },
+   "region_sizes": [
+    4,
+    5,
+    5,
+    5,
+    8,
+    9
+   ],
+   "regions_alone_solutions": 22,
+   "region_quality": {
+    "spread": 2.25,
+    "compact": 0.884,
+    "score": 0.759,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "nearsight-03",
+   "variant": "nearsight",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3,
+     3,
+     2
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3,
+     3,
+     2
+    ],
+    [
+     0,
+     4,
+     5,
+     5,
+     5,
+     3,
+     2
+    ],
+    [
+     0,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6
+    ],
+    [
+     0,
+     4,
+     4,
+     5,
+     6,
+     6,
+     6
+    ],
+    [
+     0,
+     4,
+     4,
+     5,
+     6,
+     6,
+     6
+    ]
+   ],
+   "clues": {
+    "arrows": [
+     {
+      "r": 1,
+      "c": 3,
+      "dirs": [
+       "right"
+      ]
+     },
+     {
+      "r": 4,
+      "c": 0,
+      "dirs": [
+       "right"
+      ]
+     },
+     {
+      "r": 5,
+      "c": 0,
+      "dirs": [
+       "down"
+      ]
+     }
+    ]
+   },
+   "solution": [
+    2,
+    4,
+    6,
+    3,
+    1,
+    5,
+    0
+   ],
+   "grade": {
+    "steps": 11,
+    "by_rule": {
+     "single": 4,
+     "clue": 5,
+     "confine": 2,
+     "lookahead": 0
+    },
+    "clue_steps": 5,
+    "clue_share": 0.455,
+    "first_rule": "clue",
+    "hardest_rule": "confine",
+    "band": 2
+   },
+   "region_sizes": [
+    4,
+    5,
+    6,
+    7,
+    7,
+    9,
+    11
+   ],
+   "regions_alone_solutions": 64,
+   "region_quality": {
+    "spread": 2.75,
+    "compact": 0.808,
+    "score": 0.633,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "nearsight-04",
+   "variant": "nearsight",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     3,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     3,
+     3,
+     3,
+     4,
+     1,
+     5
+    ],
+    [
+     6,
+     6,
+     3,
+     4,
+     4,
+     4,
+     5
+    ],
+    [
+     6,
+     6,
+     3,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     3,
+     3,
+     3,
+     4,
+     5,
+     5,
+     5
+    ]
+   ],
+   "clues": {
+    "arrows": [
+     {
+      "r": 3,
+      "c": 1,
+      "dirs": [
+       "right"
+      ]
+     },
+     {
+      "r": 5,
+      "c": 5,
+      "dirs": [
+       "left"
+      ]
+     },
+     {
+      "r": 6,
+      "c": 0,
+      "dirs": [
+       "up"
+      ]
+     }
+    ]
+   },
+   "solution": [
+    5,
+    3,
+    0,
+    2,
+    4,
+    1,
+    6
+   ],
+   "grade": {
+    "steps": 14,
+    "by_rule": {
+     "single": 4,
+     "clue": 6,
+     "confine": 4,
+     "lookahead": 0
+    },
+    "clue_steps": 6,
+    "clue_share": 0.429,
+    "first_rule": "clue",
+    "hardest_rule": "confine",
+    "band": 2
+   },
+   "region_sizes": [
+    4,
+    4,
+    7,
+    7,
+    9,
+    9,
+    9
+   ],
+   "regions_alone_solutions": 51,
+   "region_quality": {
+    "spread": 2.25,
+    "compact": 0.662,
+    "score": 0.537,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "nearsight-05",
+   "variant": "nearsight",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     2,
+     2,
+     2,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     0
+    ],
+    [
+     3,
+     3,
+     3,
+     2,
+     4,
+     4,
+     5
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     4,
+     5,
+     5
+    ],
+    [
+     3,
+     3,
+     6,
+     6,
+     4,
+     5,
+     5
+    ],
+    [
+     3,
+     6,
+     6,
+     5,
+     5,
+     5,
+     5
+    ]
+   ],
+   "clues": {
+    "arrows": [
+     {
+      "r": 1,
+      "c": 6,
+      "dirs": [
+       "left"
+      ]
+     },
+     {
+      "r": 2,
+      "c": 3,
+      "dirs": [
+       "up"
+      ]
+     },
+     {
+      "r": 3,
+      "c": 1,
+      "dirs": [
+       "up"
+      ]
+     },
+     {
+      "r": 6,
+      "c": 1,
+      "dirs": [
+       "right"
+      ]
+     }
+    ]
+   },
+   "solution": [
+    5,
+    3,
+    1,
+    4,
+    0,
+    6,
+    2
+   ],
+   "grade": {
+    "steps": 18,
+    "by_rule": {
+     "single": 5,
+     "clue": 8,
+     "confine": 5,
+     "lookahead": 0
+    },
+    "clue_steps": 8,
+    "clue_share": 0.444,
+    "first_rule": "clue",
+    "hardest_rule": "confine",
+    "band": 2
+   },
+   "region_sizes": [
+    4,
+    4,
+    4,
+    8,
+    9,
+    10,
+    10
+   ],
+   "regions_alone_solutions": 43,
+   "region_quality": {
+    "spread": 2.5,
+    "compact": 0.6,
+    "score": 0.45,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "nearsight-06",
+   "variant": "nearsight",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     3,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     3,
+     3,
+     1,
+     1,
+     4,
+     4,
+     2
+    ],
+    [
+     0,
+     3,
+     3,
+     5,
+     5,
+     4,
+     4,
+     2
+    ],
+    [
+     0,
+     0,
+     5,
+     5,
+     5,
+     6,
+     4,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     5,
+     5,
+     6,
+     6,
+     2
+    ],
+    [
+     0,
+     0,
+     7,
+     7,
+     6,
+     6,
+     2,
+     2
+    ],
+    [
+     0,
+     7,
+     7,
+     7,
+     7,
+     7,
+     2,
+     2
+    ]
+   ],
+   "clues": {
+    "arrows": [
+     {
+      "r": 1,
+      "c": 3,
+      "dirs": [
+       "right"
+      ]
+     },
+     {
+      "r": 4,
+      "c": 0,
+      "dirs": [
+       "down"
+      ]
+     },
+     {
+      "r": 5,
+      "c": 4,
+      "dirs": [
+       "right"
+      ]
+     },
+     {
+      "r": 7,
+      "c": 6,
+      "dirs": [
+       "left"
+      ]
+     }
+    ]
+   },
+   "solution": [
+    7,
+    4,
+    6,
+    1,
+    3,
+    5,
+    0,
+    2
+   ],
+   "grade": {
+    "steps": 21,
+    "by_rule": {
+     "single": 6,
+     "clue": 9,
+     "confine": 6,
+     "lookahead": 0
+    },
+    "clue_steps": 9,
+    "clue_share": 0.429,
+    "first_rule": "clue",
+    "hardest_rule": "confine",
+    "band": 2
+   },
+   "region_sizes": [
+    5,
+    5,
+    5,
+    7,
+    7,
+    7,
+    14,
+    14
+   ],
+   "regions_alone_solutions": 127,
+   "region_quality": {
+    "spread": 2.8,
+    "compact": 0.706,
+    "score": 0.526,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "nearsight-07",
+   "variant": "nearsight",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     3
+    ],
+    [
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     4,
+     3
+    ],
+    [
+     2,
+     2,
+     2,
+     5,
+     5,
+     5,
+     4,
+     3
+    ],
+    [
+     2,
+     2,
+     2,
+     5,
+     5,
+     5,
+     4,
+     3
+    ],
+    [
+     6,
+     6,
+     6,
+     5,
+     5,
+     4,
+     4,
+     3
+    ],
+    [
+     6,
+     6,
+     6,
+     7,
+     7,
+     4,
+     4,
+     3
+    ],
+    [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7,
+     7
+    ]
+   ],
+   "clues": {
+    "arrows": [
+     {
+      "r": 0,
+      "c": 1,
+      "dirs": [
+       "right"
+      ]
+     },
+     {
+      "r": 1,
+      "c": 7,
+      "dirs": [
+       "down",
+       "left"
+      ]
+     },
+     {
+      "r": 6,
+      "c": 5,
+      "dirs": [
+       "left"
+      ]
+     },
+     {
+      "r": 7,
+      "c": 6,
+      "dirs": [
+       "left",
+       "up"
+      ]
+     }
+    ]
+   },
+   "solution": [
+    2,
+    5,
+    0,
+    7,
+    3,
+    6,
+    1,
+    4
+   ],
+   "grade": {
+    "steps": 24,
+    "by_rule": {
+     "single": 5,
+     "clue": 12,
+     "confine": 4,
+     "lookahead": 3
+    },
+    "clue_steps": 12,
+    "clue_share": 0.5,
+    "first_rule": "clue",
+    "hardest_rule": "lookahead",
+    "band": 3
+   },
+   "region_sizes": [
+    4,
+    6,
+    7,
+    7,
+    8,
+    9,
+    9,
+    14
+   ],
+   "regions_alone_solutions": 355,
+   "region_quality": {
+    "spread": 3.5,
+    "compact": 0.864,
+    "score": 0.614,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "nearsight-08",
+   "variant": "nearsight",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     3,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     3,
+     3,
+     2,
+     2,
+     2,
+     4,
+     4,
+     1
+    ],
+    [
+     5,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     6
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     4,
+     4,
+     6,
+     6
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     7,
+     4,
+     6,
+     6
+    ],
+    [
+     5,
+     5,
+     5,
+     7,
+     7,
+     7,
+     6,
+     6
+    ]
+   ],
+   "clues": {
+    "arrows": [
+     {
+      "r": 0,
+      "c": 0,
+      "dirs": [
+       "down",
+       "right"
+      ]
+     },
+     {
+      "r": 1,
+      "c": 1,
+      "dirs": [
+       "down"
+      ]
+     },
+     {
+      "r": 6,
+      "c": 2,
+      "dirs": [
+       "up"
+      ]
+     },
+     {
+      "r": 7,
+      "c": 5,
+      "dirs": [
+       "left"
+      ]
+     }
+    ]
+   },
+   "solution": [
+    3,
+    6,
+    2,
+    0,
+    5,
+    1,
+    7,
+    4
+   ],
+   "grade": {
+    "steps": 27,
+    "by_rule": {
+     "single": 5,
+     "clue": 12,
+     "confine": 7,
+     "lookahead": 3
+    },
+    "clue_steps": 12,
+    "clue_share": 0.444,
+    "first_rule": "clue",
+    "hardest_rule": "lookahead",
+    "band": 3
+   },
+   "region_sizes": [
+    4,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    12
+   ],
+   "regions_alone_solutions": 388,
+   "region_quality": {
+    "spread": 3.0,
+    "compact": 0.73,
+    "score": 0.53,
+    "lopsided": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+// Draws every play once on the real page, so a player can look a go up in no time. LV="1,2" [PART=k/n] node all-goes.js -> out/<level>/<rattle5-sock2>/NN.jpg + say.txt
+const P=require('puppeteer-core'),fs=require('fs'),R=require('./play/engine.js'),V=require('./play/levels.js'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await P.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}),jobs=[];
+for(const lv of process.env.LV.split(',').map(Number)){const L=V[lv-1],go=(S,m)=>{jobs.push([lv,m]);if(m.length&&(R.won(L,S)||S.used>=L.moves||!S.pocket.length))return;for(const t of new Set(S.pocket))for(let q=1;q<=L.n;q++){let r;try{r=R.move(L,S,t,q)}catch(e){r=null}if(r)go(r.S,[...m,[t,q]]);else jobs.push([lv,[...m,[t,q]]])}};go(R.start(L),[])}
+const[k,n]=(process.env.PART||'0/1').split('/').map(Number),mine=jobs.filter((_,i)=>i%n===k),all=mine.length;
+await Promise.all([1,2,3,4].map(async()=>{const p=await(await b.createBrowserContext()).newPage();p.on('pageerror',e=>console.log('PAGEERROR',e.message));await p.setViewport({width:390,height:664,deviceScaleFactor:1,hasTouch:true,isMobile:true});await p.goto('file://'+__dirname+'/play/index.html');await wait(100);
+ while(mine.length){const[lv,m]=mine.shift(),dir='out/'+lv+'/'+(m.map(x=>x.join('')).join('-')||'start');fs.mkdirSync(dir,{recursive:true});let i=0;const shot=()=>p.screenshot({path:dir+'/'+String(i++).padStart(2,'0')+'.jpg',type:'jpeg',quality:62});
+  await p.evaluate(([lv,m])=>{__baby.clock(5);__baby.open(lv-1);for(const[t,q]of m.slice(0,-1)){__baby.play(t,q);__baby.finish()}__baby.clock(10)},[lv,m]);
+  if(m.length){await p.evaluate(([t,q])=>{__baby.play(t,q)},m[m.length-1]);let t=10.12;while((await p.evaluate(t=>{__baby.clock(t);return __baby.state().busy},t))&&i<9){await shot();t+=.42}await p.evaluate(()=>{while(__baby.state().busy)__baby.finish();__baby.clock(30)})}
+  await shot();fs.writeFileSync(dir+'/say.txt',JSON.stringify(await p.evaluate(()=>{const s=__baby.state();return{line:s.line,over:s.over,left:s.pocket,at:__baby.levels[s.no].who&&[...Array(__baby.levels[s.no].n)].map((_,i)=>__baby.place(i+1)).map(z=>[z.x,z.y])}})))}}));
+console.log('goes drawn:',all);await b.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});

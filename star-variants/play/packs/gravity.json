@@ -1,0 +1,1212 @@
+{
+ "pack": "gravity",
+ "schema": 1,
+ "seed": 707,
+ "rules": {
+  "stars_per_unit": 1,
+  "torus": false
+ },
+ "puzzles": [
+  {
+   "id": "gravity-01",
+   "variant": "gravity",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     4,
+     3,
+     3
+    ],
+    [
+     5,
+     5,
+     5,
+     1,
+     4,
+     3,
+     3
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     4,
+     3,
+     3
+    ],
+    [
+     5,
+     6,
+     6,
+     6,
+     6,
+     3,
+     3
+    ]
+   ],
+   "clues": {
+    "gravity": [
+     {
+      "r": 0,
+      "c": 1,
+      "v": 1
+     },
+     {
+      "r": 5,
+      "c": 6,
+      "v": 1
+     }
+    ]
+   },
+   "solution": [
+    5,
+    3,
+    6,
+    1,
+    4,
+    0,
+    2
+   ],
+   "grade": {
+    "steps": 9,
+    "by_rule": {
+     "g-static": 2,
+     "single": 5,
+     "g-closeout": 2
+    },
+    "clue_steps": 4,
+    "clue_share": 0.444,
+    "first_rule": "clue",
+    "hardest_rule": "clue",
+    "max_readings": 3,
+    "star_gravity_steps": 2,
+    "variant_share": 0.222,
+    "band": 1,
+    "lookahead": 0
+   },
+   "region_sizes": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    11,
+    12
+   ],
+   "regions_alone_solutions": 36,
+   "max_value": 1,
+   "region_quality": {
+    "spread": 4.0,
+    "compact": 0.779,
+    "score": 0.479,
+    "lopsided": false
+   },
+   "numbers_act_by": 2,
+   "blank_board_stars": 0
+  },
+  {
+   "id": "gravity-02",
+   "variant": "gravity",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     3,
+     1,
+     3,
+     2,
+     4
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     4,
+     4
+    ],
+    [
+     5,
+     3,
+     3,
+     3,
+     6,
+     4,
+     4
+    ],
+    [
+     5,
+     5,
+     3,
+     6,
+     6,
+     4,
+     4
+    ],
+    [
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6
+    ]
+   ],
+   "clues": {
+    "gravity": [
+     {
+      "r": 0,
+      "c": 0,
+      "v": 0
+     },
+     {
+      "r": 0,
+      "c": 1,
+      "v": 2
+     },
+     {
+      "r": 6,
+      "c": 6,
+      "v": 1
+     }
+    ]
+   },
+   "solution": [
+    5,
+    3,
+    1,
+    6,
+    2,
+    4,
+    0
+   ],
+   "grade": {
+    "steps": 11,
+    "by_rule": {
+     "g-closeout": 3,
+     "g-static": 2,
+     "confine-1": 1,
+     "single": 5
+    },
+    "clue_steps": 5,
+    "clue_share": 0.455,
+    "first_rule": "clue",
+    "hardest_rule": "confine",
+    "max_readings": 3,
+    "star_gravity_steps": 2,
+    "variant_share": 0.182,
+    "band": 2,
+    "lookahead": 0
+   },
+   "region_sizes": [
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    9
+   ],
+   "regions_alone_solutions": 109,
+   "max_value": 2,
+   "region_quality": {
+    "spread": 1.5,
+    "compact": 0.713,
+    "score": 0.663,
+    "lopsided": false
+   },
+   "numbers_act_by": 3,
+   "blank_board_stars": 0
+  },
+  {
+   "id": "gravity-03",
+   "variant": "gravity",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     2,
+     3,
+     3,
+     1,
+     1
+    ],
+    [
+     4,
+     2,
+     2,
+     3,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     4,
+     2,
+     3,
+     1,
+     5,
+     6
+    ],
+    [
+     4,
+     2,
+     2,
+     5,
+     5,
+     5,
+     6
+    ],
+    [
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     6
+    ]
+   ],
+   "clues": {
+    "gravity": [
+     {
+      "r": 0,
+      "c": 5,
+      "v": 5
+     },
+     {
+      "r": 2,
+      "c": 6,
+      "v": 5
+     },
+     {
+      "r": 6,
+      "c": 0,
+      "v": 3
+     }
+    ]
+   },
+   "solution": [
+    2,
+    5,
+    1,
+    3,
+    0,
+    6,
+    4
+   ],
+   "grade": {
+    "steps": 13,
+    "by_rule": {
+     "g-static": 1,
+     "confine-1": 2,
+     "g-split": 2,
+     "lookahead": 1,
+     "confine-2": 1,
+     "g-reading": 1,
+     "g-split-star": 1,
+     "single": 3,
+     "g-closeout": 1
+    },
+    "clue_steps": 6,
+    "clue_share": 0.462,
+    "first_rule": "clue",
+    "hardest_rule": "lookahead",
+    "max_readings": 6,
+    "star_gravity_steps": 3,
+    "variant_share": 0.385,
+    "band": 3,
+    "lookahead": 1
+   },
+   "region_sizes": [
+    3,
+    4,
+    5,
+    9,
+    9,
+    9,
+    10
+   ],
+   "regions_alone_solutions": 24,
+   "max_value": 5,
+   "region_quality": {
+    "spread": 3.33,
+    "compact": 0.701,
+    "score": 0.468,
+    "lopsided": false
+   },
+   "numbers_act_by": 8,
+   "blank_board_stars": 0
+  },
+  {
+   "id": "gravity-04",
+   "variant": "gravity",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     0
+    ],
+    [
+     4,
+     4,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     4,
+     4,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     5,
+     5,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6
+    ]
+   ],
+   "clues": {
+    "gravity": [
+     {
+      "r": 1,
+      "c": 0,
+      "v": 3
+     },
+     {
+      "r": 3,
+      "c": 6,
+      "v": 1
+     },
+     {
+      "r": 4,
+      "c": 6,
+      "v": 3
+     }
+    ]
+   },
+   "solution": [
+    6,
+    2,
+    4,
+    1,
+    3,
+    0,
+    5
+   ],
+   "grade": {
+    "steps": 15,
+    "by_rule": {
+     "g-static": 3,
+     "confine-2": 1,
+     "lookahead": 2,
+     "g-split-star": 1,
+     "single": 6,
+     "g-closeout": 2
+    },
+    "clue_steps": 6,
+    "clue_share": 0.4,
+    "first_rule": "clue",
+    "hardest_rule": "lookahead",
+    "max_readings": 6,
+    "star_gravity_steps": 1,
+    "variant_share": 0.267,
+    "band": 3,
+    "lookahead": 2
+   },
+   "region_sizes": [
+    4,
+    4,
+    5,
+    7,
+    9,
+    9,
+    11
+   ],
+   "regions_alone_solutions": 44,
+   "max_value": 3,
+   "region_quality": {
+    "spread": 2.75,
+    "compact": 0.799,
+    "score": 0.624,
+    "lopsided": false
+   },
+   "numbers_act_by": 3,
+   "blank_board_stars": 0
+  },
+  {
+   "id": "gravity-05",
+   "variant": "gravity",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     3,
+     3,
+     3,
+     4,
+     5,
+     2,
+     2,
+     2
+    ],
+    [
+     3,
+     3,
+     3,
+     4,
+     5,
+     5,
+     2,
+     2
+    ],
+    [
+     3,
+     4,
+     4,
+     4,
+     5,
+     5,
+     2,
+     2
+    ],
+    [
+     3,
+     6,
+     4,
+     4,
+     7,
+     7,
+     7,
+     2
+    ],
+    [
+     6,
+     6,
+     6,
+     4,
+     7,
+     7,
+     7,
+     7
+    ],
+    [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7,
+     7
+    ]
+   ],
+   "clues": {
+    "gravity": [
+     {
+      "r": 0,
+      "c": 2,
+      "v": 4
+     },
+     {
+      "r": 2,
+      "c": 6,
+      "v": 5
+     },
+     {
+      "r": 6,
+      "c": 7,
+      "v": 7
+     },
+     {
+      "r": 7,
+      "c": 6,
+      "v": 4
+     }
+    ]
+   },
+   "solution": [
+    0,
+    4,
+    2,
+    7,
+    5,
+    3,
+    6,
+    1
+   ],
+   "grade": {
+    "steps": 16,
+    "by_rule": {
+     "g-static": 1,
+     "confine-2": 1,
+     "g-split-star": 2,
+     "g-split": 2,
+     "g-closeout": 3,
+     "confine-1": 2,
+     "single": 4,
+     "lookahead": 1
+    },
+    "clue_steps": 8,
+    "clue_share": 0.5,
+    "first_rule": "clue",
+    "hardest_rule": "lookahead",
+    "max_readings": 6,
+    "star_gravity_steps": 4,
+    "variant_share": 0.312,
+    "band": 3,
+    "lookahead": 1
+   },
+   "region_sizes": [
+    5,
+    5,
+    5,
+    7,
+    8,
+    8,
+    12,
+    14
+   ],
+   "regions_alone_solutions": 106,
+   "max_value": 7,
+   "region_quality": {
+    "spread": 2.8,
+    "compact": 0.757,
+    "score": 0.577,
+    "lopsided": false
+   },
+   "numbers_act_by": 9,
+   "blank_board_stars": 0
+  },
+  {
+   "id": "gravity-06",
+   "variant": "gravity",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    [
+     4,
+     4,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2
+    ],
+    [
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     6
+    ],
+    [
+     4,
+     4,
+     5,
+     5,
+     7,
+     6,
+     6,
+     6
+    ],
+    [
+     4,
+     4,
+     5,
+     5,
+     7,
+     7,
+     6,
+     6
+    ],
+    [
+     4,
+     4,
+     5,
+     5,
+     7,
+     7,
+     6,
+     6
+    ]
+   ],
+   "clues": {
+    "gravity": [
+     {
+      "r": 1,
+      "c": 0,
+      "v": 7
+     },
+     {
+      "r": 1,
+      "c": 3,
+      "v": 7
+     },
+     {
+      "r": 3,
+      "c": 7,
+      "v": 5
+     },
+     {
+      "r": 7,
+      "c": 3,
+      "v": 5
+     }
+    ]
+   },
+   "solution": [
+    4,
+    1,
+    6,
+    2,
+    0,
+    3,
+    7,
+    5
+   ],
+   "grade": {
+    "steps": 17,
+    "by_rule": {
+     "g-static": 1,
+     "confine-2": 4,
+     "g-split": 2,
+     "confine-1": 1,
+     "g-split-star": 2,
+     "lookahead": 2,
+     "g-closeout": 2,
+     "single": 3
+    },
+    "clue_steps": 7,
+    "clue_share": 0.412,
+    "first_rule": "clue",
+    "hardest_rule": "lookahead",
+    "max_readings": 6,
+    "star_gravity_steps": 4,
+    "variant_share": 0.294,
+    "band": 3,
+    "lookahead": 2
+   },
+   "region_sizes": [
+    4,
+    5,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "regions_alone_solutions": 276,
+   "max_value": 7,
+   "region_quality": {
+    "spread": 3.0,
+    "compact": 0.736,
+    "score": 0.536,
+    "lopsided": false
+   },
+   "numbers_act_by": 15,
+   "blank_board_stars": 0
+  },
+  {
+   "id": "gravity-07",
+   "variant": "gravity",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     3,
+     3,
+     2
+    ],
+    [
+     0,
+     4,
+     4,
+     1,
+     1,
+     3,
+     3,
+     2
+    ],
+    [
+     0,
+     4,
+     4,
+     4,
+     1,
+     3,
+     3,
+     2
+    ],
+    [
+     0,
+     5,
+     5,
+     4,
+     6,
+     6,
+     2,
+     2
+    ],
+    [
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     7,
+     2
+    ],
+    [
+     5,
+     5,
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    [
+     5,
+     5,
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ]
+   ],
+   "clues": {
+    "gravity": [
+     {
+      "r": 3,
+      "c": 0,
+      "v": 5
+     },
+     {
+      "r": 6,
+      "c": 1,
+      "v": 5
+     },
+     {
+      "r": 7,
+      "c": 0,
+      "v": 0
+     },
+     {
+      "r": 7,
+      "c": 3,
+      "v": 7
+     }
+    ]
+   },
+   "solution": [
+    3,
+    0,
+    5,
+    2,
+    7,
+    1,
+    4,
+    6
+   ],
+   "grade": {
+    "steps": 19,
+    "by_rule": {
+     "g-closeout": 4,
+     "confine-2": 3,
+     "confine-1": 3,
+     "g-split-star": 2,
+     "g-split": 2,
+     "confine-3": 1,
+     "single": 3,
+     "lookahead": 1
+    },
+    "clue_steps": 8,
+    "clue_share": 0.421,
+    "first_rule": "clue",
+    "hardest_rule": "lookahead",
+    "max_readings": 5,
+    "star_gravity_steps": 5,
+    "variant_share": 0.211,
+    "band": 3,
+    "lookahead": 1
+   },
+   "region_sizes": [
+    5,
+    6,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13
+   ],
+   "regions_alone_solutions": 248,
+   "max_value": 7,
+   "region_quality": {
+    "spread": 2.6,
+    "compact": 0.71,
+    "score": 0.55,
+    "lopsided": false
+   },
+   "numbers_act_by": 9,
+   "blank_board_stars": 0
+  },
+  {
+   "id": "gravity-08",
+   "variant": "gravity",
+   "size": 8,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     4,
+     4,
+     4,
+     5,
+     3,
+     3,
+     3
+    ],
+    [
+     4,
+     4,
+     4,
+     4,
+     5,
+     6,
+     6,
+     6
+    ],
+    [
+     4,
+     4,
+     4,
+     4,
+     5,
+     6,
+     6,
+     6
+    ],
+    [
+     7,
+     7,
+     7,
+     5,
+     5,
+     5,
+     6,
+     6
+    ],
+    [
+     7,
+     7,
+     7,
+     7,
+     7,
+     5,
+     6,
+     6
+    ]
+   ],
+   "clues": {
+    "gravity": [
+     {
+      "r": 0,
+      "c": 1,
+      "v": 6
+     },
+     {
+      "r": 0,
+      "c": 5,
+      "v": 6
+     },
+     {
+      "r": 1,
+      "c": 7,
+      "v": 2
+     },
+     {
+      "r": 4,
+      "c": 4,
+      "v": 3
+     }
+    ]
+   },
+   "solution": [
+    0,
+    5,
+    3,
+    6,
+    1,
+    7,
+    4,
+    2
+   ],
+   "grade": {
+    "steps": 20,
+    "by_rule": {
+     "g-static": 2,
+     "g-split": 3,
+     "confine-2": 2,
+     "confine-3": 2,
+     "lookahead": 2,
+     "g-split-star": 2,
+     "single": 6,
+     "g-closeout": 1
+    },
+    "clue_steps": 8,
+    "clue_share": 0.4,
+    "first_rule": "clue",
+    "hardest_rule": "lookahead",
+    "max_readings": 41,
+    "star_gravity_steps": 2,
+    "variant_share": 0.35,
+    "band": 3,
+    "lookahead": 2
+   },
+   "region_sizes": [
+    6,
+    6,
+    7,
+    8,
+    8,
+    8,
+    10,
+    11
+   ],
+   "regions_alone_solutions": 386,
+   "max_value": 6,
+   "region_quality": {
+    "spread": 1.83,
+    "compact": 0.71,
+    "score": 0.627,
+    "lopsided": false
+   },
+   "numbers_act_by": 5,
+   "blank_board_stars": 0
+  }
+ ]
+}

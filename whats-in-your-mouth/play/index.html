@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff6e4"><meta name="robots" content="noindex"><title>What's in Your Mouth?</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="paper" aria-hidden="true"></canvas>
+<h1 class="sr">What's in Your Mouth?</h1>
+<main>
+<p id="say"></p>
+<div id="room" role="group" aria-label="The room"></div>
+<p id="line" aria-live="polite"></p>
+<div id="pocket" role="group" aria-label="Your pocket"><div id="things"></div><p id="only"></p><button id="next" class="main" type="button" hidden>Next</button></div>
+<div id="row"><button id="undo" type="button">Undo</button><button id="again" type="button">Start again</button><button id="levels" type="button" aria-expanded="false">Levels</button><button id="sound" type="button" aria-pressed="false">Sound off</button></div>
+</main>
+<div id="panel" role="dialog" aria-label="Levels" hidden><div><nav id="dots" aria-label="Levels"></nav><button id="shut" type="button">Close</button></div></div>
+<script src="engine.js"></script><script src="levels.js"></script><script src="art.js"></script><script src="app.js"></script>
+</body></html>

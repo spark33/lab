@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3b61f"><meta name="robots" content="noindex"><title>Never There</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<header><h1 id="name">Never There</h1><p id="goal"></p></header>
+<div id="stage"><canvas id="photo" role="img" aria-label="The photo"></canvas>
+<div class="edge" id="e-t" role="slider" tabindex="0" aria-label="Top edge" aria-orientation="vertical"></div><div class="edge" id="e-r" role="slider" tabindex="0" aria-label="Right edge"></div><div class="edge" id="e-b" role="slider" tabindex="0" aria-label="Bottom edge" aria-orientation="vertical"></div><div class="edge" id="e-l" role="slider" tabindex="0" aria-label="Left edge"></div>
+<div id="flash"></div></div>
+<div id="foot"><p id="line" aria-live="polite"></p>
+<div id="act"><button id="shutter" type="button" aria-label="Take the photo"><i></i></button><button id="undo" type="button" hidden>Undo</button><button id="next" type="button" hidden>Next</button></div>
+<div id="row"><button id="levels" type="button" aria-expanded="false">Levels</button><button id="sound" type="button" aria-pressed="false">Sound off</button></div></div>
+</main>
+<div id="panel" role="dialog" aria-modal="true" aria-label="Levels" hidden><div><h2>Never There</h2><nav id="dots" aria-label="Levels"></nav><button id="shut" type="button">Close</button></div></div>
+<script src="engine.js"></script><script src="levels.js"></script><script src="art.js"></script><script src="app.js"></script>
+</body></html>

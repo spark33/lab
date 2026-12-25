@@ -1,0 +1,776 @@
+{
+ "pack": "tutorial",
+ "schema": 1,
+ "seed": 101,
+ "rules": {
+  "stars_per_unit": 1,
+  "torus": false
+ },
+ "puzzles": [
+  {
+   "id": "tutorial-01",
+   "variant": "tutorial",
+   "size": 5,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     1,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     4,
+     4,
+     3
+    ],
+    [
+     0,
+     0,
+     4,
+     4,
+     3
+    ],
+    [
+     4,
+     4,
+     4,
+     3,
+     3
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "grade": {
+    "steps": 5,
+    "by_rule": {
+     "single": 5,
+     "clue": 0,
+     "confine": 0,
+     "lookahead": 0
+    },
+    "clue_steps": 0,
+    "clue_share": 0.0,
+    "first_rule": "single",
+    "hardest_rule": "single",
+    "band": 1
+   },
+   "region_sizes": [
+    1,
+    3,
+    6,
+    7,
+    8
+   ],
+   "region_quality": {
+    "spread": 8.0,
+    "compact": 0.723,
+    "score": 0.023,
+    "lopsided": true
+   }
+  },
+  {
+   "id": "tutorial-02",
+   "variant": "tutorial",
+   "size": 5,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     3
+    ],
+    [
+     2,
+     4,
+     3,
+     3,
+     3
+    ],
+    [
+     4,
+     4,
+     4,
+     4,
+     3
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "grade": {
+    "steps": 7,
+    "by_rule": {
+     "single": 5,
+     "clue": 0,
+     "confine": 2,
+     "lookahead": 0
+    },
+    "clue_steps": 0,
+    "clue_share": 0.0,
+    "first_rule": "confine",
+    "hardest_rule": "confine",
+    "band": 2
+   },
+   "region_sizes": [
+    2,
+    5,
+    5,
+    6,
+    7
+   ],
+   "region_quality": {
+    "spread": 3.5,
+    "compact": 0.711,
+    "score": 0.461,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "tutorial-03",
+   "variant": "tutorial",
+   "size": 6,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     2
+    ],
+    [
+     3,
+     4,
+     3,
+     5,
+     5,
+     5
+    ],
+    [
+     3,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    [
+     3,
+     4,
+     4,
+     5,
+     5,
+     5
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    3,
+    0,
+    5,
+    2,
+    4,
+    1
+   ],
+   "grade": {
+    "steps": 8,
+    "by_rule": {
+     "single": 6,
+     "clue": 0,
+     "confine": 2,
+     "lookahead": 0
+    },
+    "clue_steps": 0,
+    "clue_share": 0.0,
+    "first_rule": "confine",
+    "hardest_rule": "confine",
+    "band": 2
+   },
+   "region_sizes": [
+    3,
+    3,
+    4,
+    6,
+    10,
+    10
+   ],
+   "region_quality": {
+    "spread": 3.33,
+    "compact": 0.678,
+    "score": 0.444,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "tutorial-04",
+   "variant": "tutorial",
+   "size": 6,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     2,
+     2,
+     2,
+     1
+    ],
+    [
+     3,
+     0,
+     0,
+     4,
+     2,
+     2
+    ],
+    [
+     3,
+     0,
+     3,
+     4,
+     2,
+     5
+    ],
+    [
+     3,
+     3,
+     3,
+     5,
+     5,
+     5
+    ],
+    [
+     3,
+     3,
+     5,
+     5,
+     5,
+     5
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    4,
+    1,
+    5,
+    3,
+    0,
+    2
+   ],
+   "grade": {
+    "steps": 13,
+    "by_rule": {
+     "single": 6,
+     "clue": 0,
+     "confine": 4,
+     "lookahead": 3
+    },
+    "clue_steps": 0,
+    "clue_share": 0.0,
+    "first_rule": "confine",
+    "hardest_rule": "lookahead",
+    "band": 3
+   },
+   "region_sizes": [
+    2,
+    4,
+    6,
+    8,
+    8,
+    8
+   ],
+   "region_quality": {
+    "spread": 4.0,
+    "compact": 0.694,
+    "score": 0.394,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "tutorial-05",
+   "variant": "tutorial",
+   "size": 6,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     3,
+     4,
+     1
+    ],
+    [
+     2,
+     2,
+     2,
+     3,
+     4,
+     4
+    ],
+    [
+     2,
+     3,
+     3,
+     3,
+     3,
+     4
+    ],
+    [
+     3,
+     3,
+     3,
+     5,
+     5,
+     4
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    0,
+    3,
+    1,
+    5,
+    2,
+    4
+   ],
+   "grade": {
+    "steps": 16,
+    "by_rule": {
+     "single": 6,
+     "clue": 0,
+     "confine": 3,
+     "lookahead": 7
+    },
+    "clue_steps": 0,
+    "clue_share": 0.0,
+    "first_rule": "confine",
+    "hardest_rule": "lookahead",
+    "band": 3
+   },
+   "region_sizes": [
+    2,
+    5,
+    5,
+    7,
+    8,
+    9
+   ],
+   "region_quality": {
+    "spread": 4.5,
+    "compact": 0.647,
+    "score": 0.297,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "tutorial-06",
+   "variant": "tutorial",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     3,
+     4,
+     0,
+     1,
+     4,
+     5
+    ],
+    [
+     2,
+     3,
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    [
+     2,
+     3,
+     3,
+     4,
+     6,
+     6,
+     5
+    ],
+    [
+     3,
+     3,
+     4,
+     4,
+     6,
+     6,
+     6
+    ],
+    [
+     3,
+     4,
+     4,
+     4,
+     6,
+     6,
+     6
+    ],
+    [
+     3,
+     4,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    2,
+    4,
+    0,
+    6,
+    1,
+    3,
+    5
+   ],
+   "grade": {
+    "steps": 9,
+    "by_rule": {
+     "single": 7,
+     "clue": 0,
+     "confine": 2,
+     "lookahead": 0
+    },
+    "clue_steps": 0,
+    "clue_share": 0.0,
+    "first_rule": "confine",
+    "hardest_rule": "confine",
+    "band": 2
+   },
+   "region_sizes": [
+    3,
+    3,
+    4,
+    5,
+    8,
+    13,
+    13
+   ],
+   "region_quality": {
+    "spread": 4.33,
+    "compact": 0.688,
+    "score": 0.355,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "tutorial-07",
+   "variant": "tutorial",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     2,
+     2,
+     2,
+     0,
+     3,
+     1
+    ],
+    [
+     2,
+     2,
+     4,
+     2,
+     0,
+     3,
+     1
+    ],
+    [
+     2,
+     4,
+     4,
+     2,
+     3,
+     3,
+     1
+    ],
+    [
+     5,
+     4,
+     6,
+     6,
+     3,
+     3,
+     3
+    ],
+    [
+     5,
+     5,
+     6,
+     3,
+     3,
+     3,
+     3
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    6,
+    4,
+    2,
+    5,
+    1,
+    3,
+    0
+   ],
+   "grade": {
+    "steps": 13,
+    "by_rule": {
+     "single": 7,
+     "clue": 0,
+     "confine": 5,
+     "lookahead": 1
+    },
+    "clue_steps": 0,
+    "clue_share": 0.0,
+    "first_rule": "confine",
+    "hardest_rule": "lookahead",
+    "band": 3
+   },
+   "region_sizes": [
+    3,
+    3,
+    4,
+    8,
+    10,
+    10,
+    11
+   ],
+   "region_quality": {
+    "spread": 3.67,
+    "compact": 0.59,
+    "score": 0.324,
+    "lopsided": false
+   }
+  },
+  {
+   "id": "tutorial-08",
+   "variant": "tutorial",
+   "size": 7,
+   "torus": false,
+   "regions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     3,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     3,
+     2,
+     4,
+     4,
+     1,
+     1,
+     5
+    ],
+    [
+     2,
+     2,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    [
+     2,
+     6,
+     6,
+     6,
+     6,
+     6,
+     5
+    ],
+    [
+     6,
+     6,
+     6,
+     5,
+     5,
+     5,
+     5
+    ]
+   ],
+   "clues": {},
+   "solution": [
+    6,
+    4,
+    2,
+    0,
+    3,
+    1,
+    5
+   ],
+   "grade": {
+    "steps": 25,
+    "by_rule": {
+     "single": 7,
+     "clue": 0,
+     "confine": 6,
+     "lookahead": 12
+    },
+    "clue_steps": 0,
+    "clue_share": 0.0,
+    "first_rule": "confine",
+    "hardest_rule": "lookahead",
+    "band": 3
+   },
+   "region_sizes": [
+    2,
+    4,
+    7,
+    8,
+    9,
+    9,
+    10
+   ],
+   "region_quality": {
+    "spread": 5.0,
+    "compact": 0.724,
+    "score": 0.324,
+    "lopsided": false
+   }
+  }
+ ]
+}

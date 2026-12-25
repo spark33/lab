@@ -1,0 +1,14 @@
+// Safari's engine (Playwright WebKit on Linux), iPhone size: loads, starts, drags a ring, builds, plays a whole game. Not a real phone.
+const { webkit, devices } = require('playwright'), wait = ms => new Promise(r => setTimeout(r, ms)); let bad = 0;
+const ok = (c, m, x) => { console.log((c ? 'PASS ' : 'FAIL ') + 'webkit: ' + m + (x === undefined ? '' : ' ' + JSON.stringify(x))); if (!c) bad++; };
+(async () => {
+  const br = await webkit.launch(), c = await br.newContext({ ...devices['iPhone 14'], deviceScaleFactor: 1 }), p = await c.newPage(); p.on('pageerror', e => ok(false, 'page error', e.message)); p.on('console', m => { if (m.type() === 'error') ok(false, 'console error', m.text().slice(0, 500)); });
+  await p.goto('file://' + __dirname + '/play/index.html#seed=5'); await wait(2500); const gl = await p.evaluate(() => !!document.createElement('canvas').getContext('webgl2')); console.log('webgl2 here:', gl); await p.screenshot({ path: 'out/wk-1-title.png' });
+  if (!gl) { ok(await p.evaluate(() => !document.getElementById('nogl').hidden), 'no WebGL2 here, plain message shown'); return br.close(); }
+  await p.evaluate(() => { __f.V.fixed = 1; window.process = { env: {}, argv: [] }; window.module = { exports: {} }; window.require = () => window.WTF; window.require.main = 0; }); await p.addScriptTag({ path: 'bots.js' });
+  await p.tap('#go'); await p.waitForFunction(() => __f.V.title === 0, null, { timeout: 90000 }); await p.screenshot({ path: 'out/wk-2-ready.png' });
+  const at = (x, y) => p.evaluate(([x, y]) => __f.V.project(x, y), [x, y]), m = await p.evaluate(() => [__f.s.towers[0].mx, __f.s.towers[0].my]), a = await at(...m), b = await at(5, 3); await p.mouse.move(...a); await p.mouse.down(); await p.mouse.move(...b, { steps: 6 }); await p.mouse.up(); const n = await p.evaluate(() => [__f.s.towers[0].mx, __f.s.towers[0].my]); ok(Math.hypot(n[0] - 5, n[1] - 3) < .5, 'pointer drags the ring', [m, n]);
+  await p.tap('#go'); await wait(3000); ok(await p.evaluate(() => __f.s.phase === 'wave' && __f.s.t > 0), 'the clock runs'); await p.screenshot({ path: 'out/wk-3-wave.png' });
+  const end = await p.evaluate(() => { const f = __f, G = f.G, B = module.exports, s = f.s, o = { shape: 6, until: 6 }; f.hold = 1; const w = () => { let k = 0; while (s.phase === 'wave') { G.step(s); if (k++ % 45 === 0) B.touch(s, o); } f.drain(); }; w(); while (!['won', 'lost'].includes(s.phase)) { if (s.phase === 'cards') document.querySelectorAll('#deal button')[0].click(); B.spend(s, o); f.drain(); B.aim(s, o, G.waveDef(s.wave + 1)); f.dock(); document.getElementById('go').click(); w(); } return [s.phase, s.wave]; }); console.log('game', end); await wait(6000); ok(await p.evaluate(() => !document.getElementById('end').hidden), 'a whole game reaches its end panel'); await p.screenshot({ path: 'out/wk-4-end.png' });
+  await br.close(); process.exit(bad ? 1 : 0);
+})().catch(e => { console.log('FAIL webkit', e.stack); process.exit(1); });

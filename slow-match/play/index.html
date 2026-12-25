@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14213a"><meta name="robots" content="noindex"><title>Slow Match</title><link rel="stylesheet" href="style.css"></head><body>
+<main id="game"><header><button id="menu" type="button">Programme</button><span id="count"></span><button id="sound" type="button" aria-pressed="true">Sound on</button></header>
+<div id="stage"><canvas id="c" aria-label="Fireworks ground"></canvas><p id="name" aria-live="polite"></p></div>
+<p id="say" aria-live="polite"></p>
+<div id="guess" hidden role="group" aria-label="Which tune was it?"></div>
+<footer><button id="clear" type="button">Sweep up</button><button id="hint" type="button" hidden>Show a trail</button><button id="light" type="button" class="go">Light it</button></footer></main>
+<section id="prog" hidden aria-label="Programme"><h1>Slow Match</h1><p class="sub">Every show is a tune. You learn which one when it goes off right.</p><button id="tonight" type="button"></button><ol id="list"></ol><button id="back" type="button" class="go">Back to the ground</button></section>
+<script src="engine.js"></script><script src="levels.js"></script><script src="app.js"></script></body></html>

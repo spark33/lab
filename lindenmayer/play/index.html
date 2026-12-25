@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8ebdc">
+<title>Every Bud</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="head">
+    <div class="bar"><h1>Every Bud</h1><button id="mute" class="mute" type="button" aria-label="Mute sound" aria-pressed="false"></button><button id="plotsBtn" type="button">All plots</button></div>
+    <h2><span id="num"></span><span id="name"></span></h2>
+    <p id="text"></p>
+  </header>
+  <div id="garden"><canvas id="view" role="img" aria-label="The garden"></canvas></div>
+  <div id="growth">
+    <button id="play" type="button" aria-label="Play the growth"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M1 1v12l10-6z" fill="currentColor"/></svg></button>
+    <div id="days" role="group" aria-label="Day"></div>
+  </div>
+  <section id="card" aria-label="The twig card">
+    <div id="cardTop"><div id="tabs" role="tablist"></div><div id="tally"></div></div>
+    <div id="padBox"><svg id="pad" role="img" aria-label="Drawing pad. Drag from the twig to a dot to draw a stem."></svg><svg id="over" aria-hidden="true"></svg></div>
+  </section>
+  <div id="tools">
+    <button id="undo" type="button">Undo</button>
+    <button id="clear" type="button">Clear</button>
+    <button id="hint" type="button" hidden>Hint</button>
+    <button id="skip" type="button" hidden>Skip</button>
+    <span id="note"></span>
+    <button id="again" type="button" hidden>Try again</button>
+    <button id="press" type="button" hidden>Press this plant</button>
+    <button id="next" type="button" hidden>Next</button>
+  </div>
+</main>
+<section id="plots" hidden aria-label="All plots">
+  <div class="bar"><h1>Every Bud</h1><button id="mute2" class="mute" type="button" aria-label="Mute sound" aria-pressed="false"></button><button id="closePlots" type="button">Close</button></div>
+  <p id="sum"></p>
+  <div id="sheetRow"><button id="growAll" type="button">Grow them all</button><button id="toFree" type="button">Free plot</button></div>
+  <ol id="grid"></ol>
+</section>
+<div id="live" aria-live="polite" class="sr"></div>
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5376 @@
+{
+ "pack": "daily",
+ "schema": 1,
+ "seed": 2026,
+ "rules": {
+  "nearsight": {
+   "stars_per_unit": 1,
+   "torus": false
+  },
+  "binary": {
+   "stars_per_unit": 1,
+   "torus": false
+  },
+  "wraparound": {
+   "stars_per_unit": 1,
+   "torus": true
+  },
+  "starlight": {
+   "stars_per_unit": 1,
+   "torus": false
+  },
+  "doubles": {
+   "stars_per_unit": 2,
+   "torus": false
+  },
+  "gravity": {
+   "stars_per_unit": 1,
+   "torus": false
+  }
+ },
+ "band": {
+  "nearsight": {
+   "sizes": [
+    7,
+    8
+   ],
+   "steps": [
+    11,
+    21
+   ]
+  },
+  "binary": {
+   "sizes": [
+    6,
+    7
+   ],
+   "steps": [
+    14,
+    21
+   ]
+  },
+  "wraparound": {
+   "sizes": [
+    7,
+    8
+   ],
+   "steps": [
+    11,
+    24
+   ]
+  },
+  "starlight": {
+   "sizes": [
+    7,
+    8
+   ],
+   "steps": [
+    8,
+    13
+   ]
+  },
+  "doubles": {
+   "sizes": [
+    7,
+    8
+   ],
+   "steps": [
+    21,
+    28
+   ]
+  },
+  "gravity": {
+   "sizes": [
+    7,
+    8
+   ],
+   "steps": [
+    13,
+    17
+   ]
+  }
+ },
+ "days": [
+  {
+   "day": 1,
+   "variant": "nearsight",
+   "puzzle": {
+    "id": "daily-01",
+    "variant": "nearsight",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      2,
+      2,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      2,
+      2,
+      1,
+      3,
+      3
+     ],
+     [
+      4,
+      4,
+      4,
+      2,
+      1,
+      5,
+      3
+     ],
+     [
+      4,
+      4,
+      6,
+      6,
+      6,
+      5,
+      5
+     ],
+     [
+      4,
+      4,
+      6,
+      6,
+      6,
+      5,
+      5
+     ]
+    ],
+    "clues": {
+     "arrows": [
+      {
+       "r": 1,
+       "c": 6,
+       "dirs": [
+        "down"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 1,
+       "dirs": [
+        "right"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 5,
+       "dirs": [
+        "left"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     4,
+     0,
+     2,
+     6,
+     1,
+     3,
+     5
+    ],
+    "grade": {
+     "steps": 16,
+     "by_rule": {
+      "single": 5,
+      "clue": 7,
+      "confine": 4,
+      "lookahead": 0
+     },
+     "clue_steps": 7,
+     "clue_share": 0.438,
+     "first_rule": "clue",
+     "hardest_rule": "confine",
+     "band": 2
+    },
+    "region_sizes": [
+     3,
+     5,
+     5,
+     6,
+     7,
+     11,
+     12
+    ],
+    "regions_alone_solutions": 18,
+    "region_quality": {
+     "spread": 4.0,
+     "compact": 0.811,
+     "score": 0.511,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 2,
+   "variant": "binary",
+   "puzzle": {
+    "id": "daily-02",
+    "variant": "binary",
+    "size": 7,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "dots": [
+      {
+       "R": 5,
+       "C": 11
+      },
+      {
+       "R": 7,
+       "C": 5
+      },
+      {
+       "R": 8,
+       "C": 1
+      },
+      {
+       "R": 9,
+       "C": 8
+      }
+     ]
+    },
+    "solution": [
+     3,
+     5,
+     1,
+     4,
+     6,
+     2,
+     0
+    ],
+    "grade": {
+     "steps": 16,
+     "by_rule": {
+      "single": 4,
+      "clue": 11,
+      "confine": 0,
+      "lookahead": 1
+     },
+     "clue_steps": 11,
+     "clue_share": 0.688,
+     "first_rule": "clue",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "dot_kinds": {
+     "centre": 0,
+     "edge": 2,
+     "corner": 2
+    }
+   }
+  },
+  {
+   "day": 3,
+   "variant": "wraparound",
+   "puzzle": {
+    "id": "daily-03",
+    "variant": "wraparound",
+    "size": 7,
+    "torus": true,
+    "regions": [
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      3,
+      2,
+      4,
+      5,
+      5
+     ],
+     [
+      0,
+      5,
+      3,
+      2,
+      4,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      3,
+      3,
+      4,
+      5,
+      5
+     ],
+     [
+      5,
+      1,
+      6,
+      6,
+      4,
+      4,
+      1
+     ],
+     [
+      1,
+      1,
+      6,
+      6,
+      6,
+      4,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     4,
+     0,
+     2,
+     6,
+     3,
+     5,
+     1
+    ],
+    "grade": {
+     "steps": 17,
+     "by_rule": {
+      "single": 7,
+      "clue": 0,
+      "confine": 5,
+      "lookahead": 5
+     },
+     "clue_steps": 0,
+     "clue_share": 0.0,
+     "first_rule": "confine",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "region_sizes": [
+     4,
+     4,
+     5,
+     6,
+     9,
+     10,
+     11
+    ],
+    "region_quality": {
+     "spread": 2.75,
+     "compact": 0.505,
+     "score": 0.33,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 4,
+   "variant": "starlight",
+   "puzzle": {
+    "id": "daily-04",
+    "variant": "starlight",
+    "size": 8,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "planets": [
+      {
+       "r": 2,
+       "c": 0,
+       "lit": []
+      },
+      {
+       "r": 2,
+       "c": 1,
+       "lit": [
+        "up"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 4,
+       "lit": [
+        "up",
+        "right"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 0,
+       "lit": [
+        "right",
+        "down"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 3,
+       "lit": [
+        "down",
+        "left"
+       ]
+      },
+      {
+       "r": 5,
+       "c": 6,
+       "lit": [
+        "right",
+        "down"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     4,
+     1,
+     5,
+     2,
+     0,
+     7,
+     3,
+     6
+    ],
+    "grade": {
+     "steps": 11,
+     "by_rule": {
+      "single": 5,
+      "clue": 6,
+      "confine": 0,
+      "lookahead": 0
+     },
+     "clue_steps": 6,
+     "clue_share": 0.545,
+     "first_rule": "clue",
+     "hardest_rule": "clue",
+     "band": 1
+    },
+    "giveaways": 1,
+    "dark_planets": 1
+   }
+  },
+  {
+   "day": 5,
+   "variant": "doubles",
+   "puzzle": {
+    "id": "daily-05",
+    "variant": "doubles",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      3,
+      3,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      4,
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      4,
+      5,
+      5,
+      6,
+      6,
+      0
+     ],
+     [
+      4,
+      4,
+      5,
+      5,
+      6,
+      6,
+      6
+     ],
+     [
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      6
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     [
+      0,
+      3,
+      2
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      2,
+      5,
+      2
+     ],
+     [
+      3,
+      0,
+      1
+     ],
+     [
+      3,
+      2,
+      1
+     ],
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      4,
+      6,
+      1
+     ],
+     [
+      5,
+      0,
+      1
+     ],
+     [
+      5,
+      2,
+      1
+     ],
+     [
+      6,
+      4,
+      1
+     ],
+     [
+      6,
+      6,
+      1
+     ]
+    ],
+    "grade": {
+     "steps": 22,
+     "visible_steps": 12,
+     "by_rule": {
+      "last-cell": 7,
+      "shape-double": 1,
+      "touches-all": 7,
+      "confine-1": 1,
+      "two-line": 1,
+      "two-line-cap": 1,
+      "confine-2": 0,
+      "confine-3": 0,
+      "lookahead": 4
+     },
+     "clue_steps": 3,
+     "clue_share": 0.136,
+     "variant_share": 0.136,
+     "first_rule": "shape-double",
+     "hardest_rule": "lookahead",
+     "first_double_step": 7,
+     "band": 3
+    },
+    "doubles": 3,
+    "split_rows": 4,
+    "split_cols": 4,
+    "all_touching_regions": 1,
+    "region_sizes": [
+     2,
+     4,
+     6,
+     7,
+     7,
+     9,
+     14
+    ],
+    "one_cell_regions": 0,
+    "giveaway_doubles": 1
+   }
+  },
+  {
+   "day": 6,
+   "variant": "gravity",
+   "puzzle": {
+    "id": "daily-06",
+    "variant": "gravity",
+    "size": 8,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     [
+      4,
+      4,
+      4,
+      4,
+      5,
+      3,
+      3,
+      3
+     ],
+     [
+      4,
+      4,
+      4,
+      4,
+      5,
+      3,
+      3,
+      3
+     ],
+     [
+      6,
+      4,
+      4,
+      4,
+      5,
+      7,
+      7,
+      7
+     ],
+     [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7
+     ],
+     [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7
+     ]
+    ],
+    "clues": {
+     "gravity": [
+      {
+       "r": 2,
+       "c": 7,
+       "v": 5
+      },
+      {
+       "r": 4,
+       "c": 6,
+       "v": 5
+      },
+      {
+       "r": 6,
+       "c": 0,
+       "v": 2
+      },
+      {
+       "r": 6,
+       "c": 7,
+       "v": 4
+      },
+      {
+       "r": 7,
+       "c": 6,
+       "v": 6
+      }
+     ]
+    },
+    "solution": [
+     3,
+     6,
+     0,
+     5,
+     1,
+     4,
+     2,
+     7
+    ],
+    "grade": {
+     "steps": 15,
+     "by_rule": {
+      "g-static": 2,
+      "confine-2": 1,
+      "g-split": 2,
+      "confine-3": 1,
+      "g-split-star": 1,
+      "single": 6,
+      "g-closeout": 2
+     },
+     "clue_steps": 7,
+     "clue_share": 0.467,
+     "first_rule": "clue",
+     "hardest_rule": "confine",
+     "max_readings": 6,
+     "star_gravity_steps": 2,
+     "variant_share": 0.333,
+     "band": 2,
+     "lookahead": 0
+    },
+    "region_sizes": [
+     3,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     11
+    ],
+    "regions_alone_solutions": 248,
+    "max_value": 6,
+    "region_quality": {
+     "spread": 3.67,
+     "compact": 0.794,
+     "score": 0.527,
+     "lopsided": false
+    },
+    "numbers_act_by": 7,
+    "blank_board_stars": 0
+   }
+  },
+  {
+   "day": 7,
+   "variant": "binary",
+   "puzzle": {
+    "id": "daily-07",
+    "variant": "binary",
+    "size": 7,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "dots": [
+      {
+       "R": 3,
+       "C": 4
+      },
+      {
+       "R": 3,
+       "C": 7
+      },
+      {
+       "R": 4,
+       "C": 9
+      },
+      {
+       "R": 5,
+       "C": 6
+      },
+      {
+       "R": 6,
+       "C": 3
+      },
+      {
+       "R": 7,
+       "C": 5
+      },
+      {
+       "R": 8,
+       "C": 7
+      },
+      {
+       "R": 9,
+       "C": 10
+      }
+     ]
+    },
+    "solution": [
+     0,
+     5,
+     2,
+     4,
+     1,
+     3,
+     6
+    ],
+    "grade": {
+     "steps": 14,
+     "by_rule": {
+      "single": 3,
+      "clue": 11,
+      "confine": 0,
+      "lookahead": 0
+     },
+     "clue_steps": 11,
+     "clue_share": 0.786,
+     "first_rule": "clue",
+     "hardest_rule": "clue",
+     "band": 1
+    },
+    "dot_kinds": {
+     "centre": 0,
+     "edge": 6,
+     "corner": 2
+    }
+   }
+  },
+  {
+   "day": 8,
+   "variant": "wraparound",
+   "puzzle": {
+    "id": "daily-08",
+    "variant": "wraparound",
+    "size": 7,
+    "torus": true,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      3
+     ],
+     [
+      4,
+      0,
+      1,
+      1,
+      2,
+      4,
+      4
+     ],
+     [
+      4,
+      0,
+      5,
+      1,
+      2,
+      2,
+      4
+     ],
+     [
+      0,
+      0,
+      5,
+      6,
+      2,
+      2,
+      2
+     ],
+     [
+      3,
+      3,
+      5,
+      6,
+      2,
+      2,
+      2
+     ],
+     [
+      3,
+      5,
+      5,
+      6,
+      3,
+      3,
+      3
+     ],
+     [
+      0,
+      0,
+      5,
+      6,
+      3,
+      3,
+      3
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     0,
+     2,
+     6,
+     3,
+     5,
+     1,
+     4
+    ],
+    "grade": {
+     "steps": 11,
+     "by_rule": {
+      "single": 7,
+      "clue": 0,
+      "confine": 3,
+      "lookahead": 1
+     },
+     "clue_steps": 0,
+     "clue_share": 0.0,
+     "first_rule": "confine",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "region_sizes": [
+     4,
+     4,
+     5,
+     6,
+     9,
+     10,
+     11
+    ],
+    "region_quality": {
+     "spread": 2.75,
+     "compact": 0.563,
+     "score": 0.388,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 9,
+   "variant": "starlight",
+   "puzzle": {
+    "id": "daily-09",
+    "variant": "starlight",
+    "size": 8,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "planets": [
+      {
+       "r": 0,
+       "c": 3,
+       "lit": [
+        "down",
+        "left"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 1,
+       "lit": [
+        "down",
+        "left"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 7,
+       "lit": [
+        "up",
+        "left"
+       ]
+      },
+      {
+       "r": 5,
+       "c": 5,
+       "lit": [
+        "up",
+        "right"
+       ]
+      },
+      {
+       "r": 6,
+       "c": 3,
+       "lit": [
+        "up",
+        "left"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     2,
+     7,
+     0,
+     5,
+     3,
+     6,
+     1,
+     4
+    ],
+    "grade": {
+     "steps": 8,
+     "by_rule": {
+      "single": 3,
+      "clue": 5,
+      "confine": 0,
+      "lookahead": 0
+     },
+     "clue_steps": 5,
+     "clue_share": 0.625,
+     "first_rule": "clue",
+     "hardest_rule": "clue",
+     "band": 1
+    },
+    "giveaways": 1,
+    "dark_planets": 0
+   }
+  },
+  {
+   "day": 10,
+   "variant": "doubles",
+   "puzzle": {
+    "id": "daily-10",
+    "variant": "doubles",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2
+     ],
+     [
+      3,
+      3,
+      0,
+      0,
+      1,
+      2,
+      2
+     ],
+     [
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      3
+     ],
+     [
+      3,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     [
+      4,
+      4,
+      4,
+      5,
+      5,
+      6,
+      3
+     ],
+     [
+      4,
+      4,
+      4,
+      6,
+      6,
+      6,
+      3
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      2,
+      1
+     ],
+     [
+      1,
+      4,
+      1
+     ],
+     [
+      1,
+      6,
+      1
+     ],
+     [
+      2,
+      0,
+      1
+     ],
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      3,
+      4,
+      1
+     ],
+     [
+      3,
+      6,
+      1
+     ],
+     [
+      4,
+      1,
+      2
+     ],
+     [
+      5,
+      3,
+      2
+     ],
+     [
+      6,
+      5,
+      2
+     ]
+    ],
+    "grade": {
+     "steps": 21,
+     "visible_steps": 12,
+     "by_rule": {
+      "last-cell": 7,
+      "shape-double": 1,
+      "touches-all": 6,
+      "confine-1": 1,
+      "two-line": 0,
+      "two-line-cap": 2,
+      "confine-2": 0,
+      "confine-3": 0,
+      "lookahead": 4
+     },
+     "clue_steps": 3,
+     "clue_share": 0.143,
+     "variant_share": 0.143,
+     "first_rule": "shape-double",
+     "hardest_rule": "lookahead",
+     "first_double_step": 7,
+     "band": 3
+    },
+    "doubles": 3,
+    "split_rows": 4,
+    "split_cols": 4,
+    "all_touching_regions": 1,
+    "region_sizes": [
+     2,
+     4,
+     6,
+     7,
+     8,
+     8,
+     14
+    ],
+    "one_cell_regions": 0,
+    "giveaway_doubles": 1
+   }
+  },
+  {
+   "day": 11,
+   "variant": "gravity",
+   "puzzle": {
+    "id": "daily-11",
+    "variant": "gravity",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      1,
+      2,
+      3,
+      3,
+      3
+     ],
+     [
+      0,
+      0,
+      1,
+      2,
+      3,
+      3,
+      3
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      3,
+      3,
+      3
+     ],
+     [
+      4,
+      4,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     [
+      4,
+      4,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     [
+      4,
+      4,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     [
+      4,
+      4,
+      2,
+      2,
+      6,
+      6,
+      6
+     ]
+    ],
+    "clues": {
+     "gravity": [
+      {
+       "r": 0,
+       "c": 4,
+       "v": 3
+      },
+      {
+       "r": 2,
+       "c": 0,
+       "v": 5
+      },
+      {
+       "r": 6,
+       "c": 0,
+       "v": 0
+      }
+     ]
+    },
+    "solution": [
+     0,
+     6,
+     2,
+     4,
+     1,
+     3,
+     5
+    ],
+    "grade": {
+     "steps": 13,
+     "by_rule": {
+      "g-static": 1,
+      "g-closeout": 2,
+      "confine-3": 1,
+      "g-split-star": 2,
+      "single": 5,
+      "g-split": 1,
+      "lookahead": 1
+     },
+     "clue_steps": 6,
+     "clue_share": 0.462,
+     "first_rule": "clue",
+     "hardest_rule": "lookahead",
+     "max_readings": 11,
+     "star_gravity_steps": 2,
+     "variant_share": 0.308,
+     "band": 3,
+     "lookahead": 1
+    },
+    "region_sizes": [
+     3,
+     4,
+     5,
+     8,
+     9,
+     9,
+     11
+    ],
+    "regions_alone_solutions": 75,
+    "max_value": 5,
+    "region_quality": {
+     "spread": 3.67,
+     "compact": 0.898,
+     "score": 0.631,
+     "lopsided": false
+    },
+    "numbers_act_by": 4,
+    "blank_board_stars": 0
+   }
+  },
+  {
+   "day": 12,
+   "variant": "nearsight",
+   "puzzle": {
+    "id": "daily-12",
+    "variant": "nearsight",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      3,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      3,
+      3,
+      3,
+      4,
+      4,
+      2,
+      5
+     ],
+     [
+      3,
+      3,
+      5,
+      4,
+      4,
+      4,
+      5
+     ],
+     [
+      6,
+      6,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     [
+      6,
+      6,
+      5,
+      5,
+      5,
+      5,
+      5
+     ]
+    ],
+    "clues": {
+     "arrows": [
+      {
+       "r": 0,
+       "c": 0,
+       "dirs": [
+        "right"
+       ]
+      },
+      {
+       "r": 0,
+       "c": 2,
+       "dirs": [
+        "right"
+       ]
+      },
+      {
+       "r": 4,
+       "c": 6,
+       "dirs": [
+        "down",
+        "left"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     3,
+     1,
+     5,
+     2,
+     4,
+     0,
+     6
+    ],
+    "grade": {
+     "steps": 11,
+     "by_rule": {
+      "single": 4,
+      "clue": 5,
+      "confine": 0,
+      "lookahead": 2
+     },
+     "clue_steps": 5,
+     "clue_share": 0.455,
+     "first_rule": "clue",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "region_sizes": [
+     4,
+     5,
+     5,
+     6,
+     8,
+     8,
+     13
+    ],
+    "regions_alone_solutions": 80,
+    "region_quality": {
+     "spread": 3.25,
+     "compact": 0.791,
+     "score": 0.566,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 13,
+   "variant": "wraparound",
+   "puzzle": {
+    "id": "daily-13",
+    "variant": "wraparound",
+    "size": 7,
+    "torus": true,
+    "regions": [
+     [
+      0,
+      0,
+      1,
+      2,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      2,
+      2,
+      3,
+      4,
+      4
+     ],
+     [
+      0,
+      5,
+      5,
+      5,
+      3,
+      3,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      5,
+      5,
+      3,
+      4
+     ],
+     [
+      0,
+      6,
+      6,
+      6,
+      1,
+      4,
+      4
+     ],
+     [
+      6,
+      6,
+      1,
+      6,
+      1,
+      4,
+      6
+     ],
+     [
+      6,
+      0,
+      1,
+      1,
+      1,
+      6,
+      6
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     0,
+     2,
+     5,
+     3,
+     6,
+     1,
+     4
+    ],
+    "grade": {
+     "steps": 22,
+     "by_rule": {
+      "single": 7,
+      "clue": 0,
+      "confine": 5,
+      "lookahead": 10
+     },
+     "clue_steps": 0,
+     "clue_share": 0.0,
+     "first_rule": "lookahead",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "region_sizes": [
+     4,
+     4,
+     5,
+     7,
+     8,
+     10,
+     11
+    ],
+    "region_quality": {
+     "spread": 2.75,
+     "compact": 0.534,
+     "score": 0.359,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 14,
+   "variant": "starlight",
+   "puzzle": {
+    "id": "daily-14",
+    "variant": "starlight",
+    "size": 8,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "planets": [
+      {
+       "r": 1,
+       "c": 7,
+       "lit": [
+        "up",
+        "left"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 1,
+       "lit": [
+        "right",
+        "down"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 4,
+       "lit": [
+        "down",
+        "left"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 5,
+       "lit": []
+      },
+      {
+       "r": 4,
+       "c": 5,
+       "lit": [
+        "right",
+        "down"
+       ]
+      },
+      {
+       "r": 6,
+       "c": 2,
+       "lit": [
+        "up",
+        "right"
+       ]
+      },
+      {
+       "r": 7,
+       "c": 4,
+       "lit": [
+        "up",
+        "right"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     7,
+     0,
+     2,
+     4,
+     6,
+     1,
+     3,
+     5
+    ],
+    "grade": {
+     "steps": 12,
+     "by_rule": {
+      "single": 5,
+      "clue": 7,
+      "confine": 0,
+      "lookahead": 0
+     },
+     "clue_steps": 7,
+     "clue_share": 0.583,
+     "first_rule": "clue",
+     "hardest_rule": "clue",
+     "band": 1
+    },
+    "giveaways": 1,
+    "dark_planets": 1
+   }
+  },
+  {
+   "day": 15,
+   "variant": "doubles",
+   "puzzle": {
+    "id": "daily-15",
+    "variant": "doubles",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      3,
+      4,
+      4,
+      1,
+      1,
+      2
+     ],
+     [
+      0,
+      3,
+      3,
+      3,
+      5,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      5,
+      5,
+      5,
+      1
+     ],
+     [
+      6,
+      0,
+      0,
+      0,
+      0,
+      5,
+      5
+     ],
+     [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      5
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      2,
+      1
+     ],
+     [
+      1,
+      5,
+      2
+     ],
+     [
+      2,
+      3,
+      2
+     ],
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      4,
+      6,
+      1
+     ],
+     [
+      5,
+      0,
+      1
+     ],
+     [
+      5,
+      2,
+      1
+     ],
+     [
+      6,
+      4,
+      1
+     ],
+     [
+      6,
+      6,
+      1
+     ]
+    ],
+    "grade": {
+     "steps": 27,
+     "visible_steps": 16,
+     "by_rule": {
+      "last-cell": 8,
+      "shape-double": 2,
+      "touches-all": 6,
+      "confine-1": 1,
+      "two-line": 2,
+      "two-line-cap": 4,
+      "confine-2": 0,
+      "confine-3": 0,
+      "lookahead": 4
+     },
+     "clue_steps": 8,
+     "clue_share": 0.296,
+     "variant_share": 0.296,
+     "first_rule": "shape-double",
+     "hardest_rule": "lookahead",
+     "first_double_step": 8,
+     "band": 3
+    },
+    "doubles": 3,
+    "split_rows": 4,
+    "split_cols": 4,
+    "all_touching_regions": 1,
+    "region_sizes": [
+     2,
+     4,
+     6,
+     7,
+     7,
+     10,
+     13
+    ],
+    "one_cell_regions": 0,
+    "giveaway_doubles": 1
+   }
+  },
+  {
+   "day": 16,
+   "variant": "gravity",
+   "puzzle": {
+    "id": "daily-16",
+    "variant": "gravity",
+    "size": 8,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     [
+      5,
+      3,
+      5,
+      5,
+      4,
+      4,
+      4,
+      6
+     ],
+     [
+      5,
+      5,
+      5,
+      5,
+      7,
+      7,
+      6,
+      6
+     ],
+     [
+      5,
+      5,
+      5,
+      7,
+      7,
+      7,
+      6,
+      6
+     ],
+     [
+      5,
+      5,
+      7,
+      7,
+      7,
+      7,
+      6,
+      6
+     ]
+    ],
+    "clues": {
+     "gravity": [
+      {
+       "r": 0,
+       "c": 5,
+       "v": 3
+      },
+      {
+       "r": 0,
+       "c": 6,
+       "v": 3
+      },
+      {
+       "r": 3,
+       "c": 1,
+       "v": 6
+      },
+      {
+       "r": 5,
+       "c": 0,
+       "v": 6
+      },
+      {
+       "r": 5,
+       "c": 4,
+       "v": 8
+      }
+     ]
+    },
+    "solution": [
+     3,
+     0,
+     4,
+     2,
+     6,
+     1,
+     5,
+     7
+    ],
+    "grade": {
+     "steps": 16,
+     "by_rule": {
+      "g-static": 2,
+      "confine-2": 1,
+      "confine-3": 2,
+      "confine-1": 2,
+      "g-split-star": 3,
+      "single": 3,
+      "g-closeout": 3
+     },
+     "clue_steps": 8,
+     "clue_share": 0.5,
+     "first_rule": "clue",
+     "hardest_rule": "confine",
+     "max_readings": 11,
+     "star_gravity_steps": 5,
+     "variant_share": 0.312,
+     "band": 2,
+     "lookahead": 0
+    },
+    "region_sizes": [
+     3,
+     7,
+     7,
+     7,
+     8,
+     9,
+     11,
+     12
+    ],
+    "regions_alone_solutions": 313,
+    "max_value": 8,
+    "region_quality": {
+     "spread": 4.0,
+     "compact": 0.753,
+     "score": 0.453,
+     "lopsided": false
+    },
+    "numbers_act_by": 12,
+    "blank_board_stars": 0
+   }
+  },
+  {
+   "day": 17,
+   "variant": "nearsight",
+   "puzzle": {
+    "id": "daily-17",
+    "variant": "nearsight",
+    "size": 8,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     [
+      0,
+      4,
+      4,
+      5,
+      5,
+      5,
+      2,
+      6
+     ],
+     [
+      0,
+      4,
+      4,
+      7,
+      7,
+      5,
+      6,
+      6
+     ],
+     [
+      0,
+      4,
+      4,
+      7,
+      5,
+      5,
+      6,
+      6
+     ],
+     [
+      0,
+      4,
+      4,
+      7,
+      7,
+      7,
+      7,
+      6
+     ]
+    ],
+    "clues": {
+     "arrows": [
+      {
+       "r": 1,
+       "c": 1,
+       "dirs": [
+        "right"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 1,
+       "dirs": [
+        "right"
+       ]
+      },
+      {
+       "r": 5,
+       "c": 4,
+       "dirs": [
+        "right"
+       ]
+      },
+      {
+       "r": 6,
+       "c": 3,
+       "dirs": [
+        "down"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     6,
+     2,
+     4,
+     0,
+     7,
+     5,
+     1,
+     3
+    ],
+    "grade": {
+     "steps": 19,
+     "by_rule": {
+      "single": 6,
+      "clue": 8,
+      "confine": 3,
+      "lookahead": 2
+     },
+     "clue_steps": 8,
+     "clue_share": 0.421,
+     "first_rule": "clue",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "region_sizes": [
+     4,
+     6,
+     6,
+     6,
+     7,
+     8,
+     13,
+     14
+    ],
+    "regions_alone_solutions": 161,
+    "region_quality": {
+     "spread": 3.5,
+     "compact": 0.721,
+     "score": 0.471,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 18,
+   "variant": "binary",
+   "puzzle": {
+    "id": "daily-18",
+    "variant": "binary",
+    "size": 7,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "dots": [
+      {
+       "R": 3,
+       "C": 7
+      },
+      {
+       "R": 4,
+       "C": 3
+      },
+      {
+       "R": 4,
+       "C": 9
+      },
+      {
+       "R": 6,
+       "C": 1
+      },
+      {
+       "R": 7,
+       "C": 4
+      },
+      {
+       "R": 9,
+       "C": 10
+      }
+     ]
+    },
+    "solution": [
+     3,
+     5,
+     1,
+     4,
+     0,
+     2,
+     6
+    ],
+    "grade": {
+     "steps": 19,
+     "by_rule": {
+      "single": 4,
+      "clue": 14,
+      "confine": 0,
+      "lookahead": 1
+     },
+     "clue_steps": 14,
+     "clue_share": 0.737,
+     "first_rule": "clue",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "dot_kinds": {
+     "centre": 0,
+     "edge": 5,
+     "corner": 1
+    }
+   }
+  },
+  {
+   "day": 19,
+   "variant": "starlight",
+   "puzzle": {
+    "id": "daily-19",
+    "variant": "starlight",
+    "size": 7,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "planets": [
+      {
+       "r": 1,
+       "c": 0,
+       "lit": [
+        "up",
+        "right"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 3,
+       "lit": [
+        "up",
+        "left"
+       ]
+      },
+      {
+       "r": 5,
+       "c": 6,
+       "lit": [
+        "up",
+        "left"
+       ]
+      },
+      {
+       "r": 6,
+       "c": 2,
+       "lit": [
+        "up",
+        "left"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     0,
+     3,
+     5,
+     2,
+     6,
+     4,
+     1
+    ],
+    "grade": {
+     "steps": 10,
+     "by_rule": {
+      "single": 5,
+      "clue": 4,
+      "confine": 0,
+      "lookahead": 1
+     },
+     "clue_steps": 4,
+     "clue_share": 0.4,
+     "first_rule": "clue",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "giveaways": 1,
+    "dark_planets": 0
+   }
+  },
+  {
+   "day": 20,
+   "variant": "doubles",
+   "puzzle": {
+    "id": "daily-20",
+    "variant": "doubles",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      1,
+      3,
+      3,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      4,
+      4,
+      2,
+      4
+     ],
+     [
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     [
+      5,
+      0,
+      0,
+      0,
+      6,
+      6,
+      4
+     ],
+     [
+      5,
+      0,
+      0,
+      5,
+      5,
+      6,
+      6
+     ],
+     [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      1,
+      3,
+      2
+     ],
+     [
+      2,
+      5,
+      2
+     ],
+     [
+      3,
+      0,
+      1
+     ],
+     [
+      3,
+      2,
+      1
+     ],
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      4,
+      6,
+      1
+     ],
+     [
+      5,
+      0,
+      1
+     ],
+     [
+      5,
+      2,
+      1
+     ],
+     [
+      6,
+      4,
+      1
+     ],
+     [
+      6,
+      6,
+      1
+     ]
+    ],
+    "grade": {
+     "steps": 21,
+     "visible_steps": 13,
+     "by_rule": {
+      "last-cell": 7,
+      "shape-double": 2,
+      "touches-all": 7,
+      "confine-1": 2,
+      "two-line": 0,
+      "two-line-cap": 2,
+      "confine-2": 0,
+      "confine-3": 0,
+      "lookahead": 1
+     },
+     "clue_steps": 4,
+     "clue_share": 0.19,
+     "variant_share": 0.19,
+     "first_rule": "shape-double",
+     "hardest_rule": "lookahead",
+     "first_double_step": 10,
+     "band": 3
+    },
+    "doubles": 3,
+    "split_rows": 4,
+    "split_cols": 4,
+    "all_touching_regions": 1,
+    "region_sizes": [
+     2,
+     5,
+     5,
+     5,
+     9,
+     10,
+     13
+    ],
+    "one_cell_regions": 0,
+    "giveaway_doubles": 1
+   }
+  },
+  {
+   "day": 21,
+   "variant": "gravity",
+   "puzzle": {
+    "id": "daily-21",
+    "variant": "gravity",
+    "size": 8,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      3,
+      3,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5
+     ],
+     [
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5
+     ],
+     [
+      3,
+      3,
+      6,
+      6,
+      4,
+      4,
+      5,
+      5
+     ],
+     [
+      3,
+      6,
+      6,
+      7,
+      7,
+      7,
+      5,
+      5
+     ],
+     [
+      3,
+      7,
+      7,
+      7,
+      7,
+      7,
+      5,
+      5
+     ]
+    ],
+    "clues": {
+     "gravity": [
+      {
+       "r": 2,
+       "c": 4,
+       "v": 4
+      },
+      {
+       "r": 4,
+       "c": 6,
+       "v": 5
+      },
+      {
+       "r": 5,
+       "c": 3,
+       "v": 7
+      },
+      {
+       "r": 7,
+       "c": 1,
+       "v": 1
+      }
+     ]
+    },
+    "solution": [
+     0,
+     6,
+     3,
+     1,
+     5,
+     2,
+     7,
+     4
+    ],
+    "grade": {
+     "steps": 14,
+     "by_rule": {
+      "g-static": 1,
+      "single": 5,
+      "g-split": 3,
+      "g-closeout": 3,
+      "confine-2": 1,
+      "g-split-star": 1
+     },
+     "clue_steps": 8,
+     "clue_share": 0.571,
+     "first_rule": "clue",
+     "hardest_rule": "confine",
+     "max_readings": 12,
+     "star_gravity_steps": 3,
+     "variant_share": 0.357,
+     "band": 2,
+     "lookahead": 0
+    },
+    "region_sizes": [
+     4,
+     6,
+     6,
+     7,
+     8,
+     9,
+     10,
+     14
+    ],
+    "regions_alone_solutions": 346,
+    "max_value": 7,
+    "region_quality": {
+     "spread": 3.5,
+     "compact": 0.853,
+     "score": 0.603,
+     "lopsided": false
+    },
+    "numbers_act_by": 10,
+    "blank_board_stars": 0
+   }
+  },
+  {
+   "day": 22,
+   "variant": "nearsight",
+   "puzzle": {
+    "id": "daily-22",
+    "variant": "nearsight",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2,
+      1,
+      3,
+      3,
+      4
+     ],
+     [
+      2,
+      2,
+      5,
+      3,
+      3,
+      3,
+      4
+     ],
+     [
+      2,
+      2,
+      5,
+      5,
+      6,
+      3,
+      4
+     ],
+     [
+      2,
+      2,
+      6,
+      5,
+      6,
+      3,
+      4
+     ],
+     [
+      2,
+      2,
+      6,
+      6,
+      6,
+      4,
+      4
+     ]
+    ],
+    "clues": {
+     "arrows": [
+      {
+       "r": 1,
+       "c": 1,
+       "dirs": [
+        "down"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 5,
+       "dirs": [
+        "left"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 6,
+       "dirs": [
+        "left"
+       ]
+      },
+      {
+       "r": 4,
+       "c": 3,
+       "dirs": [
+        "left"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     0,
+     4,
+     1,
+     5,
+     2,
+     6,
+     3
+    ],
+    "grade": {
+     "steps": 14,
+     "by_rule": {
+      "single": 5,
+      "clue": 6,
+      "confine": 3,
+      "lookahead": 0
+     },
+     "clue_steps": 6,
+     "clue_share": 0.429,
+     "first_rule": "clue",
+     "hardest_rule": "confine",
+     "band": 2
+    },
+    "region_sizes": [
+     4,
+     4,
+     6,
+     6,
+     7,
+     9,
+     13
+    ],
+    "regions_alone_solutions": 45,
+    "region_quality": {
+     "spread": 3.25,
+     "compact": 0.665,
+     "score": 0.44,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 23,
+   "variant": "binary",
+   "puzzle": {
+    "id": "daily-23",
+    "variant": "binary",
+    "size": 7,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "dots": [
+      {
+       "R": 3,
+       "C": 4
+      },
+      {
+       "R": 3,
+       "C": 5
+      },
+      {
+       "R": 4,
+       "C": 1
+      },
+      {
+       "R": 5,
+       "C": 9
+      },
+      {
+       "R": 7,
+       "C": 3
+      },
+      {
+       "R": 9,
+       "C": 2
+      }
+     ]
+    },
+    "solution": [
+     5,
+     1,
+     3,
+     0,
+     6,
+     4,
+     2
+    ],
+    "grade": {
+     "steps": 14,
+     "by_rule": {
+      "single": 2,
+      "clue": 12,
+      "confine": 0,
+      "lookahead": 0
+     },
+     "clue_steps": 12,
+     "clue_share": 0.857,
+     "first_rule": "clue",
+     "hardest_rule": "clue",
+     "band": 1
+    },
+    "dot_kinds": {
+     "centre": 0,
+     "edge": 3,
+     "corner": 3
+    }
+   }
+  },
+  {
+   "day": 24,
+   "variant": "wraparound",
+   "puzzle": {
+    "id": "daily-24",
+    "variant": "wraparound",
+    "size": 7,
+    "torus": true,
+    "regions": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      4,
+      0
+     ],
+     [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0
+     ],
+     [
+      5,
+      2,
+      5,
+      5,
+      5,
+      5,
+      0
+     ],
+     [
+      5,
+      6,
+      6,
+      5,
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      1,
+      6,
+      6,
+      4,
+      4,
+      0
+     ],
+     [
+      0,
+      1,
+      3,
+      4,
+      4,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      3,
+      3,
+      4,
+      4,
+      0
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     6,
+     4,
+     0,
+     2,
+     5,
+     1,
+     3
+    ],
+    "grade": {
+     "steps": 13,
+     "by_rule": {
+      "single": 7,
+      "clue": 0,
+      "confine": 4,
+      "lookahead": 2
+     },
+     "clue_steps": 0,
+     "clue_share": 0.0,
+     "first_rule": "confine",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "region_sizes": [
+     4,
+     4,
+     4,
+     6,
+     8,
+     11,
+     12
+    ],
+    "region_quality": {
+     "spread": 3.0,
+     "compact": 0.453,
+     "score": 0.253,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 25,
+   "variant": "doubles",
+   "puzzle": {
+    "id": "daily-25",
+    "variant": "doubles",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      0,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      4,
+      4,
+      3,
+      5
+     ],
+     [
+      0,
+      0,
+      6,
+      4,
+      3,
+      3,
+      5
+     ],
+     [
+      0,
+      6,
+      6,
+      4,
+      3,
+      5,
+      5
+     ],
+     [
+      6,
+      6,
+      3,
+      3,
+      3,
+      5,
+      5
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      6,
+      1
+     ],
+     [
+      1,
+      3,
+      2
+     ],
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      6,
+      1
+     ],
+     [
+      3,
+      4,
+      2
+     ],
+     [
+      4,
+      0,
+      1
+     ],
+     [
+      4,
+      2,
+      1
+     ],
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      6,
+      0,
+      1
+     ],
+     [
+      6,
+      2,
+      1
+     ]
+    ],
+    "grade": {
+     "steps": 28,
+     "visible_steps": 15,
+     "by_rule": {
+      "last-cell": 7,
+      "shape-double": 2,
+      "touches-all": 5,
+      "confine-1": 1,
+      "two-line": 2,
+      "two-line-cap": 5,
+      "confine-2": 0,
+      "confine-3": 0,
+      "lookahead": 6
+     },
+     "clue_steps": 9,
+     "clue_share": 0.321,
+     "variant_share": 0.321,
+     "first_rule": "shape-double",
+     "hardest_rule": "lookahead",
+     "first_double_step": 5,
+     "band": 3
+    },
+    "doubles": 3,
+    "split_rows": 4,
+    "split_cols": 4,
+    "all_touching_regions": 1,
+    "region_sizes": [
+     2,
+     4,
+     5,
+     6,
+     9,
+     10,
+     13
+    ],
+    "one_cell_regions": 0,
+    "giveaway_doubles": 1
+   }
+  },
+  {
+   "day": 26,
+   "variant": "gravity",
+   "puzzle": {
+    "id": "daily-26",
+    "variant": "gravity",
+    "size": 8,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      3,
+      3,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      1
+     ],
+     [
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4
+     ],
+     [
+      5,
+      5,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4
+     ],
+     [
+      5,
+      5,
+      5,
+      3,
+      4,
+      4,
+      4,
+      4
+     ],
+     [
+      5,
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      7
+     ],
+     [
+      5,
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      7
+     ]
+    ],
+    "clues": {
+     "gravity": [
+      {
+       "r": 0,
+       "c": 1,
+       "v": 5
+      },
+      {
+       "r": 0,
+       "c": 2,
+       "v": 6
+      },
+      {
+       "r": 0,
+       "c": 3,
+       "v": 4
+      },
+      {
+       "r": 2,
+       "c": 6,
+       "v": 4
+      },
+      {
+       "r": 6,
+       "c": 7,
+       "v": 2
+      }
+     ]
+    },
+    "solution": [
+     7,
+     2,
+     4,
+     1,
+     6,
+     0,
+     5,
+     3
+    ],
+    "grade": {
+     "steps": 17,
+     "by_rule": {
+      "g-static": 1,
+      "confine-2": 1,
+      "g-split": 2,
+      "confine-1": 2,
+      "lookahead": 2,
+      "g-split-star": 1,
+      "single": 5,
+      "g-closeout": 3
+     },
+     "clue_steps": 7,
+     "clue_share": 0.412,
+     "first_rule": "clue",
+     "hardest_rule": "lookahead",
+     "max_readings": 10,
+     "star_gravity_steps": 3,
+     "variant_share": 0.235,
+     "band": 3,
+     "lookahead": 2
+    },
+    "region_sizes": [
+     4,
+     5,
+     6,
+     6,
+     9,
+     11,
+     11,
+     12
+    ],
+    "regions_alone_solutions": 274,
+    "max_value": 6,
+    "region_quality": {
+     "spread": 3.0,
+     "compact": 0.808,
+     "score": 0.608,
+     "lopsided": false
+    },
+    "numbers_act_by": 13,
+    "blank_board_stars": 0
+   }
+  },
+  {
+   "day": 27,
+   "variant": "nearsight",
+   "puzzle": {
+    "id": "daily-27",
+    "variant": "nearsight",
+    "size": 8,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      2,
+      3,
+      3,
+      1,
+      4,
+      4,
+      4
+     ],
+     [
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4
+     ],
+     [
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     [
+      6,
+      2,
+      6,
+      3,
+      7,
+      7,
+      5,
+      5
+     ],
+     [
+      6,
+      6,
+      6,
+      5,
+      7,
+      7,
+      5,
+      5
+     ],
+     [
+      6,
+      6,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ]
+    ],
+    "clues": {
+     "arrows": [
+      {
+       "r": 0,
+       "c": 0,
+       "dirs": [
+        "down",
+        "right"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 4,
+       "dirs": [
+        "left"
+       ]
+      },
+      {
+       "r": 5,
+       "c": 5,
+       "dirs": [
+        "left"
+       ]
+      },
+      {
+       "r": 7,
+       "c": 7,
+       "dirs": [
+        "left"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     6,
+     2,
+     7,
+     3,
+     1,
+     4,
+     0,
+     5
+    ],
+    "grade": {
+     "steps": 21,
+     "by_rule": {
+      "single": 6,
+      "clue": 12,
+      "confine": 3,
+      "lookahead": 0
+     },
+     "clue_steps": 12,
+     "clue_share": 0.571,
+     "first_rule": "clue",
+     "hardest_rule": "confine",
+     "band": 2
+    },
+    "region_sizes": [
+     4,
+     6,
+     7,
+     7,
+     9,
+     9,
+     10,
+     12
+    ],
+    "regions_alone_solutions": 405,
+    "region_quality": {
+     "spread": 3.0,
+     "compact": 0.707,
+     "score": 0.507,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 28,
+   "variant": "binary",
+   "puzzle": {
+    "id": "daily-28",
+    "variant": "binary",
+    "size": 7,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "dots": [
+      {
+       "R": 2,
+       "C": 5
+      },
+      {
+       "R": 3,
+       "C": 7
+      },
+      {
+       "R": 4,
+       "C": 5
+      },
+      {
+       "R": 5,
+       "C": 9
+      },
+      {
+       "R": 6,
+       "C": 9
+      },
+      {
+       "R": 7,
+       "C": 7
+      },
+      {
+       "R": 9,
+       "C": 7
+      },
+      {
+       "R": 11,
+       "C": 5
+      }
+     ]
+    },
+    "solution": [
+     5,
+     3,
+     0,
+     2,
+     6,
+     1,
+     4
+    ],
+    "grade": {
+     "steps": 21,
+     "by_rule": {
+      "single": 4,
+      "clue": 17,
+      "confine": 0,
+      "lookahead": 0
+     },
+     "clue_steps": 17,
+     "clue_share": 0.81,
+     "first_rule": "clue",
+     "hardest_rule": "clue",
+     "band": 1
+    },
+    "dot_kinds": {
+     "centre": 0,
+     "edge": 3,
+     "corner": 5
+    }
+   }
+  },
+  {
+   "day": 29,
+   "variant": "wraparound",
+   "puzzle": {
+    "id": "daily-29",
+    "variant": "wraparound",
+    "size": 8,
+    "torus": true,
+    "regions": [
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      3,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      4
+     ],
+     [
+      0,
+      1,
+      4,
+      4,
+      4,
+      3,
+      0,
+      0
+     ],
+     [
+      5,
+      5,
+      4,
+      2,
+      2,
+      3,
+      3,
+      3
+     ],
+     [
+      6,
+      5,
+      4,
+      4,
+      2,
+      2,
+      2,
+      3
+     ],
+     [
+      6,
+      5,
+      4,
+      2,
+      2,
+      3,
+      3,
+      3
+     ],
+     [
+      6,
+      6,
+      4,
+      2,
+      2,
+      2,
+      3,
+      0
+     ],
+     [
+      7,
+      7,
+      7,
+      7,
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     7,
+     2,
+     4,
+     1,
+     5,
+     0,
+     6,
+     3
+    ],
+    "grade": {
+     "steps": 24,
+     "by_rule": {
+      "single": 8,
+      "clue": 0,
+      "confine": 5,
+      "lookahead": 11
+     },
+     "clue_steps": 0,
+     "clue_share": 0.0,
+     "first_rule": "confine",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "region_sizes": [
+     4,
+     4,
+     4,
+     8,
+     9,
+     11,
+     12,
+     12
+    ],
+    "region_quality": {
+     "spread": 3.0,
+     "compact": 0.486,
+     "score": 0.286,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 30,
+   "variant": "starlight",
+   "puzzle": {
+    "id": "daily-30",
+    "variant": "starlight",
+    "size": 8,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "planets": [
+      {
+       "r": 1,
+       "c": 2,
+       "lit": [
+        "down",
+        "left"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 7,
+       "lit": [
+        "up"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 0,
+       "lit": [
+        "right",
+        "down"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 4,
+       "lit": [
+        "down",
+        "left"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 6,
+       "lit": [
+        "up"
+       ]
+      },
+      {
+       "r": 5,
+       "c": 3,
+       "lit": [
+        "down",
+        "left"
+       ]
+      },
+      {
+       "r": 7,
+       "c": 5,
+       "lit": [
+        "up",
+        "left"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     7,
+     1,
+     6,
+     2,
+     4,
+     0,
+     5,
+     3
+    ],
+    "grade": {
+     "steps": 13,
+     "by_rule": {
+      "single": 6,
+      "clue": 6,
+      "confine": 0,
+      "lookahead": 1
+     },
+     "clue_steps": 6,
+     "clue_share": 0.462,
+     "first_rule": "clue",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "giveaways": 1,
+    "dark_planets": 0
+   }
+  },
+  {
+   "day": 31,
+   "variant": "gravity",
+   "puzzle": {
+    "id": "daily-31",
+    "variant": "gravity",
+    "size": 8,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1
+     ],
+     [
+      0,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4
+     ],
+     [
+      0,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4
+     ],
+     [
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      4,
+      4
+     ],
+     [
+      5,
+      6,
+      6,
+      6,
+      7,
+      7,
+      4,
+      4
+     ],
+     [
+      5,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7,
+      7
+     ]
+    ],
+    "clues": {
+     "gravity": [
+      {
+       "r": 0,
+       "c": 3,
+       "v": 3
+      },
+      {
+       "r": 5,
+       "c": 6,
+       "v": 7
+      },
+      {
+       "r": 6,
+       "c": 0,
+       "v": 6
+      },
+      {
+       "r": 7,
+       "c": 1,
+       "v": 5
+      }
+     ]
+    },
+    "solution": [
+     6,
+     1,
+     3,
+     5,
+     7,
+     0,
+     2,
+     4
+    ],
+    "grade": {
+     "steps": 14,
+     "by_rule": {
+      "g-static": 1,
+      "confine-2": 1,
+      "g-split": 3,
+      "confine-1": 1,
+      "g-split-star": 1,
+      "single": 6,
+      "g-closeout": 1
+     },
+     "clue_steps": 6,
+     "clue_share": 0.429,
+     "first_rule": "clue",
+     "hardest_rule": "confine",
+     "max_readings": 18,
+     "star_gravity_steps": 2,
+     "variant_share": 0.357,
+     "band": 2,
+     "lookahead": 0
+    },
+    "region_sizes": [
+     4,
+     5,
+     7,
+     7,
+     9,
+     9,
+     10,
+     13
+    ],
+    "regions_alone_solutions": 49,
+    "max_value": 7,
+    "region_quality": {
+     "spread": 3.25,
+     "compact": 0.714,
+     "score": 0.489,
+     "lopsided": false
+    },
+    "numbers_act_by": 10,
+    "blank_board_stars": 0
+   }
+  },
+  {
+   "day": 32,
+   "variant": "nearsight",
+   "puzzle": {
+    "id": "daily-32",
+    "variant": "nearsight",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      1
+     ],
+     [
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      1
+     ],
+     [
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      1
+     ],
+     [
+      5,
+      5,
+      5,
+      6,
+      6,
+      4,
+      6
+     ],
+     [
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6
+     ]
+    ],
+    "clues": {
+     "arrows": [
+      {
+       "r": 0,
+       "c": 0,
+       "dirs": [
+        "right"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 3,
+       "dirs": [
+        "down"
+       ]
+      },
+      {
+       "r": 4,
+       "c": 2,
+       "dirs": [
+        "down"
+       ]
+      },
+      {
+       "r": 4,
+       "c": 3,
+       "dirs": [
+        "up"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     1,
+     6,
+     0,
+     3,
+     5,
+     2,
+     4
+    ],
+    "grade": {
+     "steps": 15,
+     "by_rule": {
+      "single": 5,
+      "clue": 6,
+      "confine": 4,
+      "lookahead": 0
+     },
+     "clue_steps": 6,
+     "clue_share": 0.4,
+     "first_rule": "clue",
+     "hardest_rule": "confine",
+     "band": 2
+    },
+    "region_sizes": [
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11
+    ],
+    "regions_alone_solutions": 65,
+    "region_quality": {
+     "spread": 3.67,
+     "compact": 0.774,
+     "score": 0.507,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 33,
+   "variant": "binary",
+   "puzzle": {
+    "id": "daily-33",
+    "variant": "binary",
+    "size": 6,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "dots": [
+      {
+       "R": 1,
+       "C": 6
+      },
+      {
+       "R": 3,
+       "C": 7
+      },
+      {
+       "R": 4,
+       "C": 5
+      },
+      {
+       "R": 4,
+       "C": 9
+      },
+      {
+       "R": 9,
+       "C": 4
+      }
+     ]
+    },
+    "solution": [
+     2,
+     4,
+     0,
+     5,
+     3,
+     1
+    ],
+    "grade": {
+     "steps": 15,
+     "by_rule": {
+      "single": 2,
+      "clue": 13,
+      "confine": 0,
+      "lookahead": 0
+     },
+     "clue_steps": 13,
+     "clue_share": 0.867,
+     "first_rule": "clue",
+     "hardest_rule": "clue",
+     "band": 1
+    },
+    "dot_kinds": {
+     "centre": 0,
+     "edge": 4,
+     "corner": 1
+    }
+   }
+  },
+  {
+   "day": 34,
+   "variant": "wraparound",
+   "puzzle": {
+    "id": "daily-34",
+    "variant": "wraparound",
+    "size": 7,
+    "torus": true,
+    "regions": [
+     [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      3,
+      3,
+      3,
+      3,
+      0,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      6,
+      3,
+      3,
+      3
+     ],
+     [
+      4,
+      5,
+      5,
+      6,
+      6,
+      3,
+      4
+     ],
+     [
+      4,
+      1,
+      5,
+      6,
+      2,
+      3,
+      4
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     4,
+     0,
+     5,
+     1,
+     3,
+     6,
+     2
+    ],
+    "grade": {
+     "steps": 15,
+     "by_rule": {
+      "single": 7,
+      "clue": 0,
+      "confine": 5,
+      "lookahead": 3
+     },
+     "clue_steps": 0,
+     "clue_share": 0.0,
+     "first_rule": "confine",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "region_sizes": [
+     4,
+     4,
+     5,
+     5,
+     9,
+     10,
+     12
+    ],
+    "region_quality": {
+     "spread": 3.0,
+     "compact": 0.393,
+     "score": 0.193,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 35,
+   "variant": "starlight",
+   "puzzle": {
+    "id": "daily-35",
+    "variant": "starlight",
+    "size": 8,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "planets": [
+      {
+       "r": 1,
+       "c": 3,
+       "lit": [
+        "down",
+        "left"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 0,
+       "lit": [
+        "up",
+        "right"
+       ]
+      },
+      {
+       "r": 2,
+       "c": 4,
+       "lit": [
+        "down",
+        "left"
+       ]
+      },
+      {
+       "r": 4,
+       "c": 6,
+       "lit": [
+        "up",
+        "right"
+       ]
+      },
+      {
+       "r": 5,
+       "c": 4,
+       "lit": [
+        "up",
+        "right"
+       ]
+      },
+      {
+       "r": 6,
+       "c": 2,
+       "lit": [
+        "up",
+        "right"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     6,
+     0,
+     2,
+     4,
+     7,
+     5,
+     3,
+     1
+    ],
+    "grade": {
+     "steps": 10,
+     "by_rule": {
+      "single": 4,
+      "clue": 6,
+      "confine": 0,
+      "lookahead": 0
+     },
+     "clue_steps": 6,
+     "clue_share": 0.6,
+     "first_rule": "clue",
+     "hardest_rule": "clue",
+     "band": 1
+    },
+    "giveaways": 1,
+    "dark_planets": 0
+   }
+  },
+  {
+   "day": 36,
+   "variant": "doubles",
+   "puzzle": {
+    "id": "daily-36",
+    "variant": "doubles",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      2,
+      0,
+      0,
+      1,
+      3,
+      4
+     ],
+     [
+      0,
+      2,
+      0,
+      0,
+      1,
+      3,
+      4
+     ],
+     [
+      2,
+      2,
+      0,
+      0,
+      1,
+      4,
+      4
+     ],
+     [
+      2,
+      5,
+      5,
+      1,
+      1,
+      4,
+      6
+     ],
+     [
+      5,
+      5,
+      5,
+      1,
+      6,
+      6,
+      6
+     ],
+     [
+      5,
+      1,
+      1,
+      1,
+      1,
+      6,
+      6
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      3,
+      1
+     ],
+     [
+      1,
+      5,
+      2
+     ],
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      6,
+      2
+     ],
+     [
+      4,
+      0,
+      1
+     ],
+     [
+      4,
+      2,
+      1
+     ],
+     [
+      5,
+      4,
+      2
+     ],
+     [
+      6,
+      0,
+      1
+     ],
+     [
+      6,
+      2,
+      1
+     ]
+    ],
+    "grade": {
+     "steps": 22,
+     "visible_steps": 13,
+     "by_rule": {
+      "last-cell": 7,
+      "shape-double": 1,
+      "touches-all": 7,
+      "confine-1": 1,
+      "two-line": 0,
+      "two-line-cap": 2,
+      "confine-2": 0,
+      "confine-3": 0,
+      "lookahead": 4
+     },
+     "clue_steps": 3,
+     "clue_share": 0.136,
+     "variant_share": 0.136,
+     "first_rule": "shape-double",
+     "hardest_rule": "lookahead",
+     "first_double_step": 8,
+     "band": 3
+    },
+    "doubles": 3,
+    "split_rows": 4,
+    "split_cols": 4,
+    "all_touching_regions": 1,
+    "region_sizes": [
+     2,
+     5,
+     5,
+     6,
+     6,
+     11,
+     14
+    ],
+    "one_cell_regions": 0,
+    "giveaway_doubles": 1
+   }
+  },
+  {
+   "day": 37,
+   "variant": "nearsight",
+   "puzzle": {
+    "id": "daily-37",
+    "variant": "nearsight",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      3,
+      3,
+      3,
+      2
+     ],
+     [
+      4,
+      4,
+      5,
+      5,
+      5,
+      3,
+      2
+     ],
+     [
+      4,
+      6,
+      5,
+      5,
+      5,
+      3,
+      2
+     ],
+     [
+      6,
+      6,
+      5,
+      5,
+      5,
+      3,
+      2
+     ],
+     [
+      6,
+      6,
+      6,
+      5,
+      5,
+      3,
+      3
+     ]
+    ],
+    "clues": {
+     "arrows": [
+      {
+       "r": 2,
+       "c": 5,
+       "dirs": [
+        "down"
+       ]
+      },
+      {
+       "r": 3,
+       "c": 5,
+       "dirs": [
+        "down"
+       ]
+      },
+      {
+       "r": 5,
+       "c": 6,
+       "dirs": [
+        "left"
+       ]
+      },
+      {
+       "r": 6,
+       "c": 6,
+       "dirs": [
+        "left"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     6,
+     4,
+     2,
+     0,
+     5,
+     3,
+     1
+    ],
+    "grade": {
+     "steps": 17,
+     "by_rule": {
+      "single": 5,
+      "clue": 7,
+      "confine": 3,
+      "lookahead": 2
+     },
+     "clue_steps": 7,
+     "clue_share": 0.412,
+     "first_rule": "clue",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "region_sizes": [
+     3,
+     4,
+     6,
+     8,
+     8,
+     9,
+     11
+    ],
+    "regions_alone_solutions": 49,
+    "region_quality": {
+     "spread": 3.67,
+     "compact": 0.688,
+     "score": 0.421,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 38,
+   "variant": "binary",
+   "puzzle": {
+    "id": "daily-38",
+    "variant": "binary",
+    "size": 7,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "dots": [
+      {
+       "R": 2,
+       "C": 9
+      },
+      {
+       "R": 3,
+       "C": 6
+      },
+      {
+       "R": 4,
+       "C": 3
+      },
+      {
+       "R": 5,
+       "C": 4
+      },
+      {
+       "R": 6,
+       "C": 1
+      },
+      {
+       "R": 6,
+       "C": 7
+      },
+      {
+       "R": 6,
+       "C": 11
+      },
+      {
+       "R": 10,
+       "C": 9
+      }
+     ]
+    },
+    "solution": [
+     4,
+     1,
+     5,
+     2,
+     6,
+     0,
+     3
+    ],
+    "grade": {
+     "steps": 18,
+     "by_rule": {
+      "single": 4,
+      "clue": 14,
+      "confine": 0,
+      "lookahead": 0
+     },
+     "clue_steps": 14,
+     "clue_share": 0.778,
+     "first_rule": "clue",
+     "hardest_rule": "clue",
+     "band": 1
+    },
+    "dot_kinds": {
+     "centre": 0,
+     "edge": 8,
+     "corner": 0
+    }
+   }
+  },
+  {
+   "day": 39,
+   "variant": "wraparound",
+   "puzzle": {
+    "id": "daily-39",
+    "variant": "wraparound",
+    "size": 7,
+    "torus": true,
+    "regions": [
+     [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      0,
+      1,
+      1,
+      6,
+      3,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      6,
+      6,
+      0,
+      1
+     ],
+     [
+      1,
+      6,
+      6,
+      6,
+      0,
+      0,
+      1
+     ],
+     [
+      5,
+      6,
+      6,
+      6,
+      0,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5,
+      6,
+      4,
+      4,
+      4
+     ],
+     [
+      5,
+      2,
+      2,
+      3,
+      3,
+      4,
+      5
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     4,
+     6,
+     1,
+     3,
+     0,
+     5,
+     2
+    ],
+    "grade": {
+     "steps": 19,
+     "by_rule": {
+      "single": 7,
+      "clue": 0,
+      "confine": 5,
+      "lookahead": 7
+     },
+     "clue_steps": 0,
+     "clue_share": 0.0,
+     "first_rule": "lookahead",
+     "hardest_rule": "lookahead",
+     "band": 3
+    },
+    "region_sizes": [
+     4,
+     4,
+     5,
+     8,
+     9,
+     9,
+     10
+    ],
+    "region_quality": {
+     "spread": 2.5,
+     "compact": 0.278,
+     "score": 0.128,
+     "lopsided": false
+    }
+   }
+  },
+  {
+   "day": 40,
+   "variant": "starlight",
+   "puzzle": {
+    "id": "daily-40",
+    "variant": "starlight",
+    "size": 8,
+    "torus": false,
+    "regions": null,
+    "clues": {
+     "planets": [
+      {
+       "r": 1,
+       "c": 3,
+       "lit": [
+        "down",
+        "left"
+       ]
+      },
+      {
+       "r": 1,
+       "c": 6,
+       "lit": []
+      },
+      {
+       "r": 2,
+       "c": 2,
+       "lit": [
+        "up",
+        "left"
+       ]
+      },
+      {
+       "r": 4,
+       "c": 4,
+       "lit": [
+        "up",
+        "left"
+       ]
+      },
+      {
+       "r": 4,
+       "c": 7,
+       "lit": [
+        "down"
+       ]
+      },
+      {
+       "r": 5,
+       "c": 1,
+       "lit": [
+        "right",
+        "down"
+       ]
+      },
+      {
+       "r": 6,
+       "c": 6,
+       "lit": [
+        "down",
+        "left"
+       ]
+      }
+     ]
+    },
+    "solution": [
+     4,
+     2,
+     0,
+     5,
+     3,
+     7,
+     1,
+     6
+    ],
+    "grade": {
+     "steps": 12,
+     "by_rule": {
+      "single": 6,
+      "clue": 6,
+      "confine": 0,
+      "lookahead": 0
+     },
+     "clue_steps": 6,
+     "clue_share": 0.5,
+     "first_rule": "clue",
+     "hardest_rule": "clue",
+     "band": 1
+    },
+    "giveaways": 1,
+    "dark_planets": 1
+   }
+  },
+  {
+   "day": 41,
+   "variant": "doubles",
+   "puzzle": {
+    "id": "daily-41",
+    "variant": "doubles",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+     ],
+     [
+      3,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      3,
+      3,
+      0,
+      1,
+      1,
+      1,
+      2
+     ],
+     [
+      3,
+      4,
+      4,
+      5,
+      6,
+      1,
+      2
+     ],
+     [
+      3,
+      4,
+      4,
+      5,
+      6,
+      1,
+      1
+     ],
+     [
+      3,
+      4,
+      4,
+      5,
+      5,
+      4,
+      1
+     ],
+     [
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4
+     ]
+    ],
+    "clues": {},
+    "solution": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      2,
+      1
+     ],
+     [
+      1,
+      5,
+      2
+     ],
+     [
+      2,
+      0,
+      1
+     ],
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      3,
+      4,
+      2
+     ],
+     [
+      4,
+      1,
+      1
+     ],
+     [
+      4,
+      6,
+      1
+     ],
+     [
+      5,
+      3,
+      2
+     ],
+     [
+      6,
+      1,
+      1
+     ],
+     [
+      6,
+      6,
+      1
+     ]
+    ],
+    "grade": {
+     "steps": 24,
+     "visible_steps": 14,
+     "by_rule": {
+      "last-cell": 7,
+      "shape-double": 2,
+      "touches-all": 6,
+      "confine-1": 1,
+      "two-line": 2,
+      "two-line-cap": 3,
+      "confine-2": 0,
+      "confine-3": 0,
+      "lookahead": 3
+     },
+     "clue_steps": 7,
+     "clue_share": 0.292,
+     "variant_share": 0.292,
+     "first_rule": "shape-double",
+     "hardest_rule": "lookahead",
+     "first_double_step": 6,
+     "band": 3
+    },
+    "doubles": 3,
+    "split_rows": 4,
+    "split_cols": 4,
+    "all_touching_regions": 1,
+    "region_sizes": [
+     2,
+     4,
+     5,
+     7,
+     8,
+     11,
+     12
+    ],
+    "one_cell_regions": 0,
+    "giveaway_doubles": 1
+   }
+  },
+  {
+   "day": 42,
+   "variant": "gravity",
+   "puzzle": {
+    "id": "daily-42",
+    "variant": "gravity",
+    "size": 7,
+    "torus": false,
+    "regions": [
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      1,
+      1,
+      1,
+      3,
+      3
+     ],
+     [
+      2,
+      2,
+      4,
+      4,
+      4,
+      3,
+      3
+     ],
+     [
+      2,
+      2,
+      2,
+      5,
+      5,
+      3,
+      3
+     ],
+     [
+      6,
+      6,
+      2,
+      5,
+      5,
+      5,
+      5
+     ],
+     [
+      6,
+      6,
+      2,
+      2,
+      5,
+      5,
+      5
+     ]
+    ],
+    "clues": {
+     "gravity": [
+      {
+       "r": 0,
+       "c": 4,
+       "v": 2
+      },
+      {
+       "r": 0,
+       "c": 5,
+       "v": 6
+      },
+      {
+       "r": 6,
+       "c": 1,
+       "v": 6
+      }
+     ]
+    },
+    "solution": [
+     6,
+     2,
+     5,
+     3,
+     1,
+     4,
+     0
+    ],
+    "grade": {
+     "steps": 15,
+     "by_rule": {
+      "g-static": 1,
+      "confine-2": 2,
+      "g-split": 3,
+      "confine-3": 1,
+      "confine-1": 2,
+      "g-reading": 1,
+      "single": 4,
+      "g-split-star": 1
+     },
+     "clue_steps": 6,
+     "clue_share": 0.4,
+     "first_rule": "clue",
+     "hardest_rule": "confine",
+     "max_readings": 8,
+     "star_gravity_steps": 2,
+     "variant_share": 0.4,
+     "band": 2,
+     "lookahead": 0
+    },
+    "region_sizes": [
+     3,
+     4,
+     6,
+     6,
+     9,
+     10,
+     11
+    ],
+    "regions_alone_solutions": 40,
+    "max_value": 6,
+    "region_quality": {
+     "spread": 3.67,
+     "compact": 0.855,
+     "score": 0.588,
+     "lopsided": false
+    },
+    "numbers_act_by": 5,
+    "blank_board_stars": 0
+   }
+  }
+ ]
+}

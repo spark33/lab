@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3d262b"><meta name="robots" content="noindex"><title>Dolls of Everyone</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<header><h1 id="name">Dolls of Everyone</h1><p id="help"></p></header>
+<div id="stage"><canvas id="room" role="img" aria-label="The room"></canvas></div>
+<div id="foot"><p id="line" aria-live="polite"></p>
+<div id="bar"><button id="next" type="button" hidden>Next</button><button id="undo" type="button">Undo</button><button id="again" type="button">Start again</button><i></i><button id="levels" type="button" aria-expanded="false">Levels</button><button id="sound" type="button" aria-pressed="false">Sound off</button></div></div>
+</main>
+<div id="panel" role="dialog" aria-modal="true" aria-label="Levels" hidden><div><h2>Dolls of Everyone</h2><nav id="dots" aria-label="Levels"></nav><button id="shut" type="button">Close</button></div></div>
+<script src="engine.js"></script><script src="levels.js"></script><script src="art.js"></script><script src="app.js"></script>
+</body></html>
