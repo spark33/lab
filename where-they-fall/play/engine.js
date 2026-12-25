@@ -17,6 +17,7 @@ const T = {
   joltR: 1.6, joltHit: .3, joltBig: .06, joltStun: .6,   // a body pile that becomes a ridge jolts everyone this near: a shell plate, a share of full health, a stagger
   bury: .5,                                    // a tower whose flag is buried (it stands on a ridge made of bodies) shoots at this share of its pace, until the flag moves to open ground
   mix: .5,                                     // extra damage for each OTHER kind of tower (bow, sling, hook, frost, kiln) that has already touched the creature
+  prey: 3, tough: 1.35, toughFrom: 6, ask: 6,     // damage of a tower on the creature it beats (PREY); extra health of those creatures from that wave on; ask: from the cards before that wave on, one card is always a tower that beats something in it (0 = never)
   plate: 9, guard: [1, .3, .08, .02], shellAt: [1, 4, 9],   // steps walked per shell plate lost; share of a hit that gets through 0..3 plates; first wave with 1, 2, 3 plates
 };
 const TOWERS = {
@@ -36,6 +37,8 @@ const KINDS = {
   mole:    { bare: 1, hp: 15,  v: 0.95, heft: 2, in: 1, size: 0.24, under: 1 },
   giant:   { hp: 300, v: 0.5,  heft: 0, in: 4, size: 0.62, dig: 5, big: 1 }
 };
+/* which tower beats which creature. Pebbles and giants have no such tower */
+const PREY = { moth: 'bow', boulder: 'sling', mole: 'hook', slime: 'kiln', seed: 'kiln' };
 const UPS = ['heavy', 'quick', 'wide', 'twin', 'earth'];
 const LAND = ['spade', 'cairn', 'lamp'];
 const canUp = (type, up) => up === 'wide' || !(type === 'frost' || type === 'drum');
@@ -64,7 +67,7 @@ function waveDef(n) {
   base.forEach((b, i) => WAVES[b - 1].forEach(g => out.push([g[0], g[0] === 'giant' ? g[1] : Math.round(g[1] * k * .75), g[2] + i * 7, g[3] * .85])));
   return out;
 }
-const hpAt = (kind, n) => T.life * KINDS[kind].hp * Math.pow(T.hp, n - 1) * (n > 15 ? Math.pow(1.07, n - 15) : 1);
+const hpAt = (kind, n) => T.life * KINDS[kind].hp * Math.pow(T.hp, n - 1) * (n > 15 ? Math.pow(1.07, n - 15) : 1) * (PREY[kind] && n >= T.toughFrom ? T.tough : 1);
 
 const X = i => i % W, Y = i => (i / W) | 0, at = (x, y) => x < 0 || y < 0 || x >= W || y >= H ? -1 : y * W + x;
 const cellOf = (x, y) => Math.max(0, Math.min(H - 1, Math.round(y))) * W + Math.max(0, Math.min(W - 1, Math.round(x)));
@@ -203,7 +206,7 @@ function deal(s) {
   const land = () => ({ kind: 'land', type: s.lit < T.windows && rnd(s) < .45 ? 'lamp' : pick(['spade', 'cairn', 'cairn']) });
   const add = f => { for (let i = 0; i < 60; i++) { const o = f(); if (!ok(o)) continue; if (o.type === 'drum' && s.towers.length < 3) continue; if (o.type === 'frost' && s.wave < 2) continue; if (o.kind === 'up' && !s.towers.some(t => canUp(t.type, o.type) && ups(t) < T.maxUp && !(o.type === 'twin' && t.up.twin))) continue; out.push(o); return; } };
   if (s.wave === 1) { add(() => ({ kind: 'tower', type: 'bow' })); add(() => ({ kind: 'tower', type: 'hook' })); add(() => ({ kind: 'tower', type: 'kiln' })); }
-  else { add(tow); add(s.wave < 3 ? tow : up); const r = rnd(s); add(r < .34 ? tow : r < .6 ? up : land); }
+  else { const want = T.ask && s.wave + 1 >= T.ask ? [...new Set(waveDef(s.wave + 1).map(g => PREY[g[0]]).filter(Boolean))] : []; if (want.length) add(() => ({ kind: 'tower', type: pick(want) })); else add(tow); add(s.wave < 3 ? tow : up); const r = rnd(s); add(r < .34 ? tow : r < .6 ? up : land); }
   while (out.length < 3) { const n = out.length; add(tow); if (out.length === n) break; }
   s.offer = out;
 }
@@ -271,10 +274,10 @@ function kill(s, o, t, burn) {
 }
 const BIT = { bow: 1, sling: 2, hook: 4, frost: 8, kiln: 16 };
 const others = (o, type) => { let b = (o.hb || 0) & ~BIT[type], n = 0; while (b) { n += b & 1; b >>= 1; } return n; };      // how many other kinds of tower have touched it
-const mixOf = (o, type) => 1 + T.mix * others(o, type);
-function hurt(s, o, dmg, t, burn, raw) { if (o.dead) return; let mix = 0;
-  if (t && !raw) { mix = others(o, t.type); dmg *= 1 + T.mix * mix; o.hb = (o.hb || 0) | BIT[t.type]; }
-  if (!raw) dmg *= soak(o, burn ? 'kiln' : ''); o.hp -= dmg; s.ev.push({ k: 'hit', sh: raw ? 0 : o.sh, id: o.id, x: o.x, y: o.y, big: dmg > 9 ? 1 : 0, by: t ? t.type : '', from: t ? t.id : 0, mix, hb: o.hb || 0 }); if (o.hp <= 1e-6) kill(s, o, t, burn); }
+const preyOf = (o, type) => PREY[o.kind] === type ? T.prey : 1, mixOf = (o, type) => (1 + T.mix * others(o, type)) * preyOf(o, type);
+function hurt(s, o, dmg, t, burn, raw) { if (o.dead) return; let mix = 0, more = 0;
+  if (t && !raw) { mix = others(o, t.type); more = mixOf(o, t.type) - 1; dmg *= 1 + more; o.hb = (o.hb || 0) | BIT[t.type]; }
+  if (!raw) dmg *= soak(o, burn ? 'kiln' : ''); o.hp -= dmg; s.ev.push({ k: 'hit', sh: raw ? 0 : o.sh, id: o.id, x: o.x, y: o.y, big: dmg > 9 ? 1 : 0, by: t ? t.type : '', from: t ? t.id : 0, mix, more, hb: o.hb || 0 }); if (o.hp <= 1e-6) kill(s, o, t, burn); }
 function shoot(s, t, o, mult) {
   const B = TOWERS[t.type], P = power(t), hi = T.high[level(s, t.c)] || 1, dmg = B.dmg * P.dmg * hi * mult, d = Math.hypot(o.x - X(t.c), o.y - Y(t.c));
   const pd = dmg * mixOf(o, t.type) * soak(o, t.type); o.pend += pd; s.shots.push({ id: s.id++, pd, k: t.type, from: t.id, c: t.c, to: o.id, x: o.x, y: o.y, t: 0, dur: Math.max(.08, d / B.fly), dmg, mx: t.mx, my: t.my });
@@ -363,6 +366,6 @@ function endWave(s) {
 }
 function keepGoing(s) { if (s.phase !== 'won') return false; s.phase = 'cards'; deal(s); return true; }
 
-root.WTF = { BIT, W, H, N, DT, GATE, DOOR, RIDGE, CAP, T, TOWERS, KINDS, UPS, LAND, WAVES, waveDef, hpAt, platesOf, X, Y, at, cellOf, level, create, field, refresh, road, roadOf, digCost, reachOf, radiusOf, buried, clampMark, defaultMark, moveMark, canStand, canUp, canUse, use, ups, power, choose, start, step, quiet, cause, risks, keepGoing, drop };
+root.WTF = { BIT, W, H, N, DT, GATE, DOOR, RIDGE, CAP, T, TOWERS, KINDS, PREY, UPS, LAND, WAVES, waveDef, hpAt, platesOf, X, Y, at, cellOf, level, create, field, refresh, road, roadOf, digCost, reachOf, radiusOf, buried, clampMark, defaultMark, moveMark, canStand, canUp, canUse, use, ups, power, choose, start, step, quiet, cause, risks, keepGoing, drop };
 if (typeof module !== 'undefined') module.exports = root.WTF;
 })(typeof window !== 'undefined' ? window : globalThis);
