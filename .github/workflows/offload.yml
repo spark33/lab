@@ -1,0 +1,48 @@
+# Runs memory-heavy jobs (npm installs, builds, headless Chrome) off the bot's
+# Fly machine. scripts/offload.py pushes a job to an `offload/<id>` branch:
+# job/run.sh plus its files. This runs it, then commits job/out/ (anything the
+# job wrote there, plus log.txt and exit_code) back to the same branch, where
+# offload.py picks it up and deletes the branch. GITHUB_TOKEN pushes don't
+# trigger workflows, so the result commit doesn't loop.
+name: offload
+
+on:
+  push:
+    branches: ["offload/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.ref }}
+
+jobs:
+  run:
+    if: github.event.head_commit.message != 'offload result'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run job
+        working-directory: job
+        run: |
+          mkdir -p out
+          set +e
+          timeout 25m bash run.sh > out/log.txt 2>&1
+          echo $? > out/exit_code
+
+      - name: Push result
+        if: always()
+        run: |
+          mkdir -p job/out
+          [ -f job/out/exit_code ] || echo runner-error > job/out/exit_code
+          git config user.name "offload"
+          git config user.email "offload@users.noreply.github.com"
+          git add -A -f job/out
+          git commit -q --allow-empty -m "offload result"
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
