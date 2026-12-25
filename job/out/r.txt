@@ -1,0 +1,19 @@
+PASS place: 390: button asks for the tower and both buttons fit {"phase":"ready","n":1,"hand":1,"go":"Place your Hook","skip":true,"sites":null,"reach":null,"clear":12,"goBox":[40,229,784,832],"skipBox":[239,350,784,832],"w":390,"open":[true]}
+PASS place: 390: the buttons stay off the house 12
+PASS place: 390: main button lights the ridges, sends nothing {"phase":"ready","n":1,"hand":1,"go":"Build here","skip":true,"sites":4,"reach":70,"clear":12,"goBox":[40,229,784,832],"skipBox":[239,350,784,832],"w":390,"open":[true]}
+PASS place: 390: and shows the ridge with most road in reach [70,[9,9],[40,229,784,832],[239,350,784,832]]
+PASS place: 390: a second press builds it there and sends nothing [2,70,"ready"]
+PASS place: 390: a miss by 1.7 cells shows the nearest ridge 114
+PASS place: 390: built, flags on open ground, button sends again {"phase":"ready","n":2,"hand":0,"go":"Let them come","skip":false,"sites":null,"reach":null,"clear":72,"goBox":[107,283,784,832],"skipBox":[0,0,0,0],"w":390,"open":[true,true]}
+PASS place: 390: both flags buried [false,false]
+PASS place: 390: a crowded field still gives the new flag open ground [false,false,true]
+PASS place: 320: button asks for the tower and both buttons fit {"phase":"ready","n":1,"hand":1,"go":"Place your Hook","skip":true,"sites":null,"reach":null,"clear":10,"goBox":[15,184,508,556],"skipBox":[194,305,508,556],"w":320,"open":[true]}
+PASS place: 320: the buttons stay off the house 10
+PASS place: 320: main button lights the ridges, sends nothing {"phase":"ready","n":1,"hand":1,"go":"Build here","skip":true,"sites":4,"reach":70,"clear":10,"goBox":[15,184,508,556],"skipBox":[194,305,508,556],"w":320,"open":[true]}
+PASS place: 320: and shows the ridge with most road in reach [70,[9,9],[15,184,508,556],[194,305,508,556]]
+PASS place: 320: a second press builds it there and sends nothing [2,70,"ready"]
+PASS place: 320: a miss by 1.7 cells shows the nearest ridge 114
+PASS place: 320: built, flags on open ground, button sends again {"phase":"ready","n":2,"hand":0,"go":"Let them come","skip":false,"sites":null,"reach":null,"clear":60,"goBox":[110,265,508,556],"skipBox":[0,0,0,0],"w":320,"open":[true,true]}
+PASS place: 320: both flags buried [false,false]
+PASS place: 320: a crowded field still gives the new flag open ground [false,false,true]
+part place exit 0
