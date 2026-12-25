@@ -1,0 +1,19 @@
+PASS redo: 390 lost panel {"ph":"lost","b":[["Replay wave 7",38,210,822,48],["Start over",220,352,822,48]],"W":390,"H":844}
+PASS redo: 390 back exactly at the cards
+Back before wave 7. Try another card, or other flags.
+PASS redo: another card can be taken
+PASS redo: wave 7 plays to its end
+PASS redo: a later loss replays that later wave "Replay wave 8"
+PASS redo: after a reload "Carry on, wave 8"
+PASS redo: carries on at the cards
+PASS redo: 320 lost panel {"ph":"lost","b":[["Replay wave 7",27,175,556,48],["Start over",185,293,556,48]],"W":320,"H":568}
+PASS redo: 320 back exactly at the cards
+Back before wave 7. Try another card, or other flags.
+PASS redo: 667 lost panel {"ph":"lost","b":[["Replay wave 7",177,348,363,48],["Start over",358,490,363,48]],"W":667,"H":375}
+PASS redo: 667 back exactly at the cards
+Back before wave 7. Try another card, or other flags.
+PASS redo: 1440 lost panel {"ph":"lost","b":[["Replay wave 7",563,735,878,48],["Start over",745,877,878,48]],"W":1440,"H":900}
+PASS redo: 1440 back exactly at the cards
+Back before wave 7. Try another card, or other flags.
+PASS redo: Start over is a new run
+part redo exit 0
