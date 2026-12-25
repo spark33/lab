@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You're the Sea</title><meta name="theme-color" content="#b9d8cf">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#b9d8cf;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;overflow:hidden;font:500 15px/1.3 Futura,"Century Gothic","Avenir Next","URW Gothic",Jost,"Trebuchet MS",sans-serif;color:#17303a}
+canvas{position:absolute;left:0;top:0;touch-action:none;display:block}
+#ui{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);pointer-events:none}
+#top{position:absolute;left:16px;right:8px;top:max(2px,env(safe-area-inset-top))}
+#row{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+h1{font-size:19px;line-height:1.1;margin:0;font-weight:700}#hint{margin:-10px 8px 0 0;font-size:13.5px;line-height:1.15;text-wrap:balance}@media(max-width:350px){h1{font-size:15px}#hint{font-size:12px}#top #over,#top #mute{font-size:13px;padding:0 5px}}
+button{font:inherit;font-weight:700;min-height:48px;min-width:48px;padding:0 24px;border:0;border-radius:3px;background:#17303a;color:#fdf6e3;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+button:focus-visible{outline:3px solid #17303a;outline-offset:2px}button:active{transform:translateY(2px)}
+#btns{display:flex;flex:none}#over,#mute{background:none;color:#17303a;font-size:14px;font-weight:500;padding:0 8px;min-height:44px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+#end{position:absolute;left:14px;right:14px;bottom:max(12px,env(safe-area-inset-bottom));text-align:center;padding:12px 12px 14px;background:#fdf6e3;border-radius:3px}
+#end.high{bottom:auto;top:30%}
+#end p{margin:0 0 10px;font-size:18px;font-weight:700;line-height:1.2;text-wrap:balance}#end div{display:flex;justify-content:center;gap:10px}#next{background:#c93a22;padding:0 38px}
+#stuck{position:absolute;left:8px;right:8px;bottom:max(4px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:3px 3px 3px 12px;background:#fdf6e3;border-radius:3px}
+#stuck p{margin:0;flex:1;font-size:14px;line-height:1.2;font-weight:600;text-wrap:balance}#stuck button{padding:0 18px;flex:none}@media(max-width:350px){#stuck p{font-size:12.5px}#stuck button{padding:0 13px}}
+[hidden]{display:none!important}
+</style></head><body>
+<main id="stage"><canvas id="c" aria-label="A beach seen from above. Drag up and down anywhere to move the edge of the sea."></canvas>
+<div id="ui"><div id="top"><div id="row"><h1 id="name"></h1><div id="btns"><button id="mute">Mute</button><button id="over">Start over</button></div></div><p id="hint"></p></div>
+<div id="stuck" hidden><p id="why" role="status"></p><button id="retry">Again</button></div>
+<div id="end" hidden><p id="msg" role="status"></p><div><button id="again">Again</button><button id="next">Next</button></div></div></div></main>
+<script src="world.js"></script><script src="ending.js"></script><script src="game.js"></script></body></html>
