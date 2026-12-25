@@ -61,7 +61,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #end{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:520px;padding:0 20px calc(22px + env(safe-area-inset-bottom));text-align:center;text-shadow:0 1px 4px #000c,0 0 18px #000a}
 #end h1{font-size:30px;line-height:1.05;font-weight:700;text-wrap:balance}
 #end p{font-size:17px;margin:6px auto 14px;max-width:32ch;text-wrap:balance}
-#enda{display:flex;gap:10px;justify-content:center}
+#enda{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #nogl{position:fixed;inset:0;display:grid;place-content:center;gap:12px;padding:28px;background:var(--moss);text-align:center}
 #nogl p{max-width:36ch}
 @media (max-height:600px){#say{font-size:15px;top:calc(48px + env(safe-area-inset-top))}}
@@ -83,3 +83,4 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #miss{padding:5px 10px 6px;font-size:16px;font-weight:700;z-index:1}
 @media (min-width:900px) and (min-height:721px){#next{flex:0 0 auto;align-items:center}#acts{flex:0 0 100%;justify-content:center}}
 .risk{background:#8f2a1a}
+@media (max-width:350px){#enda button{padding:0 12px}}

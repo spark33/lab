@@ -2,6 +2,7 @@
 
 Small browser games. No build step: open `play/index.html` in any folder.
 
+- [Home Time](https://sean-prototypes.pages.dev/home-time/): Lead a line of skating children, swing it like a whip, and let the last ones slide home. Five evenings.
 - [Where They Fall](https://sean-prototypes.pages.dev/where-they-fall/): Tower defense where the land is made of what you kill. Bodies pile into ridges, ridges bend the road, and towers stand on ridges.
 - [Dolls of Everyone](https://sean-prototypes.pages.dev/dolls-of-everyone/): Carry a doll of Dad and he walks when you walk. Get everyone home to their own mat. Thirteen levels.
 - [Never There](https://sean-prototypes.pages.dev/never-there/): Crop a photo, and what you cut out was never there. Get the cat to the fish. Fourteen levels.

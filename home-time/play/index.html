@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f3c9a0"><title>Home Time</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;background:#f4f0e6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font:17px/1.35 Georgia,"Iowan Old Style","Times New Roman",serif;color:#2b2f3a}
+#c{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid #2b2f3a;outline-offset:2px}
+#mute{position:absolute;right:calc(2px + env(safe-area-inset-right));top:calc(0px + env(safe-area-inset-top));width:44px;height:44px;padding:11px}
+#mute.late{color:#fff6e4}
+#mute svg{width:22px;height:22px;display:block}
+#say{position:absolute;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));background:#2b2f3a;color:#fff6e4;padding:6px 16px;white-space:pre;pointer-events:none;opacity:0;transition:opacity .25s}
+#say.on{opacity:1}
+#end{position:absolute;left:0;right:0;bottom:0;background:#fff6e4;padding:14px 20px calc(16px + env(safe-area-inset-bottom));text-align:center;transform:translateY(105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+#end.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#lamps{width:165px;height:60px;display:block;margin:0 auto 4px}#end p{margin:0 0 10px}#count{font-size:21px}#tip{font-size:15px;text-wrap:balance}
+.row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+#next{background:#c93a2b;color:#fff;padding:11px 28px;font-size:19px;min-height:46px}
+#again{min-height:46px;padding:8px 14px;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+#days{margin-top:8px;gap:4px}#days button{min-height:44px;padding:6px 9px;font-size:15px;border-bottom:3px solid #2b2f3a33}#days button[aria-current=true]{border-color:#c93a2b}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#end,#say{transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<button id="mute" aria-label="Sound"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h4l5-4v14l-5-4H2z" fill="currentColor"/><path id="mon" d="M14.5 7.5q3 3.5 0 7M17.5 5q5 6 0 12"/><path id="moff" d="M14 8l6 6M20 8l-6 6"/></svg></button>
+<div id="say" role="status"></div>
+<div id="end"><canvas id="lamps" width="330" height="120" role="img"></canvas><p id="count"></p><p id="tip"></p><p id="word" hidden></p><div class="row"><button id="again">Again</button><button id="next">Tomorrow</button></div><div class="row" id="days" hidden></div></div>
+<script src="world.js"></script><script src="game.js"></script>
+</body></html>

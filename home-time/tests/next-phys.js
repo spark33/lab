@@ -1,0 +1,3 @@
+const W=require('../play-next/world.js').World,P=W.P,DT=W.DT;
+Object.assign(P,JSON.parse(process.argv[2]||'{}'));const gv=P.gripV;P.gripV=1e9;
+for(const [R,om] of [[30,5],[45,4],[45,5],[45,6],[60,3.5],[60,4.5]]){let o='R'+R+' w'+om;for(const n of [1,2,3,5]){const g=W.make({time:99,folk:[270],kids:Array(n).fill(0)},3);g.kids.forEach((k,i)=>{k.state='line';k.x=k.px=g.lead.x-60+i*25;k.y=k.py=g.lead.y+30;g.line.push(k)});g.press(195,376);const v=[];for(let i=0;i<960;i++){const t=i*DT;g.move(195+R*Math.cos(om*t),336+R*Math.sin(om*t));g.step();const T=g.line[g.line.length-1];if(t>2)v.push(Math.hypot(T.vx,T.vy))}v.sort((a,b)=>a-b);o+=' | n'+n+' med'+v[v.length>>1].toFixed(0)+' p95 '+v[v.length*.95|0].toFixed(0)+' max'+v[v.length-1].toFixed(0)}console.log(o)}
