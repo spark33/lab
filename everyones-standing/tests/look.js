@@ -1,0 +1,31 @@
+// node look.js out : stills of ./play in test mode. The finger is pointer events on the lever, the plans read GAME.w.
+const P=require('puppeteer-core');(async()=>{const O=process.argv[2]+'/',b=await P.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']}),p=(await b.pages())[0];
+p.on('pageerror',e=>console.log('PAGE ERROR '+e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>{if(m.type()==='error')console.log('CONSOLE '+m.text())});let n=0;
+const shot=async t=>{await p.screenshot({path:`${O}${String(n++).padStart(3,'0')}_${t}.jpg`,type:'jpeg',quality:85})};
+const open=async(l,W=390,H=664)=>{await p.setViewport({width:W,height:H,deviceScaleFactor:1});await p.goto('file://'+__dirname+`/play/index.html?test=1&level=${l}`);
+ await p.evaluate(()=>{window.run=(plan,until,max)=>{const cv=document.getElementById('c'),[ox,oy,S]=GAME.box(),ev=(t,q)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:1,bubbles:true,cancelable:true,clientX:ox+(195+q*80)*S,clientY:oy+560*S}));
+  if(!window.down){ev('pointerdown',0);window.down=1}for(let i=0;i<max*60;i++){const w=GAME.w;ev('pointermove',plan(w));TICK(1/60);if(until(w))return w.state+' '+(w.why||'')+' t '+w.t.toFixed(1)+' v '+w.v.toFixed(0)+' left '+w.left.toFixed(0)}return 'TIMEOUT '+GAME.w.state}})};
+const run=(plan,until,max=45)=>p.evaluate((a,b,m)=>run(new Function('w','return '+a),new Function('w','return '+b),m),plan,until,max),wait=s=>p.evaluate(s=>{for(let i=0;i<s*60;i++)TICK(1/60)},s);
+const say=async(t,r)=>{console.log(t,await r);await shot(t)};
+// level 1 with the real mouse
+await open(1);await wait(.5);await shot('1 before touch');const [ox,oy,S]=await p.evaluate(()=>GAME.box());
+await p.mouse.move(ox+195*S,oy+560*S);await p.mouse.down();await p.mouse.move(ox+219*S,oy+565*S,{steps:4});await wait(1);console.log('mouse',await p.evaluate(()=>GAME.w.state+' lev '+GAME.w.lev.toFixed(2)+' v '+GAME.w.v.toFixed(0)));await shot('1 soft gas, orange trembles');await p.mouse.up();
+const win1="w.t<1||w.v<250&&w.left>800?.3:w.left>560?0:-.5";
+await open(1);await run(win1,'w.left<560');await say('1 brake, orange rolling',run(win1,'w.bodies[0].x>230'));await say('1 won',run(win1,"w.state==='won'"));await wait(1.4);await shot('1 won, buttons');
+await p.click('#next').catch(e=>console.log('NO NEXT '+e.message));await wait(.3);console.log('next ->',await p.evaluate(()=>GAME.level+' '+GAME.w.state));await shot('2 start');
+await open(2);await say('2 man sways',run('.8','w.bodies[1].near>.6'));await open(2);await run('w.v>370||w.t>3&&w.lev<0?-1:1',"w.state==='lost'");await wait(.5);await shot('2 man fallen');await wait(1);await shot('2 fallen, words');
+await open(1);await run("w.v<300&&w.left>1000?1:w.left>420?0:-1","w.state==='lost'||w.state==='won'");await wait(1.4);await shot('1 other ending');
+await open(3);await say('3 head wobbles',run('.6','w.bodies[1].near>.85'));await run('.6','w.bodies[1].side');await wait(.4);await shot('3 head tipped');
+await open(4);await wait(.4);await shot('4 start');
+await open(5);await say('5 pram at wall',run('.12','w.bodies[0].x<=1'));await open(5);await run('.9',"w.state==='lost'");await wait(1.4);await shot('5 baby');
+await open(1);await run("w.v<250&&w.left>800?.6:0","w.left<900");await say("1 brake mark",run("-.35","w.v<150",2));
+await open(6);await wait(.3);await shot('6 start');await say('6 balloon swung',run('w.bodies[0].angv>=0?.55:-.33',"w.bodies[0].near>.93||w.state==='lost'",30));
+await open(7);await say('7 both',run('w.t<.7?-.5:0','w.t>1.6'));
+await open(7);await wait(.2);await shot('7 start, top speed');await open(8);await say('8 crate about to go',run('-.35','w.t>.5'));await say('8 crate and orange',run('-.7','w.bodies[1].x>170'));
+await open(8);await say('8 orange at the wrong one',run('w.v>120?-.9:0','w.bodies[0].x>=190&&!w.bodies[0].moving&&w.t>2'));
+await open(2);await say('2 bell',run('w.v<240?.68:0','w.cut>0'));await wait(.4);await shot('2 bell, a moment later');console.log(await run('w.left<400+w.v*w.v/130?-.4:0',"w.state==='won'||w.state==='lost'"));
+await open(6);await say('6 touched',run('w.bodies[0].angv>=0?.9:-.3',"w.bodies[0].touched||w.state==='lost'",30));await wait(.3);await shot('6 joy');
+await open(1);await run("w.v<250&&w.left>800?.6:0","w.left<300");await say("1 brake too late",run("-.35","w.v<235",2));
+await open(1,320,568);await wait(.5);await shot('320x568');await open(6,390,844);await wait(.5);await shot('390x844');await open(8,1440,900);await wait(.5);await shot('1440x900');
+await p.setViewport({width:390,height:664,deviceScaleFactor:1});await p.goto('file://'+__dirname+'/play/index.html?level=2');await p.mouse.move(195,580);await p.mouse.down();await p.mouse.move(230,580);await new Promise(r=>setTimeout(r,900));console.log('live',await p.evaluate(()=>GAME.w.state+' v '+GAME.w.v.toFixed(0)));
+await b.close()})().catch(e=>{console.log('SCRIPT ERROR '+e.message);process.exit(1)});
