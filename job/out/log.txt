@@ -1,0 +1,2 @@
+real clock: GBT takes 5.5 s
+safari all good
