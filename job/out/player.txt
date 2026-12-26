@@ -1,0 +1,72 @@
+lazy empty 844 step 30 CROSSED moves 74 flops 0 wobbles 0 taut 0 stuck 0 secs 52
+lazy empty 844 step 45 CROSSED moves 50 flops 0 wobbles 0 taut 13 stuck 0 secs 35
+lazy empty 844 step 60 CROSSED moves 37 flops 0 wobbles 0 taut 10 stuck 0 secs 26
+lazy empty 844 step 75 CROSSED moves 29 flops 0 wobbles 7 taut 8 stuck 0 secs 20
+lazy empty 844 step 90 CROSSED moves 25 flops 0 wobbles 15 taut 7 stuck 0 secs 18
+lazy empty 844 step 110 CROSSED moves 20 flops 0 wobbles 16 taut 8 stuck 0 secs 14
+lazy empty 664 step 30 CROSSED moves 50 flops 0 wobbles 0 taut 0 stuck 0 secs 35
+lazy empty 664 step 45 CROSSED moves 34 flops 0 wobbles 0 taut 9 stuck 0 secs 24
+lazy empty 664 step 60 CROSSED moves 25 flops 0 wobbles 0 taut 7 stuck 0 secs 18
+lazy empty 664 step 75 CROSSED moves 20 flops 0 wobbles 5 taut 5 stuck 0 secs 14
+lazy empty 664 step 90 CROSSED moves 17 flops 0 wobbles 11 taut 5 stuck 0 secs 12
+lazy empty 664 step 110 CROSSED moves 13 flops 0 wobbles 12 taut 5 stuck 0 secs 9
+lazy dad 844 step 30 CROSSED moves 72 flops 0 wobbles 15 taut 20 stuck 10 secs 50
+lazy dad 844 step 45 CROSSED moves 51 flops 0 wobbles 15 taut 28 stuck 5 secs 36
+lazy dad 844 step 60 CROSSED moves 43 flops 0 wobbles 34 taut 22 stuck 5 secs 30
+lazy dad 844 step 75 CROSSED moves 31 flops 0 wobbles 20 taut 9 stuck 2 secs 22
+lazy dad 844 step 90 CROSSED moves 26 flops 0 wobbles 15 taut 13 stuck 2 secs 18
+lazy dad 844 step 110 CROSSED moves 25 flops 0 wobbles 16 taut 10 stuck 2 secs 18
+lazy dad 664 step 30 CROSSED moves 50 flops 0 wobbles 16 taut 19 stuck 9 secs 35
+/home/runner/work/lab/lab/job/bots.js:6
+ let b=-1,by=-1e9;w.tips.forEach((t,i)=>{const v=t.y-home[i];if(!t.stuck&&v>by){by=v;b=i}});drag(w,b,w.tips[b].x,w.tips[b].y-stepLen)}
+                                                                                                               ^
+
+TypeError: Cannot read properties of undefined (reading 'x')
+    at lazy (/home/runner/work/lab/lab/job/bots.js:6:112)
+    at Object.<anonymous> (/home/runner/work/lab/lab/job/bots.js:8:133)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+still 844 | stand wob 0.00 out -99 strain 0 flops 0 dad 
+long reach at its limit | stand wob 0.06 out 3 strain 80 flops 0 dad 
+crossed hands and feet | stand wob 0.00 out -99 strain 0 flops 0 dad 
+wobble .45 | stand wob 0.46 out 7 strain 80 flops 0 dad 
+wobble later | stand wob 0.60 out 5 strain 74 flops 0 dad 
+flop 1 | flop wob 1.00 out 4 strain 0 flops 1 dad 
+flop 2 | flop wob 1.00 out 4 strain 0 flops 1 dad 
+flop 3 | flop wob 0.00 out 4 strain 0 flops 1 dad 
+flop 4 | flop wob 0.00 out 4 strain 0 flops 1 dad 
+flop 5 | flop wob 0.00 out 4 strain 0 flops 1 dad 
+flop 6 | flop wob 0.00 out 4 strain 0 flops 1 dad 
+flop 7 | flop wob 0.00 out 4 strain 0 flops 1 dad 
+flop 8 | flop wob 0.00 out 4 strain 0 flops 1 dad 
+crossing move 1 | stand wob 0.00 out -37 strain 0 flops 0 dad 
+crossing move 4 | stand wob 0.00 out -26 strain 0 flops 0 dad 
+crossing move 7 | stand wob 0.00 out -24 strain 0 flops 0 dad 
+crossing move 10 | stand wob 0.00 out -43 strain 0 flops 0 dad 
+crossing move 13 | stand wob 0.00 out -24 strain 2 flops 0 dad 
+crossing move 16 | stand wob 0.00 out -25 strain 0 flops 0 dad 
+crossing move 19 | stand wob 0.00 out -24 strain 0 flops 0 dad 
+crossing move 22 | stand wob 0.00 out -43 strain 0 flops 0 dad 
+crossing move 25 | stand wob 0.00 out -24 strain 1 flops 0 dad 
+crossing move 28 | stand wob 0.00 out -25 strain 0 flops 0 dad 
+at the zip | stand wob 0.00 out -99 strain 0 flops 0 dad 
+dad 664 | stand wob 0.00 out -99 strain 0 flops 0 dad sleep stuck 0000
+reaching for dad | stand wob 0.00 out -29 strain 0 flops 0 dad sleep stuck 0000
+dad mumbles | stand wob 0.00 out -99 strain 0 flops 0 dad mumble stuck 0000
+dad rolling | stand wob 0.00 out -99 strain 0 flops 0 dad roll stuck 1100
+hand stuck | stand wob 0.00 out -99 strain 0 flops 0 dad side stuck 1100
+pulling while stuck | stand wob 0.00 out -99 strain 0 flops 0 dad side stuck 1100
+dad back | stand wob 0.00 out -99 strain 0 flops 0 dad sleep stuck 0000
+flop on dad | stand wob 0.52 out 1 strain 78 flops 0 dad sleep stuck 0000
+hug starts | stand wob 0.58 out -0 strain 76 flops 0 dad sleep stuck 0000
+hug | stand wob 0.65 out 4 strain 83 flops 0 dad sleep stuck 0000
+morning | stand wob 0.62 out -0 strain 76 flops 0 dad sleep stuck 0000
+touch: held 1
+touch: after -1 events grab,taut,plant
