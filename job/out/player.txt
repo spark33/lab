@@ -1,0 +1,6 @@
+reduced motion 5.1 s
+desktop 7.5 s
+real clock 14.6 s
+nine at 320 40.2 s
+nine at 390 47.2 s
+safari all good
