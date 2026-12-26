@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pass It On</title>
+<meta name="description" content="Whisper something. See what arrives.">
+<meta name="theme-color" content="#fff6e4">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#fff6e4}
+body{font-family:Futura,"Century Gothic","Avenir Next","URW Gothic",Jost,"Trebuchet MS",sans-serif;color:#35292f;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#where{flex:none;height:20px;font-size:14px;line-height:21px;color:#7b4a2d;text-align:center}
+canvas{display:block}
+#pic{flex:none}
+#band{flex:none;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1px 10px 2px}
+#words{font-size:18px;line-height:1.13;font-weight:700;text-wrap:balance}
+#tally{font-size:14px;line-height:16px;color:#7b4a2d;transform-origin:50% 50%}
+#tally:empty{display:none}
+#tally.new{animation:jump .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes jump{0%{transform:none}35%{transform:scale(1.22)}100%{transform:none}}
+.won #band{background:#f0b94a}
+.won #tally{color:#35292f}
+#stage{position:relative;flex:none}
+#c{touch-action:none;cursor:pointer}
+#folk button{position:absolute;width:48px;height:56px;margin:-28px 0 0 -24px;padding:0;background:none;pointer-events:none}
+footer{flex:none;height:54px;padding:3px 8px;display:flex;gap:8px;align-items:center}
+#help{flex:1;font-size:15px;line-height:1.15;text-align:center;text-wrap:balance}
+button{font:inherit;font-weight:700;font-size:16px;height:48px;padding:0 12px;border:0;border-radius:3px;background:#35292f;color:#fff6e4;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+button.quiet{background:#efdfc0;color:#35292f}
+button:active{transform:translateY(1px)}
+#next,#again.big{flex:1;font-size:20px}
+#mute{width:48px;padding:0;display:grid;place-items:center;flex:none}
+:focus{outline:none}
+:focus-visible{outline:3px solid #35292f;outline-offset:2px}
+#pages{position:fixed;inset:0;z-index:5;background:#fff6e4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));overflow:auto}
+#pages h2{font-size:22px;line-height:1.15;text-align:center;text-wrap:balance}
+#nine{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;width:100%}
+#nine button{height:auto;padding:0;background:none;color:#35292f;font-size:14px;line-height:22px;font-weight:400;display:block;text-align:center}
+#nine canvas,#nine i{display:block;width:100%;aspect-ratio:200/128;border-radius:3px;background:#efdfc0}
+#nine i{display:grid;place-items:center;font-style:normal;font-size:24px;color:#75624f}
+#nine button:disabled{cursor:default;transform:none}
+#nine svg{width:14px;height:14px;vertical-align:-2px;margin-left:4px;fill:#35292f}
+#back{min-width:160px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media (max-height:600px){#where{height:18px;line-height:19px}#band{height:56px}footer{height:52px;padding:2px 8px}}
+@media (prefers-reduced-motion:reduce){#tally.new{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<p id="where"></p>
+<canvas id="pic" aria-hidden="true"></canvas>
+<div id="band"><h1 id="words" aria-live="polite"></h1><p id="tally"></p></div>
+<div id="stage"><canvas id="c" aria-hidden="true"></canvas><div id="folk"></div></div>
+<footer><button id="pics" class="quiet" hidden>Pictures</button><p id="help"></p><button id="again" hidden>Again</button><button id="next" hidden>Next</button><button id="mute" class="quiet" aria-label="Sound" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke="none"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/><path id="cross" d="M16 9l6 6M22 9l-6 6"/></svg></button></footer>
+<p class="sr" id="live" aria-live="polite"></p>
+</div>
+<section id="pages" aria-label="Pictures" hidden><h2 id="head"></h2><div id="nine"></div><button id="back">Back</button></section>
+<script src="pics.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
