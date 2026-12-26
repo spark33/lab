@@ -2,6 +2,7 @@
 
 Small browser games. No build step: open `play/index.html` in any folder.
 
+- [Pass It On](https://sean-prototypes.pages.dev/pass-it-on/): Whisper something. Whatever reaches the van gets delivered. Nine pictures.
 - [Big Shadow](https://sean-prototypes.pages.dev/big-shadow/): One candle. Everybody believes the shadows on the wall. Eight pictures.
 - [Under the Table](https://sean-prototypes.pages.dev/under-the-table/): You are the kid under the dinner table. Tie two shoes together, then dinner is over. Nine tables.
 - [Who Said That?](https://sean-prototypes.pages.dev/who-said-that/): One speech bubble with the words already in it. Choose who says it, and everybody in the picture believes it. Nine pictures.
