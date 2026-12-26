@@ -2,6 +2,7 @@
 
 Small browser games. No build step: open `play/index.html` in any folder.
 
+- [Big Shadow](https://sean-prototypes.pages.dev/big-shadow/): One candle. Everybody believes the shadows on the wall. Eight pictures.
 - [Under the Table](https://sean-prototypes.pages.dev/under-the-table/): You are the kid under the dinner table. Tie two shoes together, then dinner is over. Nine tables.
 - [Who Said That?](https://sean-prototypes.pages.dev/who-said-that/): One speech bubble with the words already in it. Choose who says it, and everybody in the picture believes it. Nine pictures.
 - [Hold Up a Mirror](https://sean-prototypes.pages.dev/hold-up-a-mirror/): What's behind the mirror is gone, what's in front of it is there twice. Then the people in the picture notice. Ten pictures, and everybody at the end.

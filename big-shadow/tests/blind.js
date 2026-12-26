@@ -1,0 +1,17 @@
+// node blind.js out : plays plan.json (made by blind.py from a player's words) on ./play with a real pointer. One picture per finger step, two after letting go.
+const fs=require('fs'),P=require('puppeteer-core'),O=process.argv[2]+'/';(async()=>{const b=await P.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']}),S=JSON.parse(fs.readFileSync(__dirname+'/plan.json','utf8'));let k=0;
+const p=(await b.pages())[0];await p.setViewport({width:390,height:664,deviceScaleFactor:1});const log=t=>console.log(t),tick=s=>p.evaluate(s=>TICK(s),s),st=()=>p.evaluate(()=>({n:GAME.n,s:GAME.state,phase:GAME.phase,at:GAME.at,win:!!(GAME.act&&GAME.act.win),goes:GAME.act?GAME.act.goes:0,cap:document.getElementById('cap').textContent,tally:document.getElementById('tally').textContent})),shot=t=>p.screenshot({path:`${O}${String(k++).padStart(3,'0')}_${t.replace(/[\/]/g,' ')}.jpg`,type:'jpeg',quality:88}),nap=ms=>new Promise(r=>setTimeout(r,ms));
+p.on('pageerror',e=>log('PAGE ERROR '+e.message));const U='file://'+__dirname+'/play/index.html?test=1';await p.goto(U);if(S.seen)await p.evaluate(s=>{for(const a in s)localStorage.setItem('big-shadow.'+a,s[a])},S.seen);
+for(const T of S.plan){const nm='picture '+T.pic;try{await p.goto('about:blank');await p.mouse.up().catch(()=>0);await p.goto(U+'&level='+T.pic);await p.evaluate((n,s)=>GAME.start(n,s),T.pic,T.state);await tick(.1);let s=await st();if(Math.hypot(s.at[0]-T.at[0],s.at[1]-T.at[1])>.2)await p.evaluate(a=>GAME.candle(...a),T.at);await tick(.8);let down=false,ended=false;
+ const press=async(to)=>{const w=await p.evaluate(to=>{const r=GAME.box(),a=GAME.at,d=to?[(to[0]-a[0])*GAME.k,(to[1]-a[1])*GAME.k]:[0,0];return{x:r.x+r.width/2-d[0]/2,y:r.y+r.height*.55-d[1]/2,d}},to);return w};let f=null;
+ const again=async()=>{s=await st();if(s.phase==='done'){await p.click('#again');await nap(420);await tick(.6);s=await st()}ended=false};
+ const drag=async to=>{if(ended)await again();if(!down){f=await press(to);await p.mouse.move(f.x,f.y);await p.mouse.down();down=true;f.at=[f.x,f.y]}
+  const k0=await p.evaluate(()=>GAME.k),a=(await st()).at,d=[(to[0]-a[0])*k0,(to[1]-a[1])*k0],from=f.at;for(let i=1;i<=8;i++){await p.mouse.move(from[0]+d[0]*i/8,from[1]+d[1]*i/8);await tick(.04)}f.at=[from[0]+d[0],from[1]+d[1]];await tick(.35)};
+ if(!T.steps.length)await shot(nm+' as it is now');
+ for(const q of T.steps){if(q.reset){if(down){await p.mouse.up();down=false}await p.evaluate(n=>{GAME.start(n===1?2:1,0);GAME.start(n,0)},T.pic);await tick(.8);ended=false;await shot(nm+' from the start');continue}
+  if(q.to){await drag(q.to);await shot(nm+' finger down, '+q.say);continue}
+  if(ended)await again();if(!down){const a=(await st()).at,z=[a[0]+(a[0]>100?-3:3),a[1]];await drag(z);await drag(a)}
+  await p.mouse.up();down=false;await tick(.95);await shot(nm+' let go');await tick(1.1);s=await st();log(`${nm}: "${s.cap}" ${s.tally}${s.win?' WISH GRANTED':s.goes?'':' (not granted)'}`);
+  if(s.goes){let i=0;while((await st()).phase!=='aim'&&i++<40)await tick(.1);await tick(.7);await shot(nm+' and it goes on');ended=false}else{await shot(nm+' a moment later');ended=true}}
+ if(down){await p.evaluate(()=>0)}}catch(e){log(nm+' STOPPED '+e.message)}}
+fs.writeFileSync(O+'seen.json',JSON.stringify(await p.evaluate(()=>{const o={};for(const a of['seen','won'])o[a]=localStorage.getItem('big-shadow.'+a)||'{}';return o})));await b.close()})();
