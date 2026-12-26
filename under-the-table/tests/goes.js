@@ -1,0 +1,8 @@
+// node goes.js out [table...] : every go as it looks in the game at the middle and at the end, cut to the picture and its caption. sheet.py puts them side by side
+const P=require('puppeteer-core');(async()=>{const go=()=>P.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']}),b=await go(),out=process.argv[2]+'/',only=process.argv.slice(3).map(Number);
+const T=await(async()=>{const p=await b.newPage();await p.goto('file://'+__dirname+'/play/index.html?test=1');const t=await p.evaluate(()=>PICS.tables.map(t=>[t.n,Object.keys(t.goes)]));await p.close();return t})();
+await Promise.all([0,1,2].map(async w=>{const b=await go(),p=(await b.pages())[0];await p.setViewport({width:390,height:664,deviceScaleFactor:1});await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);await p.goto('file://'+__dirname+'/play/index.html?test=1');
+for(const[n,keys]of T.filter(t=>(!only.length||only.includes(t[0]))&&t[0]%3===w)){const shot=t=>p.evaluate(()=>{const r=GAME.box();return{x:r.x,y:r.y,width:r.width,height:r.height+50}}).then(clip=>p.screenshot({path:`${out}${n}${t}.jpg`,type:'jpeg',quality:88,clip,captureBeyondViewport:false}));
+ await p.evaluate(n=>{GAME.start(n);TICK(.6)},n);await shot(`00_table ${n}`);let i=1;
+ for(const k of keys){const ii=String(i++).padStart(2,'0');for(const f of[1,2]){await p.evaluate((n,k,f)=>{GAME.start(n);TICK(.6);const q=k.split(';');q.forEach((x,j)=>{GAME.tie(...x.split('+'));let c=0;const last=j===q.length-1;while(GAME.phase==='play'&&c++<900&&!(last&&f===1&&GAME.act&&GAME.act.i===1))TICK(1/30);if(!(last&&f===1))TICK(.8);else TICK(.1)})},n,k,f);await shot(`${ii}_${f} ${k}`)}}}await b.close()}));
+await b.close()})();

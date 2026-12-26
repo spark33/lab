@@ -1,0 +1,12 @@
+// node blind.js out : plays sitting.json (a player's tries) on ./play with a real pointer and nothing named for the player
+const fs=require('fs'),P=require('puppeteer-core'),O=process.argv[2]+'/';(async()=>{const b=await P.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']}),S=JSON.parse(fs.readFileSync(__dirname+'/sitting.json','utf8'));let k=0;
+const p=(await b.pages())[0];await p.setViewport({width:390,height:664,deviceScaleFactor:1});const log=t=>console.log(t),tick=s=>p.evaluate(s=>TICK(s),s),phase=()=>p.evaluate(()=>GAME.phase),shot=t=>p.screenshot({path:`${O}${String(k++).padStart(3,'0')}_${t}.jpg`,type:'jpeg',quality:88});
+p.on('pageerror',e=>log('PAGE ERROR '+e.message));await p.goto('file://'+__dirname+'/play/index.html?test=1');if(S.seen)await p.evaluate(s=>localStorage.setItem('under-the-table.seen',s),JSON.stringify(S.seen));
+let t=0;for(const T of S.tries){t++;const nm=`${t}. table ${T.table}${T.wish===2?', wish 2':''}`;try{await p.goto('file://'+__dirname+'/play/index.html?test=1&level='+T.table);await p.evaluate((n,w)=>GAME.start(n,w),T.table,(T.wish||1)-1);await tick(.8);
+ if(!(T.knots||[]).length){await shot(nm+' untouched');continue}
+ for(const q of T.knots){const ph=await phase();if(ph!=='aim'&&ph!=='more'){log(nm+': dinner was over already, the other knot was left out');break}
+  const[a,z]=q;await p.mouse.move(...a);await p.mouse.down();for(let i=1;i<=8;i++){await p.mouse.move(a[0]+(z[0]-a[0])*i/8,a[1]+(z[1]-a[1])*i/8);await tick(.04)}await tick(.25);await shot(nm+' finger');await p.mouse.up();await tick(.1);
+  if(await phase()!=='play'){await tick(.4);log(nm+': nothing got tied by '+JSON.stringify(q));continue}
+  const mid=()=>p.evaluate(()=>{let i=0;while(GAME.phase==='play'&&GAME.act&&GAME.act.i<1&&i++<900)TICK(1/60);if(GAME.act)TICK(Math.min(.9,GAME.act.hold*.92))});await mid();await shot(nm+' then');
+  await p.evaluate(()=>{let i=0;while(GAME.phase==='play'&&i++<900)TICK(1/30);TICK(1)});await new Promise(r=>setTimeout(r,450));await shot(nm+' end')}}catch(e){log(nm+' STOPPED '+e.message)}}
+fs.writeFileSync(O+'seen.json',await p.evaluate(()=>localStorage.getItem('under-the-table.seen')||'{}'));log('Endings found so far: '+await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('under-the-table.seen')||'{}');return PICS.tables.map(t=>`table ${t.n} ${(s[t.n]||[]).length} of ${t.ends}`).join(', ')}));await b.close()})();
