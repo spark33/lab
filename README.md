@@ -2,6 +2,7 @@
 
 Small browser games. No build step: open `play/index.html` in any folder.
 
+- [Who Said That?](https://sean-prototypes.pages.dev/who-said-that/): One speech bubble with the words already in it. Choose who says it, and everybody in the picture believes it. Nine pictures.
 - [Hold Up a Mirror](https://sean-prototypes.pages.dev/hold-up-a-mirror/): What's behind the mirror is gone, what's in front of it is there twice. Then the people in the picture notice. Ten pictures, and everybody at the end.
 - [You're the Sea](https://sean-prototypes.pages.dev/youre-the-sea/): Drag the water up and down the beach. Everybody there wants something from you. Eleven beaches, and then the evening.
 - [Everyone's Standing](https://sean-prototypes.pages.dev/everyones-standing/): You drive the bus, and everybody in it is standing up. Eight levels, and then the last bus home.
