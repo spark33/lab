@@ -332,11 +332,12 @@ export function ghostStroke(calm) { ghost = { t: now() - (calm ? 0.5 : 0), n: -1
 export function unghost() { if (ghost) { ghost = null; ghostP.m.visible = false; poke(now() + 0.02); } }
 export function aimAt(d, calm) { // the dot the finger is heading for swells
   if ((d && key(...d)) === (aim && key(...aim))) return; aim = d; if (!d) { dotP.m.visible = false; poke(now() + 0.02); return; } aimed.a = aimed.b = 1; aimed.t = 0; go(aimed, 1.8, now(), calm ? 0 : 0.14); }
-export const hint = () => ({ dot: aim && aim.slice(), size: aim ? val(aimed, now()) : 1, wiggle: wig && wig.k, ghost: !!ghost, soil: now() - nodAt < 0.65 });
+export const hint = () => ({ dot: aim && aim.slice(), size: aim ? val(aimed, now()) : 1, wiggle: wig && wig.k, ghost: !!ghost, soil: now() - nodAt < 0.65, card: !!cardWig });
 function poseHand(t) {
   { const d = t - nodAt; uni.uNod.value = d >= 0 && d < 0.65 ? 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8) : 0; }
   if (fly) { const x = Math.min(1, (t - fly.t) / 0.25), e = ease(x); if (x >= 1) land(); else fly.way.forEach(([a, b], i) => { const m = flyers[i], Z = 2, k = (D - Z) / D / S0, u = a[2] + (b[2] - a[2]) * e; m.position.copy(at(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + (i ? 24 : -24) * Math.sin(x * 3.1416), Z)); m.scale.setScalar(u * k); m.visible = true; }); }
   if (wig) { const d = t - wig.t; if (d > 0.65) drawPot(lastCard); else for (const w of wig.all) w.p.put(w.x, w.y, w.turn + 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8), 1 + 0.14 * Math.sin(Math.min(1, d / 0.4) * 3.14)); }
+  if (cardWig && !fly) { const d = t - cardWig.t; if (d > 0.65) { cardWig = null; drawCard(); } else if (d >= 0) drawCard(other, false, 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8)); }
   if (aim) dotP.put(...spot(...aim), 0, val(aimed, t));
   if (ghost) { const d = t - ghost.t, f = Math.min(1, d / 0.5), e = 1 - (1 - f) ** 2; if (d > 1.8) return unghost();
     if (ghost.n !== f) { ghost.n = f; ghostP.draw((c, u) => { const y0 = u * 0.75, pts = []; for (let i = 0; i <= 12; i++) { const k = i / 12 * e; pts.push([Math.sin(k * 3.14) * 0.05 * u, y0 - k * u]); } rnd(3); brush(c, pts, u * 0.24, COBALT); budShape(c, u, 0, y0 - e * u, 0, hand === 'B'); c.globalCompositeOperation = 'destination-out'; budShape(c, u, 0, y0 - u * 0.06, 0, false); c.globalCompositeOperation = 'source-over'; }); // behind the real bud
@@ -361,29 +362,31 @@ export function drawPot(card, hide = []) { // the one canvas of the pot, redrawn
   lastCard = card; wig = null; for (const p of budPs) p.m.visible = false; // hide: the buds that are wiggling just now
   drawTwig(g, u, P, card, hand, hide);
   potMap.needsUpdate = true; poke(now() + 0.03); }
-function drawTwig(g, u, P, card, who, hide = [], fat = 1) { const lit = litOn(who || 'A'); // who: the colour of the bud this twig belongs to, '' where there is only one
+function drawTwig(g, u, P, card, who, hide = [], fat = 1, turn = 0) { const lit = litOn(who || 'A'); // who: the colour of the bud this twig belongs to, '' where there is only one
   const n = E.nodes(card), bu = u * fat, ln = fat > 1 ? 0.05 : 0.03;
   for (const [si, s] of card.stems.entries()) { const on = lit.includes(si), [x, y] = P(s[0], s[1]), [ex, ey] = P(...E.stemEnd(s)), pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12, b = Math.sin(t * 3.14) * 0.05; pts.push([x + (ex - x) * t - (ey - y) * b, y + (ey - y) * t + (ex - x) * b]); } rnd(hash(...s)); brush(g, pts, bu * (0.24 - 0.02 * toXY(s[0], s[1])[1]) * (on ? 1.45 : 1), on ? '#2f8cff' : COBALT); }
   const [rx, ry] = P(0, 0); g.fillStyle = COBALT; g.beginPath(); g.ellipse(rx, ry, bu * 0.19, bu * 0.13, 0, 0, 7); g.fill();
   if (!hide.includes('0,0')) { if (!card.stems.length) budShape(g, bu, rx, ry - u * 0.06, 0, who === 'B', ln); else if (who) budShape(g, bu * 0.8, rx, ry - u * 0.04, 0, who === 'B', ln); }
-  for (const k in n) if (k !== '0,0' && !hide.includes(k)) { const [x, y] = P(...unkey(k)); if (card.buds[k]) budShape(g, bu, x, y, n[k], card.buds[k] === 'B', ln); else { g.fillStyle = '#f2f1ea'; g.strokeStyle = COBALT; g.lineWidth = bu * 0.055; g.beginPath(); g.arc(x, y, bu * 0.11, 0, 7); g.fill(); g.stroke(); } } }
+  for (const k in n) if (k !== '0,0' && !hide.includes(k)) { const [x, y] = P(...unkey(k)); if (card.buds[k]) budShape(g, bu, x, y, n[k] + turn * 3 / Math.PI, card.buds[k] === 'B', ln); else { g.fillStyle = '#f2f1ea'; g.strokeStyle = COBALT; g.lineWidth = bu * 0.055; g.beginPath(); g.arc(x, y, bu * 0.11, 0, 7); g.fill(); g.stroke(); } } }
 // the second twig, on its tile
 const BARE = { stems: [], buds: {} }, MID = 1.6, WIDE = 5; // a flying twig's picture: 5 steps square around the point 1.6 steps above its start
-function fit(card) { const p = Object.keys(E.nodes(card)).map((k) => toXY(...unkey(k))), xs = p.map((a) => a[0]), ys = p.map((a) => a[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  return { u: Math.min(50 / (x1 - x0 + 0.9), 64 / (y1 - y0 + 1.1), card.stems.length ? 27 : 38), x: (x0 + x1) / 2, y: (y0 + y1) / 2 + 0.16 }; } // px per step, and the middle of the twig
+function fit(card) { const p = Object.keys(E.nodes(card)).map((k) => toXY(...unkey(k))), xs = p.map((a) => a[0]), ys = p.map((a) => a[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), free = words.two === 'free'; // a tile that can be swapped keeps its foot for the two arrows
+  return { u: Math.min(50 / (x1 - x0 + 0.9), (free ? 53 : 64) / (y1 - y0 + 1.1), card.stems.length ? 27 : free ? 33 : 38), x: (x0 + x1) / 2, y: (y0 + y1) / 2 + 0.16, cy: free ? 36 : 42 }; } // px per step, the middle of the twig, and where on the tile that lies
+function swapMark(g) { g.save(); g.strokeStyle = COBALT; g.lineWidth = 2.1; g.lineCap = g.lineJoin = 'round'; for (const [y, d] of [[70, 1], [76.5, -1]]) { g.beginPath(); g.moveTo(34 - 9 * d, y); g.quadraticCurveTo(34, y - 1.2 * d, 34 + 9 * d, y); g.moveTo(34 + 5 * d, y - 3.2); g.lineTo(34 + 9 * d, y); g.lineTo(34 + 5 * d, y + 3.2); g.stroke(); } g.restore(); }
 export const setHand = (who) => { hand = who; }; // before drawPot
-export function drawCard(card = other, blank) { other = card; const t = tiles.card; if (!t || !card) return;
-  const map = t.f.material.map, g = map.image.getContext('2d'), f = fit(card); g.setTransform(4, 0, 0, 4, 0, 0); g.clearRect(0, 0, 68, 84);
-  if (!blank) drawTwig(g, f.u, (q, r) => { const [x, y] = toXY(q, r); return [34 + (x - f.x) * f.u, 42 - (y - f.y) * f.u]; }, card, hand === 'B' ? 'A' : 'B', [], 1.2);
+export function drawCard(card = other, blank, turn = 0) { other = card; const t = tiles.card; if (!t || !card) return;
+  const map = t.f.material.map, g = map.image.getContext('2d'), f = fit(card); g.setTransform(4, 0, 0, 4, 0, 0); g.clearRect(0, 0, 68, 84); if (words.two === 'free') swapMark(g);
+  if (!blank) drawTwig(g, f.u, (q, r) => { const [x, y] = toXY(q, r); return [34 + (x - f.x) * f.u, f.cy - (y - f.y) * f.u]; }, card, hand === 'B' ? 'A' : 'B', [], 1.2, turn);
   map.needsUpdate = true; poke(now() + 0.03); }
 export function swapTwigs(mine, tile, who, calm) { // the tile's twig goes onto the pot and the pot's onto the tile
   endWay();
   if (fly) land(); if (calm) { hand = who; drawCard(tile); return drawPot(mine); }
   if (!flyers) flyers = [0, 1].map(() => { const m = mesh(scene, new T.PlaneGeometry(WIDE, WIDE), new T.MeshStandardMaterial({ map: sheet(560, 560, () => {}), transparent: true, depthTest: false, roughness: 0.4 }), false, false); m.renderOrder = 9; m.visible = false; return m; });
-  const [sx, sy] = potPoint(0, MID), onPotAt = [sx / K - ox, sy / K, U * S0 * F.pot], onTile = (c) => { const f = fit(c); return [45 - f.x * f.u, F.card - (MID - f.y) * f.u, f.u]; };
+  const [sx, sy] = potPoint(0, MID), onPotAt = [sx / K - ox, sy / K, U * S0 * F.pot], onTile = (c) => { const f = fit(c); return [45 - f.x * f.u, F.card - 42 + f.cy - (MID - f.y) * f.u, f.u]; };
   [[mine, who], [tile, who === 'B' ? 'A' : 'B']].forEach(([card, w], i) => { const map = flyers[i].material.map, g = map.image.getContext('2d'), u = 560 / WIDE; g.clearRect(0, 0, 560, 560); drawTwig(g, u, (q, r) => { const [x, y] = toXY(q, r); return [280 + x * u, 280 - (y - MID) * u]; }, card, w); map.needsUpdate = true; });
   hand = who; drawPot(BARE, ['0,0']); drawCard(tile, true); fly = { t: now(), mine, way: [[onTile(mine), onPotAt], [onPotAt, onTile(tile)]] }; poke(fly.t + 0.3); }
 function land() { drawPot(fly.mine); }
+let cardWig = null; export function wiggleCard() { if (!tiles.card || !other || !Object.keys(other.buds).length) return; cardWig = { t: now() }; poke(cardWig.t + 0.7); } // the buds of the twig on the tile shake their heads
 export const shakeCard = () => { if (tiles.card) { tiles.card.shake = now(); poke(now() + 0.7); } };
 
 // ---------- goals ----------
@@ -516,7 +519,7 @@ function shift(d) { // everything that has a time moves on by the time away, so 
   for (const l of [seed0, ...limbs.values()]) { w(l.g); w(l.u); l.w = [l.w[0] + d, l.w[1], l.w[2] + d, l.w[3]]; if (l.way) l.way = [l.way[0] + d, l.way[1]]; l.tufts.forEach((f) => w(f.g)); }
   if (way) { way.t += d; way.end += d; uni.uWay.value = way.end; }
   for (const f of blooms.values()) w(f.g); for (const g of goals) { if (g.lift) w(g.lift); if (g.shake) g.shake += d; if (g.v) w(g.v); if (g.shine) w(g.shine); if (g.hitAt > 0) g.hitAt += d; }
-  [thick, zoom, light, bloom, done, skip, fold, row, aimed, ...cues].forEach(w); nodAt += d; for (const o of [wig, ghost, fly]) if (o) w(o); for (const k in texts) { w(texts[k].fade); texts[k].shake += d; } for (const k in tiles) { w(tiles[k].sink); if (tiles[k].shake) tiles[k].shake += d; } until += d; write(); }
+  [thick, zoom, light, bloom, done, skip, fold, row, aimed, ...cues].forEach(w); nodAt += d; for (const o of [wig, ghost, fly, cardWig]) if (o) w(o); for (const k in texts) { w(texts[k].fade); texts[k].shake += d; } for (const k in tiles) { w(tiles[k].sink); if (tiles[k].shake) tiles[k].shake += d; } until += d; write(); }
 const leave = () => { if (!away) away = now(); };
 function back() { if (lost || document.hidden) return; if (away) { const d = now() - away; away = 0; shift(d); lastT = 0; } poke(now() + 0.05); }
 document.addEventListener('visibilitychange', () => (document.hidden ? leave() : back()));
@@ -530,7 +533,7 @@ export function refit() { // only the height changed a little (a phone's address
   shelf.position.set(F.cx, -POT_H * F.pot - 4, shelf.position.z); size(); poke(now() + 0.05); return true; }
 let seen = [0, 0, 0]; // window width and height at the last build, height at the last refit
 export function build(lv, say) { // everything that depends on the level or the window
-  const same = level === lv; if (!same) way = null; level = lv; words = say; if (!same) { limbs = new Map(); blooms = new Map(); goals = []; thick = tw(1); other = null; unghost(); if (fly) land(); species(lv.id); keepOff = [...(lv.drops || []).map((p) => [...toXY(...p), 0.45, 0.44]), ...(lv.nests || []).map((p) => [...toXY(...p), 0.05, 0.62]), ...(lv.blooms || []).map((p) => [...toXY(...p), 0, 0.5])].map(([x, y, h, far]) => [x, y + h, far]); }
+  const same = level === lv; if (!same) way = null; level = lv; words = say; if (!same) { limbs = new Map(); blooms = new Map(); goals = []; thick = tw(1); other = null; cardWig = null; unghost(); if (fly) land(); species(lv.id); keepOff = [...(lv.drops || []).map((p) => [...toXY(...p), 0.45, 0.44]), ...(lv.nests || []).map((p) => [...toXY(...p), 0.05, 0.62]), ...(lv.blooms || []).map((p) => [...toXY(...p), 0, 0.5])].map(([x, y, h, far]) => [x, y + h, far]); }
   seen = [innerWidth, innerHeight, innerHeight]; measure(); const drop = (g, keep = []) => [...g.children].forEach((c) => { if (!keep.includes(c)) { g.remove(c); c.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && o.material.map !== wallMap) o.material.map.dispose(); o.material.dispose(); } }); } });
   drop(room); drop(gobo); drop(plant, [stems.m, tufts.m, flowers.m]); for (const k in tiles) if (!same) delete tiles[k];
   view(); big = bigger(); if (!pot.children.length) buildPot(); buildRoom(); buildGoals(); quality(); poke(now() + 0.05); }

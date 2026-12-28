@@ -231,6 +231,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.context().close();
     for (const [w, h] of [[360, 640], [1440, 900]]) { const q = await open('q=0&level=10', { viewport: { width: w, height: h } }); await still(q); await shot(q, `21-name-${w}`); await q.context().close(); }
   }
+  if (part === 'rowan') { // round 4, point 3: a white twig that no bud uses says so
+    const NO = 'No white bud uses this twig yet.', p = await open('q=0&level=14', small); await still(p); await stroke(p, [[0, 0], [0, 1]]); ok(!(await get(p, 'line')).includes(NO), 'Rowan, pink twig only: nothing about the white one'); await still(p);
+    await press(p, 'card'); await still(p); ok(await get(p, 'tab') === 'B' && !(await get(p, 'line')).includes(NO), 'white twig on the pot, still empty: nothing yet');
+    await stroke(p, [[0, 0], [0, 1], [-1, 2]]); ok((await get(p, 'line')).endsWith(NO) && !(await get(p, 'clash')), 'white stems and no white bud: ' + await get(p, 'line')); ok((await get(p, 'hint')).card, 'the pink buds on the tile wiggle'); ok(await p.evaluate(() => document.getElementById('live').textContent.includes('No white bud')), 'and the screen reader hears it');
+    await p.waitForFunction(() => !Pot.hint.card, null, { timeout: 20000 }); await still(p); await shot(p, '22-rowan-unused');
+    await press(p, 'card'); await p.waitForFunction(() => Pot.hint.wiggle === '0,1', null, { timeout: 20000 }); ok(await get(p, 'tab') === 'A', 'after the swap the pink bud on the pot wiggles'); await still(p);
+    await tap(p, 0, 1); ok((await get(p, 'card')).buds['0,1'] === 'B' && !(await get(p, 'line')).includes(NO), 'a white bud on the pink twig: the line goes'); await still(p); await shot(p, '22-rowan-used');
+    await tap(p, 0, 1); await tap(p, 0, 1); ok((await get(p, 'card')).buds['0,1'] === 'A' && (await get(p, 'line')).includes(NO), 'pink again: the line is back'); await p.context().close();
+    for (const [w, h] of [[360, 640], [1440, 900]]) { const q = await open('q=0&level=14', { viewport: { width: w, height: h } }); await stroke(q, [[0, 0], [0, 1]]); await press(q, 'card'); await wait(500); await stroke(q, [[0, 0], [0, 1], [1, 1]]); ok((await get(q, 'line')).includes(NO) && !(await get(q, 'clash')), `${w}x${h}: the line fits`); await q.waitForFunction(() => !Pot.hint.card, null, { timeout: 20000 }); await still(q); await shot(q, `22-rowan-${w}`); await q.context().close(); }
+    { const q = await open('q=0&level=13', small); await stroke(q, [[0, 0], [0, 1]]); ok(!(await get(q, 'line')).includes(NO), 'Thistle (fixed white twig): never'); await still(q); await shot(q, '22-thistle-tile'); await q.context().close(); }
+  }
   if (part === 'pics15') {
     const p = await open('q=0', { deviceScaleFactor: 1.25 }); for (const n of [1, 10, 12, 13, 14, 15]) for (const won of [0, 1]) { const lv = L[n - 1], cards = Object.fromEntries(Object.entries(lv.solution).filter(([c]) => !(lv.locked && lv.locked[c])));
       await p.evaluate(([id, cards, n]) => { localStorage.setItem('everybud-pot', JSON.stringify({ painted: n > 1, cards: cards ? { [id]: cards } : {} })); history.replaceState(0, '', '#q=0&level=' + n); }, [lv.id, won ? cards : null, n]); await p.reload(); await p.waitForFunction(() => window.Pot && Pot.stats.first); await still(p); await wait(100); await shot(p, `19-level${String(n).padStart(2, '0')}-${won ? 'won' : 'empty'}`); ok(await get(p, 'state') === (won ? 'won' : 'play'), `level ${n} ${won ? 'won' : 'empty'}`); }

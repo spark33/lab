@@ -40,11 +40,13 @@ function paint() { S.setHand(two() ? tab : ''); S.drawPot(cards[tab]); if (two()
 
 // the words under the name: what the level asks for, then its own line
 const FIRST = () => ['Paint a stem on the pot.', (level.drops || []).length ? 'Fill the drops.' : goalText()[0]], result = (n) => [n <= level.par ? `${n} stem${n === 1 ? '' : 's'}, the fewest possible.` : `${n} stems. The fewest is ${level.par}.`];
-const WHY = 'Tap the nest to see why.', teaches = () => level.id === 'arches';
-function goalText(why) { const has = (k) => (level[k] || []).length, own = level.id === 'reed' ? '' : level.text; // Reed's own line only repeats the goal
+const WHY = 'Tap the nest to see why.', teaches = () => level.id === 'arches', UNUSED = 'No white bud uses this twig yet.';
+// both twigs are the player's, the white one has stems, and no bud of the pink one is white: nothing the player paints on it can show
+const unused = () => two() && !locked('A') && !locked('B') && cards.B.stems.length > 0 && !Object.values(cards.A.buds).includes('B');
+function goalText(why, say) { const has = (k) => (level[k] || []).length, own = say || (level.id === 'reed' ? '' : level.text); // Reed's own line only repeats the goal
   return [[has('drops') && 'Fill every drop.', has('blooms') && 'End a bud on every ring.', has('nests') && `Spare the nest${has('nests') > 1 ? 's' : ''}.`].filter(Boolean).join(' '), own, why && WHY].filter(Boolean); }
 function drawText() {
-  const n = used(), won = state === 'won', rows = won ? result(n) : !n && !save.painted ? FIRST() : goalText(teaches() && S.nests().some((g) => g.on));
+  const n = used(), won = state === 'won', rows = won ? result(n) : !n && !save.painted ? FIRST() : goalText(teaches() && S.nests().some((g) => g.on), unused() && UNUSED);
   S.setLine(rows, won, S.nests().some((g) => g.on)); $('goal').textContent = rows.join(' ');
   S.setCount(n, level.budget); }
 function drawTiles() {
@@ -80,7 +82,8 @@ function settle(before) {
   if (!changed) return; changed = false;
   if (before && flat(before) !== flat(cards)) past.push(before); if (past.length > 200) past.shift();
   save.cards[level.id] = Object.fromEntries(Object.keys(cards).filter((c) => !locked(c)).map((c) => [c, cards[c]])); store(); drawTiles();
-  $('live').textContent = goals.ok ? 'Solved' : `${(level.drops || []).length - goals.missedDrops.length} of ${(level.drops || []).length} drops` + (goals.hitNests.length ? ', a nest is touched' : '');
+  $('live').textContent = goals.ok ? 'Solved' : `${(level.drops || []).length - goals.missedDrops.length} of ${(level.drops || []).length} drops` + (goals.hitNests.length ? ', a nest is touched' : '') + (unused() ? '. ' + UNUSED : '');
+  if (!goals.ok && tab === 'B') pinkBuds();
   if (goals.ok) win(); }
 
 // ---------- winning ----------
@@ -103,10 +106,11 @@ function again() { if (performance.now() - wonAt < 600 || !S.againUp()) return; 
   past = []; for (const c in cards) if (!locked(c)) cards[c] = E.emptyCard(); state = 'play'; S.setDone(0, 0.2); S.setZoom(0, calm.matches ? 0 : 0.8); S.setLight(0, 0); edited(); settle(null); }
 
 function next() { if (performance.now() - wonAt < 600 || !S.againUp()) return; const h = new URLSearchParams(location.hash.slice(1)); h.set('level', num + 1); location.hash = h; } // opens through hashchange, so Back works too
+function pinkBuds() { if (state === 'play' && unused() && !calm.matches) { if (tab === 'B') S.wiggleCard(); else S.wiggle(...Object.keys(cards.A.buds).map(unkey)); } } // the buds that could be white shake their heads, on the tile or on the pot
 function swap() { // the tile with the second twig
   if (state !== 'play') return;
   if (!two() || locked(spare())) { if (calm.matches) return; S.shakeCard(); return S.wiggle(...Object.keys(cards[tab].buds).filter((k) => cards[tab].buds[k] === spare()).map(unkey)); }
-  tab = spare(); S.unghost(); S.swapTwigs(cards[tab], cards[spare()], tab, calm.matches); nameCard(); $('live').textContent = `The ${tab === 'A' ? 'pink' : 'white'} twig is on the pot`; }
+  tab = spare(); S.unghost(); S.swapTwigs(cards[tab], cards[spare()], tab, calm.matches); nameCard(); $('live').textContent = `The ${tab === 'A' ? 'pink' : 'white'} twig is on the pot` + (unused() ? '. ' + UNUSED : ''); if (unused()) S.later(0.4, pinkBuds); }
 const nameCard = () => { if (btn.card) btn.card.setAttribute('aria-label', `${tab === 'A' ? 'White' : 'Pink'} twig` + (locked(spare()) ? ', fixed' : ', put it on the pot')); };
 let nudge = 0; function hintTap() { // until a bud was tapped once on this level, the one to tap wiggles by itself
   clearInterval(nudge); const h = level.hint && level.hint.tap; if (!h || save.tapped[level.id]) return;
@@ -212,7 +216,7 @@ function sound(what, x) {
 S.listen((what, x) => { if (what === 'knock' || what === 'calm') drawText(); sound(what, x); });
 
 // ---------- opening ----------
-function dress() { S.build(level, { nth: `${num} of ${levels.length}`, play: [FIRST(), goalText(teaches())], won: [result(level.par), result(level.budget)], two: two() && (locked(spare()) ? 'fixed' : 'free'), next: num < levels.length }); paint(); S.setSound(!save.mute); drawText(); if (state === 'show') S.showLine(0, 0); drawTiles(); place(); }
+function dress() { S.build(level, { nth: `${num} of ${levels.length}`, play: [FIRST(), goalText(teaches()), ...(two() && !locked('A') && !locked('B') ? [goalText(false, UNUSED)] : [])], won: [result(level.par), result(level.budget)], two: two() && (locked(spare()) ? 'fixed' : 'free'), next: num < levels.length }); paint(); S.setSound(!save.mute); drawText(); if (state === 'show') S.showLine(0, 0); drawTiles(); place(); }
 function open() {
   const n = startLevel(); num = Math.max(1, Math.min(levels.length, n)); level = levels[num - 1]; $('name').textContent = level.name;
   const mine = save.cards[level.id] || {}, pair = (level.solution && level.solution.B) || (level.locked && level.locked.B); cards = {}; pen = null; changed = false; running = false; S.hush(true);
