@@ -17,7 +17,7 @@ const NONE = { segs: [], buds: [], blocked: [] };
 function plantOn(d) { // the plant as it stands on day d
   const g = E.grow(level, cards), stone = new Set((level.stones || []).map((s) => key(...s))), have = new Set(g.segs.map((s) => key(s.q, s.r) + '|' + s.dir));
   const waits = {}; for (const day of g.history.slice(0, d)) for (const b of day) { const k = key(b.q, b.r); if (cards[b.c] && cards[b.c].stems.length && !(k in waits)) waits[k] = b.c; } // whose bud sat on a node before it split
-  return { waits, open: d >= level.days, segs: g.segs.filter((s) => s.day <= d), buds: g.history[Math.min(d, g.history.length - 1)], days: level.days, blocked: g.blocked.filter((b) => b.day <= d && stone.has(key(...E.stemEnd([b.q, b.r, b.dir]))) && !have.has(key(b.q, b.r) + '|' + b.dir)) }; }
+  return { waits, open: d >= level.days, segs: g.segs.filter((s) => s.day <= d), buds: g.history[Math.min(d, g.history.length - 1)], days: level.days, blocked: g.blocked.filter((b) => b.day <= d && !have.has(key(b.q, b.r) + '|' + b.dir)).map((b) => (stone.has(key(...E.stemEnd([b.q, b.r, b.dir]))) ? b : Object.assign({ soil: true }, b))) }; } // stopped by a stone, or by the soil
 // every stem of the plant, with the twig's stem that made it and the stem it grew from: the same walk as Engine.grow
 function family() {
   const stone = new Set((level.stones || []).map((s) => key(...s))), all = new Map(); let buds = [{ q: 0, r: 0, h: 0, c: level.seed || 'A', up: null }];
@@ -28,10 +28,10 @@ function family() {
         alive[local] = back ? back.up : all.get(id); if (card.buds[local]) next.set(k + dir + card.buds[local], { q: e[0], r: e[1], h: dir, c: card.buds[local], up: alive[local] }); }); }
     buds = [...next.values()]; if (all.size > 6000) break; }
   return all; }
-function tapPlant(p) { // only shows, never edits: a tipped nest, or the stem in it, lights the way from the soil; an empty drop shakes its head
+function tapPlant(p) { // only shows, never edits: a tipped nest, or the stem in it, lights the way from the soil; any other stem lights the painted stem it copies; an empty drop shakes its head
   if (state !== 'play') return false; const hit = S.pick(...p); if (!hit) return false; if (hit.t === 'drop') { if (!calm.matches) S.shakeDrop(hit.k); return !calm.matches; }
-  const all = family(), list = []; for (let s = hit.id ? all.get(hit.id) : [...all.values()].find((x) => x.k === hit.k); s; s = s.up) list.unshift(s);
-  if (list.length) { S.showWay(list, calm.matches); $('live').textContent = 'The way to the nest is lit'; } return list.length > 0; }
+  const all = family(), list = [], one = hit.t === 'stem' && !hit.nest; for (let s = hit.id ? all.get(hit.id) : [...all.values()].find((x) => x.k === hit.k); s; s = one ? null : s.up) list.unshift(s);
+  if (list.length) { S.showWay(list, calm.matches); $('live').textContent = one ? `It copies stem ${list[0].i + 1} of the ${list[0].c === 'B' ? 'white' : two() ? 'pink' : 'painted'} twig` : 'The way to the nest is lit'; } return list.length > 0; }
 const grow = (plant, mode, t0, step) => { const end = S.setPlant(plant, mode, t0, step); S.setRings(plant, mode); return end; };
 const show = (d, mode, t0, step) => grow(plantOn(d), calm.matches ? 'now' : mode, t0, step);
 const bare = () => grow(Object.assign({ days: level.days }, NONE), calm.matches ? 'now' : 'live');
@@ -196,7 +196,7 @@ function place() { const r = S.rects(); for (const k in btn) if (r[k]) Object.as
 addEventListener('keydown', (e) => { if (state === 'play' && !pen && !S.gone() && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); } });
 
 // ---------- sound: made here, quiet, only after a touch ----------
-let ac = null, out, hiss, lastCreak = 0;
+let ac = null, out, hiss, lastCreak = 0, lastThud = 0;
 function wake() {
   if (save.mute) return; if (ac) { if (ac.state !== 'running') ac.resume(); return; }
   const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); out = ac.createGain(); out.gain.value = 0.5; out.connect(ac.destination);
@@ -205,7 +205,8 @@ function wake() {
 const brushSound = (speed) => { if (!ac) return; const v = Math.min(1, speed / 0.9); hiss.gain.setTargetAtTime(v * 0.13, ac.currentTime, v ? 0.03 : 0.07); hiss.f.frequency.setTargetAtTime(900 + v * 1500, ac.currentTime, 0.05); if (v) { clearTimeout(brushSound.t); brushSound.t = setTimeout(() => brushSound(0), 90); } };
 function tone(f, len, vol, type = 'sine', when = 0) { const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + 0.05); return o; }
 function sound(what, x) {
-  if (what === 'glass') Pot.notes++; if (what === 'bell') Pot.bells++; if (!ac || save.mute || ac.state !== 'running') return;
+  if (what === 'glass') Pot.notes++; if (what === 'bell') Pot.bells++; if (what === 'thud') Pot.thuds++; if (!ac || save.mute || ac.state !== 'running') return;
+  if (what === 'thud') { const t = ac.currentTime; if (t - lastThud < 0.11) return; lastThud = t; const o = tone(74, 0.2, 0.3); o.frequency.exponentialRampToValueAtTime(44, t + 0.16); tone(118, 0.07, 0.1, 'triangle'); } // dull and low: a tip pushed into the soil
   if (what === 'glass') { const f = 1046 * (x && x.x < -1 ? 1.25 : 1); tone(f, 1.5, 0.1); tone(f * 2.76, 0.7, 0.035); tone(f * 5.4, 0.3, 0.014); }
   if (what === 'knock') for (const [w, v] of [[0, 1], [0.17, 0.55], [0.31, 0.3]]) { tone(128, 0.2, 0.34 * v, 'sine', w); tone(203, 0.11, 0.2 * v, 'triangle', w); tone(431, 0.045, 0.1 * v, 'triangle', w); } // a wooden knock, twice more as it rocks
   if (what === 'bell') { const f = 698 * (x && x.x < 0 ? 1 : 1.122); tone(f, 2.2, 0.07); tone(f * 2.01, 1.5, 0.03); tone(f * 3.02, 0.8, 0.014); tone(f / 2, 1.6, 0.03); }
@@ -232,5 +233,5 @@ addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimati
 document.addEventListener('visibilitychange', () => { if (document.hidden && ac) ac.suspend(); }); // the next touch wakes it
 if (/\bfps\b/.test(location.hash)) { $('fps').hidden = false; setInterval(() => { const t = performance.now(), f = S.stats.frames.filter((x) => t - x[0] < 1000); $('fps').textContent = f.length ? `${f.length} fps, slowest ${Math.round(Math.max(...f.map((x) => x[1])))} ms, step ${S.stats.step}` : `still, step ${S.stats.step}`; }, 500); }
 
-window.Pot = { edits: [], notes: 0, bells: 0, get num() { return num; }, get tab() { return tab; }, get cards() { return snapshot(); }, get rings() { return S.rings(); }, get waits() { return plantOn(day).waits; }, get gone() { return S.gone(); }, stats: S.stats, at: (q, r) => S.potPoint(q, r), get used() { return used(); }, get ok() { return E.check(level, cards).ok; }, get card() { return copy(cards[tab]); }, get day() { return day; }, get state() { return state; }, get steps() { return past.length; }, get moving() { return S.moving(); }, get grown() { return S.grown(); }, get standing() { return S.standing(); }, get goals() { return E.check(level, cards); }, get sound() { return ac && ac.state; }, get zoomed() { return S.zoomed(); }, get running() { return running; }, get way() { return S.wayNow(); }, get shaking() { return S.shaking(); }, goalAt: S.goalPoint, stemAt: S.stemPoint, get hint() { return S.hint(); }, get soilAt() { return S.soilPoint(); }, get row() { return S.rowUp(); }, get fit() { return S.fitNow(); }, get nests() { return S.nests(); }, get line() { return $('goal').textContent; }, get clash() { return S.lineClash(state === 'won'); } };
+window.Pot = { edits: [], notes: 0, bells: 0, thuds: 0, get dust() { return S.dust(); }, get stubs() { return plantOn(day).blocked.filter((b) => b.soil).length; }, get num() { return num; }, get tab() { return tab; }, get cards() { return snapshot(); }, get rings() { return S.rings(); }, get waits() { return plantOn(day).waits; }, get gone() { return S.gone(); }, stats: S.stats, at: (q, r) => S.potPoint(q, r), get used() { return used(); }, get ok() { return E.check(level, cards).ok; }, get card() { return copy(cards[tab]); }, get day() { return day; }, get state() { return state; }, get steps() { return past.length; }, get moving() { return S.moving(); }, get grown() { return S.grown(); }, get standing() { return S.standing(); }, get goals() { return E.check(level, cards); }, get sound() { return ac && ac.state; }, get zoomed() { return S.zoomed(); }, get running() { return running; }, get way() { return S.wayNow(); }, get shaking() { return S.shaking(); }, goalAt: S.goalPoint, stemAt: S.stemPoint, get hint() { return S.hint(); }, get soilAt() { return S.soilPoint(); }, get row() { return S.rowUp(); }, get fit() { return S.fitNow(); }, get nests() { return S.nests(); }, get line() { return $('goal').textContent; }, get clash() { return S.lineClash(state === 'won'); } };
 document.fonts.load('40px Paint').then(open);

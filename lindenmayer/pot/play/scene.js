@@ -126,10 +126,23 @@ const seed0 = { s: { q: 0, r: 0, dir: 0, day: 0 }, A: V(0, -0.4, 0), B: V(0, 0.0
 export const grown = () => { const t = now(); let n = 0; for (const l of limbs.values()) if (!l.bump && gv(l.g, t) > 0.9) n++; return n; };
 export const standing = () => { let n = 0; for (const l of limbs.values()) if (!l.bump && l.g.b) n++; return n; };
 
+const A0 = (l) => Math.max(0, l.A.y);
+// ---------- crumbs: a stem that is pushed into the soil throws a few ----------
+const CR = 6, PUFFS = 8, LIFE = 1.05, crumbs = new T.InstancedMesh(new T.IcosahedronGeometry(1, 0), std('#5d3822', { roughness: 1 }), CR * PUFFS), cM = new T.Object3D(); crumbs.count = 0; crumbs.frustumCulled = false; crumbs.castShadow = true; plant.add(crumbs);
+let puffing = [];
+function puffs(dug) { // dug: [limb, when]. Only where there is soil, the ones nearest the root first, and never more than a handful
+  if (!dug.length) return; const k = S0 * F.pot / F.S, reach = POT_R * 0.8 * k, t = now(); puffing = puffing.filter((p) => t < p.t + LIFE);
+  for (const [l, at] of dug) fire(at, 'thud', { x: l.A.x });
+  for (const [l, at] of dug.filter(([l]) => Math.abs(l.A.x) < reach).sort((a, b) => Math.abs(a[0].A.x) - Math.abs(b[0].A.x)).slice(0, PUFFS - puffing.length)) { const a = l.A.y > 0.01 ? l.A.y / (l.A.y - l.B.y) : 0, c = curve(l, a); rnd(hash(l.s.q, l.s.r, l.s.dir));
+    puffing.push({ t: at, x: c.x, z: c.z + 0.1 * k, k, bits: Array.from({ length: CR }, () => [(rnd() - 0.5) * 1.7, 2.8 + rnd() * 1.4, rnd() * 0.7, 0.05 + rnd() * 0.05, rnd() * 6]) }); poke(at + LIFE + 0.05); } }
+function posePuffs(t) { if (!puffing.length && !crumbs.count) return; let n = 0; puffing = puffing.filter((p) => t < p.t + LIFE);
+  for (const p of puffing) { const a = t - p.t; if (a < 0) continue; for (const [vx, vy, vz, r, spin] of p.bits) { cM.position.set(p.x + vx * a * p.k, Math.max(-0.04, vy * a - 4 * a * a) * p.k, p.z + vz * a * p.k); cM.rotation.set(spin + a * 9, spin * 2, 0); cM.scale.setScalar(r * p.k * Math.min(1, a * 30, (LIFE - a) * 5)); cM.updateMatrix(); crumbs.setMatrixAt(n++, cM.matrix); } }
+  crumbs.count = n; crumbs.instanceMatrix.needsUpdate = true; }
+export const dust = () => ({ puffs: puffing.length, crumbs: crumbs.count, stubs: [...limbs.values()].filter((l) => l.soil && l.g.b).length });
 function curve(l, t) { const L = l.A.distanceTo(l.B), t2 = t * t, t3 = t2 * t; return V(0, 0, 0).addScaledVector(l.A, 2 * t3 - 3 * t2 + 1).addScaledVector(l.M, (t3 - 2 * t2 + t) * L).addScaledVector(l.B, 3 * t2 - 2 * t3).addScaledVector(l.E, (t3 - t2) * L); }
 function limb(s, parentDir, bump, per) {
   const e = E.stemEnd([s.q, s.r, s.dir]), A = pos(s.q, s.r), B = pos(...e), own = B.clone().sub(A).normalize(), sway = (hash(s.q, s.r, s.dir) % 2 ? 1 : -1) * 0.16;
-  const M = dirOf(parentDir).multiplyScalar(0.62).add(own.clone().multiplyScalar(0.55)).add(V(own.y * sway, -own.x * sway, 0)).normalize(), l = { s, A, B, M, E: own.clone().add(V(-own.y * sway, own.x * sway, 0)).normalize(), g: tw(0), bump, tufts: [], u: tw(0), w: [NEVER, 1, NEVER, 1], s0: 0, s1: 0 };
+  const M = dirOf(parentDir).multiplyScalar(0.62).add(own.clone().multiplyScalar(0.55)).add(V(own.y * sway, -own.x * sway, 0)).normalize(), l = { s, A, B, M, E: own.clone().add(V(-own.y * sway, own.x * sway, 0)).normalize(), g: tw(0), bump, soil: !!s.soil, tufts: [], u: tw(0), w: [NEVER, 1, NEVER, 1], s0: 0, s1: 0 };
   rnd(hash(s.q, s.r, s.dir)); const root = !s.q && !s.r && s.dir === 0;
   if (!bump && SP.leaf) { if (!SP.sparse || root || hash(s.q, s.r, s.dir) % 5 < SP.sparse) leaves(l, root); }
   else if (!bump) for (let i = 0; i < per; i++) { const t = (i + 0.55) / per * 0.98; if (root && t < 0.72) continue; const c = curve(l, t), d = curve(l, t + 0.01).sub(c).normalize(), sd = d.clone().cross(V(0, 0, 1)).normalize(), u = sd.clone().cross(d), an = i * 2.5 + rnd() * 0.9 + (i % 2) * 0.6;
@@ -165,7 +178,7 @@ export function setPlant({ segs, buds, blocked = [], days, waits = {} }, mode = 
   const ds = [...new Set(fresh.map((f) => f[1].day))].sort((a, b) => a - b), showing = mode === 'show', deep = Math.max(1, ...segs.map((s) => s.step + 1));
   // a day is a beat (the buds stop and swell) and then a run (they split and the twig's stems push out)
   const slot = showing ? step + 0.3 : Math.min(0.42, 1.16 / (ds.length || 1)), pause = showing ? 0.3 : slot * 0.4, run = (slot - pause) / deep, base = showing ? t0 + 0.3 : t + (went && mode === 'live' ? 0.1 : 0);
-  let last = base; const landed = {}, splits = {}, born = {};
+  let last = base; const landed = {}, splits = {}, born = {}, dug = [];
   for (const [id, l] of limbs) if (l.g.b && !l.bump && want.has(id) && first[id] && t < l.g.t + l.g.d) landed[first[id]] = l.g.t + l.g.d * 0.77; // still on its way from the change before
   fresh.sort((a, b) => a[1].day - b[1].day || a[1].step - b[1].step);
   for (const [id, s] of fresh) {
@@ -174,9 +187,10 @@ export function setPlant({ segs, buds, blocked = [], days, waits = {} }, mode = 
     let st = base + (showing ? s.day - 1 : ds.indexOf(s.day)) * slot + pause + s.step * run, d = run * 1.3;
     if (a in landed) st = Math.max(st, landed[a] + (s.step ? 0 : pause)); if (mode === 'now') { st = t; d = 0.12; }
     if (g0 > 0.02 && !showing) st = t;
-    l.s = s; go(l.g, s.bump ? 0.44 : 1, st, d); born[id] = st; if (first[id]) landed[first[id]] = st + d * 0.77; last = Math.max(last, st + d); splits[a] = Math.min(splits[a] || NEVER, st);
+    l.s = s; go(l.g, s.soil ? Math.min(0.7, (A0(l) + 0.13) / (A0(l) - l.B.y)) : s.bump ? 0.44 : 1, st, d); // into the soil: the tip ends a little under it born[id] = st; if (first[id]) landed[first[id]] = st + d * 0.77; last = Math.max(last, st + d); splits[a] = Math.min(splits[a] || NEVER, st);
     for (const f of l.tufts) go(f.g, 1, mode === 'now' ? t : st + d * (0.5 + f.t * 0.7), mode === 'now' ? 0.18 : showing ? 0.5 : 0.3);
-    if (!s.bump) fire(st, 'creak', s); }
+    if (!s.bump) fire(st, 'creak', s); else if (s.soil && mode !== 'now' && g0 < 0.02) dug.push([l, st + d * 0.75]); }
+  puffs(dug);
   // the buds: one rides every tip; where the twig is copied again it waits, swells and splits; those left on the last day open
   const ends = new Map(buds.map((b) => [key(b.q, b.r), b])), gone = mode === 'now' ? 0.1 : showing ? 0.16 : 0.07, opens = {}, rides = (l, k, start, d, small) => {
     const kept = ends.get(k), at = Math.max(landed[k] || t, t), split = splits[k] || 0; l.white = (kept ? kept.c : waits[k]) === 'B';
@@ -193,7 +207,7 @@ export function setPlant({ segs, buds, blocked = [], days, waits = {} }, mode = 
   const D = mode === 'now' ? 0.2 : Math.max(0.35, last - t), from = (x) => Math.min(0.97, ease((x - t) / D)); // the part of the way at which a joint is born and starts to thicken
   const age = (k) => (today - (day[k] || 0)) / days, mix = (p, s) => p[0] + (p[1] - p[0]) * Math.min(1, Math.max(0, (oldR - s) / (1 - s)));
   for (const [id, l] of limbs) { const s = want.get(id); l.r0 = [mix(l.rr || [0.045, 0.045], l.s0), mix(l.rs || [0.045, 0.045], l.s1)]; l.a0 = [mix(l.ar || [0, 0], l.s0), mix(l.as || [0, 0], l.s1)]; let r0, r1, a0, a1;
-    if (s) { const a = key(s.q, s.r), b = key(...E.stemEnd([s.q, s.r, s.dir])), heavy = Math.max(0, ...(kids[a] || []).map((k) => W[k])); r1 = wide(first[id] ? W[b] : 1); r0 = wide(W[a]); if (a !== '0,0' && !(first[id] && W[b] === heavy)) r0 = Math.min(r0, r1 * 1.25); a0 = age(a); a1 = s.bump ? age(a) : (today - s.day) / days; if (s.bump) { r0 = r1 = 0.09; } }
+    if (s) { const a = key(s.q, s.r), b = key(...E.stemEnd([s.q, s.r, s.dir])), heavy = Math.max(0, ...(kids[a] || []).map((k) => W[k])); r1 = wide(first[id] ? W[b] : 1); r0 = wide(W[a]); if (a !== '0,0' && !(first[id] && W[b] === heavy)) r0 = Math.min(r0, r1 * 1.25); a0 = age(a); a1 = s.bump ? age(a) : (today - s.day) / days; if (s.bump) { r0 = r1 = 0.09; } if (s.soil) { r0 = 0.062; r1 = 0.05; } }
     else { r0 = l.rr[1]; r1 = l.rs[1]; a0 = l.ar[1]; a1 = l.as[1]; }
     l.s0 = id in born ? from(born[id]) : 0; l.s1 = id in born ? from(born[id] + l.g.d * 0.77) : 0; l.bare = 1 - l.s.day / days > 0.6; l.rr = [l.r0[0], r0]; l.rs = [l.r0[1], r1]; l.ar = [l.a0[0], a0]; l.as = [l.a0[1], a1]; }
   thick = tw(0); go(thick, 1, t, D, true);
@@ -213,7 +227,7 @@ function write() { // fill the instance buffers from the data; this is the whole
   const left = TRIS - (limbs.size + 1) * stems.tris(many) - blooms.size * flowers.tris(crowd), keep = Math.min(1, Math.max(0.12, left / (all * tufts.tris() || 1))); // too much for a phone: fewer leaves, evenly
   stems.start(limbs.size + 1, many); tufts.start(all); flowers.start(blooms.size, crowd);
   for (const l of [seed0, ...limbs.values()]) { const s = l.s, root = l !== seed0 && !s.q && !s.r;
-    stems.put({ aA: l.A.toArray(), aB: l.B.toArray(), aM: l.M.toArray(), aE: l.E.toArray(), aRad: [l.rr[0], l.rs[0], l.rr[1], l.rs[1]], aAge: [l.ar[0], l.as[0], l.ar[1], l.as[1]], aX: [(root ? 1 : 0) + (l.white ? 2 : 0), l.bump ? 1 : 0, l.s0, l.s1], aU: arr(l.u), aW: l.w, aG: arr(l.g), aH: l.way || DARK });
+    stems.put({ aA: l.A.toArray(), aB: l.B.toArray(), aM: l.M.toArray(), aE: l.E.toArray(), aRad: [l.rr[0], l.rs[0], l.rr[1], l.rs[1]], aAge: [l.ar[0], l.as[0], l.ar[1], l.as[1]], aX: [(root ? 1 : 0) + (l.white ? 2 : 0), l.bump && !l.soil ? 1 : 0, l.s0, l.s1], aU: arr(l.u), aW: l.w, aG: arr(l.g), aH: l.way || DARK });
     for (const f of l.tufts) { const m = (p, q) => p + (q - p) * f.t, a = m(l.ar[1], l.as[1]); if (f.old && l.bare) continue; k += keep; if (k < 1) continue; k -= 1;
       tufts.put({ aC: f.c.toArray(), aN: f.n.toArray(), aS: [(SP.leaf ? SP.size * (0.86 + 0.18 * Math.min(1, a * 1.6)) : 0.31 + 0.1 * Math.min(1, a * 1.6)) * f.k, f.spin, f.z, m(l.s0, l.s1)], aQ: [m(l.rr[0], l.rs[0]), m(l.rr[1], l.rs[1]), m(l.ar[0], l.as[0]), a], aG: arr(f.g) }); } }
   for (const f of blooms.values()) { const turn = SP.hang ? 0 : -f.b.h * Math.PI / 3 * 0.8, wet = !SP.hang && dropAt(key(f.b.q, f.b.r)), x = f.b.h > 3 ? f.b.h - 6 : f.b.h, side = x ? Math.sign(x) : f.p.x < -0.1 ? -1 : 1, lie = wet ? -side * Math.max(SP.nod, Math.abs(x) * 0.84) : 0, off = wet ? SP.aside : 0; // beside a drop the flower turns outward and a little down
@@ -445,7 +459,7 @@ function poseNest(g, t) { // g.s: seconds into the accident. A knock, the nest r
     const x = nx + ax * cs - ay * sn, y = ny + ax * sn + ay * cs, z = hz + (0.75 - hz) * roll; e.position.set(x + (land + LAND[i] - x) * fall, y + (floor - y) * fall * fall, z + LAND[i] * 0.3 * fall); e.rotation.z = tilt - hx + 1.4 * roll + 3.1416 * fall; }); }
 export const nests = () => goals.filter((g) => g.t === 'nest').map((g) => ({ k: g.k, on: !!g.on, s: g.s || 0, tilt: g.tilt || 0 }));
 
-// ---------- why: the way from the soil to a nest ----------
+// ---------- why: the way from the soil to a nest, or the one painted stem a stem of the plant copies ----------
 let way = null; // { list: [{ id: the plant's stem, c: whose twig, i: which stem of it }], t, step, end, n: how far the light is }
 const litOn = (c) => { if (!way || way.n < 0) return []; const all = way.calm || way.n >= way.list.length; return way.list.filter((w, j) => w.c === c && (all || j === way.n)).map((w) => w.i); };
 export function showWay(list, calm) {
@@ -461,7 +475,8 @@ export const goalPoint = (k) => { const g = goals.find((x) => x.k === k); return
 export function pick(sx, sy) { // what of the plant a tap means: a tipped nest, a stem that ends in one, or an empty drop
   let best = null, d = 1e9; const see = (p, r, o) => { const e = Math.hypot(p[0] - sx, p[1] - sy); if (e < r && e < d) { d = e; best = o; } }, on = new Set(goals.filter((g) => g.t === 'nest' && g.on).map((g) => g.k)), r = Math.max(24, 0.6 * plant.scale.x * S0 * K);
   for (const g of goals) if (g.t === 'nest' ? g.on : g.t === 'drop' && !g.v.b) see(onScreen(g.x, g.y), r, { t: g.t, k: g.k });
-  for (const [id, l] of limbs) if (!l.bump && l.g.b && on.has(key(...E.stemEnd([l.s.q, l.s.r, l.s.dir])))) for (const t of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]) see(stemPoint(id, t), 22, { t: 'stem', id });
+  if (best) return best; // a goal first, then any stem: nest says whether it ends in a tipped one
+  for (const [id, l] of limbs) if (!l.bump && l.g.b) { const a = toScreen(V().copy(l.A).multiplyScalar(plant.scale.x).add(plant.position)); if (Math.hypot(a[0] - sx, a[1] - sy) > 30 + 1.2 * plant.scale.x * S0 * K) continue; const nest = on.has(key(...E.stemEnd([l.s.q, l.s.r, l.s.dir]))); for (const t of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]) see(stemPoint(id, t), 22, { t: 'stem', id, nest }); }
   return best; }
 export const shakeDrop = (k) => { const g = goals.find((x) => x.t === 'drop' && x.k === k); if (g) { g.shake = now(); poke(g.shake + 0.7); } };
 export const shaking = () => goals.filter((g) => g.shake && now() - g.shake < 0.7).map((g) => g.k);
@@ -498,7 +513,7 @@ function pose(t) {
   const down = 1 - val(row, t); for (const k in tiles) { const q = tiles[k], s = val(q.sink, t), low = k === 'play' || k.startsWith('day'), away = Math.max(low ? down : 0, q.out === 'won' ? 1 - val(done, t) : q.out === 'skip' ? 1 - val(skip, t) : q.out ? Math.min(1, z * 2) : 0), d = low || q.out === 'won' || q.out === 'skip' ? [0, 130] : q.out || [0, 0]; q.m.visible = away < 0.99; q.m.position.copy(at(q.px + d[0] * away, q.py + d[1] * away, q.Z)); q.m.position.z += 0.04 - s * 0.16; if (k === 'card') { const e = t - (q.shake || -99); q.m.rotation.z = e < 0.65 ? 0.13 * Math.sin(e * 24) * Math.exp(-e * 4.5) : 0; } }
   texts.count.m.material.opacity = 1 - Math.min(1, z * 2); texts.count.m.visible = z < 0.5; const sh = t - texts.count.shake; texts.count.m.position.x = texts.count.home.x + (sh < 0.4 ? Math.sin(sh * 48) * 0.12 * (1 - sh / 0.4) : 0);
   { const f = val(fold, t); for (const x of [stems, tufts, flowers]) { x.m.visible = f < 0.995; x.m.scale.set(1 - 0.6 * f, Math.max(0.01, 1 - f), 1); } } texts.line.m.material.opacity = val(texts.line.fade, t);
-  poseWay(t); poseHand(t); poseGoals(t); }
+  poseWay(t); poseHand(t); poseGoals(t); posePuffs(t); }
 
 // ---------- frames, only while something moves ----------
 let until = 0, raf = 0, lastT = 0, stepQ = 0, bad = 0, good = 0, fN = 0; const lock = opts.has('q'), LADDER = [[2, 40, 1], [1.5, 40, 1], [1, 40, 1], [1, 24, 1], [1, 14, 1], [1, 14, 3]];
@@ -526,7 +541,7 @@ function shift(d) { // everything that has a time moves on by the time away, so 
   const w = (o) => { o.t += d; };
   for (const l of [seed0, ...limbs.values()]) { w(l.g); w(l.u); l.w = [l.w[0] + d, l.w[1], l.w[2] + d, l.w[3]]; if (l.way) l.way = [l.way[0] + d, l.way[1]]; l.tufts.forEach((f) => w(f.g)); }
   if (way) { way.t += d; way.end += d; uni.uWay.value = way.end; }
-  for (const f of blooms.values()) w(f.g); for (const g of goals) { if (g.lift) w(g.lift); if (g.shake) g.shake += d; if (g.v) w(g.v); if (g.shine) w(g.shine); if (g.hitAt > 0) g.hitAt += d; }
+  for (const p of puffing) p.t += d; for (const f of blooms.values()) w(f.g); for (const g of goals) { if (g.lift) w(g.lift); if (g.shake) g.shake += d; if (g.v) w(g.v); if (g.shine) w(g.shine); if (g.hitAt > 0) g.hitAt += d; }
   [thick, zoom, light, bloom, done, skip, fold, row, aimed, ...cues].forEach(w); nodAt += d; for (const o of [wig, ghost, fly, cardWig]) if (o) w(o); for (const k in texts) { w(texts[k].fade); texts[k].shake += d; } for (const k in tiles) { w(tiles[k].sink); if (tiles[k].shake) tiles[k].shake += d; } until += d; write(); }
 const leave = () => { if (!away) away = now(); };
 function back() { if (lost || document.hidden) return; if (away) { const d = now() - away; away = 0; shift(d); lastT = 0; } poke(now() + 0.05); }
@@ -541,9 +556,9 @@ export function refit() { // only the height changed a little (a phone's address
   shelf.position.set(F.cx, -POT_H * F.pot - 4, shelf.position.z); size(); poke(now() + 0.05); return true; }
 let seen = [0, 0, 0]; // window width and height at the last build, height at the last refit
 export function build(lv, say) { // everything that depends on the level or the window
-  const same = level === lv; if (!same) way = null; level = lv; words = say; if (!same) { limbs = new Map(); blooms = new Map(); goals = []; thick = tw(1); other = null; cardWig = null; unghost(); if (fly) land(); species(lv.id); keepOff = [...(lv.drops || []).map((p) => [...toXY(...p), 0.45, 0.44]), ...(lv.nests || []).map((p) => [...toXY(...p), 0.05, 0.62]), ...(lv.blooms || []).map((p) => [...toXY(...p), 0, 0.5])].map(([x, y, h, far]) => [x, y + h, far]); }
+  const same = level === lv; if (!same) way = null; level = lv; words = say; if (!same) { limbs = new Map(); blooms = new Map(); goals = []; puffing = []; thick = tw(1); other = null; cardWig = null; unghost(); if (fly) land(); species(lv.id); keepOff = [...(lv.drops || []).map((p) => [...toXY(...p), 0.45, 0.44]), ...(lv.nests || []).map((p) => [...toXY(...p), 0.05, 0.62]), ...(lv.blooms || []).map((p) => [...toXY(...p), 0, 0.5])].map(([x, y, h, far]) => [x, y + h, far]); }
   seen = [innerWidth, innerHeight, innerHeight]; measure(); const drop = (g, keep = []) => [...g.children].forEach((c) => { if (!keep.includes(c)) { g.remove(c); c.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && o.material.map !== wallMap) o.material.map.dispose(); o.material.dispose(); } }); } });
-  drop(room); drop(gobo); drop(plant, [stems.m, tufts.m, flowers.m]); for (const k in tiles) if (!same) delete tiles[k];
+  drop(room); drop(gobo); drop(plant, [stems.m, tufts.m, flowers.m, crumbs]); for (const k in tiles) if (!same) delete tiles[k];
   view(); big = bigger(); if (!pot.children.length) buildPot(); buildRoom(); buildGoals(); quality(); poke(now() + 0.05); }
 function view() { // the camera and the sun's shadow fit the window
   const X0 = (-ox - RX) / S0, X1 = X0 + dw / S0, Y1 = F.ry / S0, Y0 = Y1 - dh / S0, near = 10; cam.position.set(F.cx, CAM, D);
