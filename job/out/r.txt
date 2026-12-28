@@ -1,0 +1,77 @@
+wave 1 20s
+wave 2 20s
+wave 3 20s
+wave 4 20s
+wave 5 20s
+wave 6 20s
+wave 7 20s
+wave 8 20s
+wave 9 20s
+{"t":"cards","wave":9,"phase":"cards","cr":0,"tw":8,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 9 cards on screen []
+{"t":"ready","wave":9,"phase":"ready","cr":0,"tw":9,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":[85,470,235,502],"acts":[16,508,304,556]}}
+PASS deepS: wave 9 ready on screen []
+{"t":"c-busy","wave":10,"phase":"wave","cr":14,"tw":9,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":[94,508,226,556]}}
+PASS deepS: wave 10 c-busy on screen []
+{"t":"d-low","wave":10,"phase":"wave","cr":20,"tw":9,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":[94,508,226,556]}}
+PASS deepS: wave 10 d-low on screen []
+wave 10 45s
+{"t":"cards","wave":10,"phase":"cards","cr":0,"tw":9,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 10 cards on screen []
+{"t":"ready","wave":10,"phase":"ready","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":[55,516,106,548],"acts":[120,508,265,556]}}
+PASS deepS: wave 10 ready on screen []
+{"t":"c-busy","wave":11,"phase":"wave","cr":14,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 11 c-busy on screen []
+{"t":"d-low","wave":11,"phase":"wave","cr":56,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 11 d-low on screen []
+wave 11 69s
+{"t":"cards","wave":11,"phase":"cards","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 11 cards on screen []
+{"t":"ready","wave":11,"phase":"ready","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":[25,516,135,548],"acts":[149,508,295,556]}}
+PASS deepS: wave 11 ready on screen []
+{"t":"c-busy","wave":12,"phase":"wave","cr":14,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 12 c-busy on screen []
+{"t":"d-low","wave":12,"phase":"wave","cr":18,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 12 d-low on screen []
+wave 12 92s
+{"t":"cards","wave":12,"phase":"cards","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 12 cards on screen []
+{"t":"ready","wave":12,"phase":"ready","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":[80,470,240,502],"acts":[16,508,304,556]}}
+PASS deepS: wave 12 ready on screen []
+{"t":"c-busy","wave":13,"phase":"wave","cr":14,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":[94,508,226,556]}}
+PASS deepS: wave 13 c-busy on screen []
+{"t":"d-low","wave":13,"phase":"wave","cr":21,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":[94,508,226,556]}}
+PASS deepS: wave 13 d-low on screen []
+wave 13 116s
+{"t":"cards","wave":13,"phase":"cards","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 13 cards on screen []
+{"t":"ready","wave":13,"phase":"ready","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":[56,470,264,502],"acts":[16,508,304,556]}}
+PASS deepS: wave 13 ready on screen []
+{"t":"c-busy","wave":14,"phase":"wave","cr":16,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":[94,508,226,556]}}
+PASS deepS: wave 14 c-busy on screen []
+{"t":"d-low","wave":14,"phase":"wave","cr":17,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":[94,508,226,556]}}
+PASS deepS: wave 14 d-low on screen []
+wave 14 140s
+{"t":"cards","wave":14,"phase":"cards","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 14 cards on screen []
+{"t":"ready","wave":14,"phase":"ready","cr":0,"tw":10,"say":"One more ridge at this flag and they dig out your hook. Move the flag.","out":[],"boxes":{"say":[0,48,320,86],"hand":0,"next":[80,470,240,502],"acts":[16,508,304,556]}}
+PASS deepS: wave 14 ready on screen []
+{"t":"c-busy","wave":15,"phase":"wave","cr":14,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":[94,508,226,556]}}
+PASS deepS: wave 15 c-busy on screen []
+{"t":"d-low","wave":15,"phase":"wave","cr":58,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":[94,508,226,556]}}
+PASS deepS: wave 15 d-low on screen []
+wave 15 164s
+{"t":"won","wave":15,"phase":"won","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 15 won on screen []
+{"t":"kept going","wave":15,"phase":"cards","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 15 kept going on screen []
+{"t":"cards","wave":15,"phase":"cards","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":0}}
+PASS deepS: wave 15 cards on screen []
+{"t":"ready","wave":15,"phase":"ready","cr":0,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":[51,470,269,502],"acts":[16,508,304,556]}}
+PASS deepS: wave 15 ready on screen []
+{"t":"c-busy","wave":16,"phase":"wave","cr":16,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":[94,508,226,556]}}
+PASS deepS: wave 16 c-busy on screen []
+{"t":"d-low","wave":16,"phase":"wave","cr":64,"tw":10,"say":"","out":[],"boxes":{"say":0,"hand":0,"next":0,"acts":[94,508,226,556]}}
+PASS deepS: wave 16 d-low on screen []
+wave 16 210s
+part deepS exit 0
