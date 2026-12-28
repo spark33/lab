@@ -1,5 +1,0 @@
-ok the replay starts
-ok no Skip in the first moment
-FAIL a touch 0.5 s into the replay does nothing
-FAIL skip crashed page.waitForFunction: Timeout 20000ms exceeded.
-    at /home/user/lab/lindenmayer/pot/test.js:92:13

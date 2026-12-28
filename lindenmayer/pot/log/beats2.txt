@@ -1,2 +1,0 @@
-ok replay starts
-ok beats2: no console errors 

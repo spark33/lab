@@ -1,3 +1,0 @@
-ok a change in the middle of a regrowth takes over at once
-ok painting goes on during a regrowth
-ok shots: no console errors 

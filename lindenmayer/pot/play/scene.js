@@ -253,7 +253,9 @@ function measure() {
   const pts = []; for (const k of ['drops', 'stones', 'nests', 'blooms']) for (const p of level[k] || []) pts.push([...toXY(...p), k === 'drops' ? 1.48 : 0.6]);
   const g = E.grow(level, level.solution); for (const s of g.segs) pts.push([...toXY(...E.stemEnd([s.q, s.r, s.dir])), 0.7]);
   const x0 = Math.min(-0.4, ...pts.map((p) => p[0])), x1 = Math.max(0.4, ...pts.map((p) => p[0])), top = Math.max(3, ...pts.map((p) => p[1] + p[2])), head = F.top + 77;
-  F.ls = small < 0.5 ? 18 : 19; F.lh = F.ls + 2; F.line = F.top + (small < 0.5 ? 74 : 81); { const z = level.name.length > 8 ? 42 : F.ls < 19 ? 47 : 53; pen2.font = `${z}px Paint`; F.line = Math.max(F.line, F.top + 26 + (F.ls < 19 ? 47 : 54) + pen2.measureText(level.name).actualBoundingBoxDescent + 5 - 21 + F.ls * 0.8); } // a g or a p keeps its tail clear of the words
+  F.ls = small < 0.5 ? 18 : 19; F.lh = F.ls + 2; F.line = F.top + (small < 0.5 ? 74 : 81); { const z = level.name.length > 8 ? 42 : F.ls < 19 ? 47 : 53; pen2.font = `${z}px Paint`; F.line = Math.max(F.line, F.top + 26 + (F.ls < 19 ? 47 : 54) + pen2.measureText(level.name).actualBoundingBoxDescent + 5 - 21 + F.ls * 0.8); // a g or a p keeps its tail clear of the words
+    const x = 20 + pen2.measureText(level.name).width + 11, y = F.top + 26 + (F.ls < 19 ? 47 : 54) - 8, n = words.nth || ''; let q = F.ls + 1; pen2.font = `${q}px Paint`; while (q > 13 && x + pen2.measureText(n).width > 326) pen2.font = `${--q}px Paint`;
+    F.nth = n ? [x, y, q, [x - 2, y - q * 0.85, x + pen2.measureText(n).width + 2, y + 3]] : null; } // which level of how many: small, beside the name, a little above its foot so that a drop's pin passes under it
   F.card = F.shelf - 252;
   // The root stands where the level has the most room: a plant that leans right moves the pot left, as far as the tiles let it. A wide window gives the wall beside the phone's column as well.
   const half = POT_R * S0 * F.pot, lo = Math.min(RX, 79 + 8 + half), hi = Math.max(RX, 390 - 6 - half), xl = 14 - ox, xr = 378 + ox, tile = [[11, F.card - 42, 79, F.card + 42]];
@@ -269,7 +271,7 @@ const long = (s, size = F.ls) => { pen2.font = `${size}px Paint`; return pen2.me
 function rowsOf(parts, w) { // each part starts a row; a part that doesn't fit breaks between its sentences, then between words
   const out = []; for (const p of parts) for (const s of long(p) <= w ? [p] : p.match(/[^.]+\.?/g).map((x) => x.trim())) { let row = ''; for (const x of s.split(' ')) { if (row && long(row + ' ' + x) > w) { out.push(row); row = x; } else row = row ? row + ' ' + x : x; } if (row) out.push(row); } return out; }
 const blocks = ([x0, y0, S]) => ['drops', 'nests', 'stones', 'blooms'].flatMap((k) => (level[k] || []).map((p) => { const [x, y] = toXY(...p), w = (k === 'drops' ? 0.36 : 0.58) * S + 6, up = k === 'drops' ? 1.48 * S + 9 : 0.5 * S; return [x0 + x * S - w, y0 - y * S - up, x0 + x * S + w, y0 - y * S + 0.5 * S]; }));
-const rowBoxes = (rows) => rows.map((r, i) => [23, F.line + 21 + i * F.lh - F.ls * 0.8, 23 + long(r), F.line + 21 + i * F.lh + F.ls * 0.3]);
+const rowBoxes = (rows) => rows.map((r, i) => [23, F.line + 21 + i * F.lh - F.ls * 0.8, 23 + long(r), F.line + 21 + i * F.lh + F.ls * 0.3]).concat(F.nth ? [F.nth[3]] : []); // the words under the name, and the small count beside it
 const meet = (a, b) => a.some((p) => b.some((q) => p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1]));
 function room4(sets, S, view) { for (let i = 0; i <= 14; i++) { const k = S * (1 - i * 0.02), b = blocks(view(k)); for (const w of [300, 262, 228, 200, 172, 146]) if (!sets.some((p) => meet(rowBoxes(rowsOf(p, w)), b))) return [k, w]; } return [S * 0.86, 200]; }
 let shown = []; export const lineClash = (won) => meet(words.two && !won ? [...rowBoxes(shown), [11, F.card - 42, 79, F.card + 42]] : rowBoxes(shown), blocks(won ? [F.wx, F.wy, F.wS] : [F.rx, F.ry, F.S]));
@@ -304,7 +306,7 @@ function buildRoom() {
     const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2; box(a.x - B / 2, cy, B, 60); box(b.x + B / 2, cy, B, 60); box(cx, a.y + B / 2, 60, B);
     for (let x = 188 - 4 * 178; x < r - 40; x += 178) if (x > l + 40 && (side || x === 188)) box(at(x, 0, WALL).x, cy, 0.26, b.x - a.x + 40); }
   const t = F.top;
-  decal('name', 14, t + 26, 316, 84).draw((g) => { const y = F.ls < 19 ? 47 : 54; g.font = `${level.name.length > 8 ? 42 : F.ls < 19 ? 47 : 53}px Paint`; g.fillText(level.name, 6, y); if (!words.nth) return; const x = 6 + g.measureText(level.name).width + 11; let z = F.ls + 1; g.font = `${z}px Paint`; while (z > 13 && x + g.measureText(words.nth).width > 312) g.font = `${--z}px Paint`; g.fillText(words.nth, x, y); }); /* which level of how many, small, on the name's line */ decal('line', 14, F.line, 330, 150); decal('count', 8, F.shelf - 206, 96, 54); decal('sound', 332, t + 34, 40, 36);
+  decal('name', 14, t + 26, 316, 84).draw((g) => { const y = F.ls < 19 ? 47 : 54; g.font = `${level.name.length > 8 ? 42 : F.ls < 19 ? 47 : 53}px Paint`; g.fillText(level.name, 6, y); if (F.nth) { g.font = `${F.nth[2]}px Paint`; g.fillText(words.nth, F.nth[0] - 14, F.nth[1] - t - 26); } }); /* which level of how many, small, on the name's line */ decal('line', 14, F.line, 330, 150); decal('count', 8, F.shelf - 206, 96, 54); decal('sound', 332, t + 34, 40, 36);
   tile('undo', 45, F.shelf - 119, 66, 44, WHITE, say('Undo', 22), WALL + 0.1, [-110, 0]); tile('clear', 45, F.shelf - 65, 66, 44, WHITE, say('Clear', 22), WALL + 0.1, [-110, 0]);
   tile('play', 38, F.tiles, 46, 46, WHITE, tri, FRONT, null);
   const n = level.days, st = Math.min(58, 252 / n); for (let d = 0; d <= n; d++) tile('day' + d, 348 - (n - d) * st, F.tiles, Math.min(46, st - 5), 46, WHITE, say(String(d), 25), FRONT, [0, 130]);

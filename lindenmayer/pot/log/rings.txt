@@ -1,7 +1,0 @@
-ok Hawthorn: two dull rings
-rings before [{"k":"-5,4","lit":true,"touched":true,"shine":1,"swing":0},{"k":"5,-1","lit":true,"touched":true,"shine":1,"swing":0}]
-ok a bud that ends in a ring makes it shine
-ok and rings a bell
-ok off again after Undo
-ok day 1: no ring shines yet
-ok rings: no console errors 

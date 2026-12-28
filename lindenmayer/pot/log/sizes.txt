@@ -1,6 +1,0 @@
-ok 360x640: every button at least 44 px and on screen
-ok 430x932: every button at least 44 px and on screen
-ok reduced motion: ghost stroke, no wiggle
-ok reduced motion: straight to the end screen
-ok reduced motion: no Skip
-ok sizes: no console errors 
