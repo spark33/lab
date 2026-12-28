@@ -6,7 +6,7 @@ import { SPECIES, stemGeo, leafGeo, flowerGeo } from './species.js';
 const E = window.Engine, { key, unkey, toXY } = E;
 const V = (x, y, z) => new T.Vector3(x, y, z);
 const COBALT = '#1b3a9c', PINK = '#d92f6b', WHITE = '#f3f2ea';
-const S0 = 45, D = 42, CAM = 9, WALL = -2.15, FRONT = 2.3, RX = 238; // px per world unit; the root stands at RX
+const S0 = 45, D = 42, CAM = 9, WALL = -2.15, FRONT = 2.3, RX = 238; // px per world unit; the world's middle is at RX, and so is the root unless a level moves it (F.rx)
 const POT_R = 3.12, POT_H = 4.95, POT_D = 0.6, U = 1.16, ROOT = -4.18; // pot; twig step on it; where the twig starts
 const NEEDLES = 40;
 let seed = 7; const rnd = (s) => { if (s !== undefined) seed = s >>> 0; seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -233,9 +233,15 @@ function measure() {
   const pts = []; for (const k of ['drops', 'stones', 'nests', 'blooms']) for (const p of level[k] || []) pts.push([...toXY(...p), k === 'drops' ? 1.48 : 0.6]);
   const g = E.grow(level, level.solution); for (const s of g.segs) pts.push([...toXY(...E.stemEnd([s.q, s.r, s.dir])), 0.7]);
   const x0 = Math.min(-0.4, ...pts.map((p) => p[0])), x1 = Math.max(0.4, ...pts.map((p) => p[0])), top = Math.max(3, ...pts.map((p) => p[1] + p[2])), head = F.top + 77;
-  F.S = Math.min(48, (F.ry - head) / top, (RX - 14) / (-x0 + 0.6), (390 - 12 - RX) / (x1 + 0.6));
-  F.ls = small < 0.5 ? 18 : 19; F.lh = F.ls + 2; F.line = F.top + (small < 0.5 ? 74 : 81); { const z = level.name.length > 8 ? 42 : F.ls < 19 ? 47 : 53; pen2.font = `${z}px Paint`; F.line = Math.max(F.line, F.top + 26 + (F.ls < 19 ? 47 : 54) + pen2.measureText(level.name).actualBoundingBoxDescent + 5 - 21 + F.ls * 0.8); } // a g or a p keeps its tail clear of the words [F.S, F.lw] = room4(words.play, F.S, (S) => [RX, F.ry, S]);
-  F.card = F.shelf - 252; if (words.two) while (F.S > 16 && pts.some(([x, y]) => RX + (x - 0.55) * F.S < 82 && F.ry - (y - 0.55) * F.S > F.card - 44)) F.S *= 0.98; // nothing of the level under the second twig's tile
+  F.ls = small < 0.5 ? 18 : 19; F.lh = F.ls + 2; F.line = F.top + (small < 0.5 ? 74 : 81); { const z = level.name.length > 8 ? 42 : F.ls < 19 ? 47 : 53; pen2.font = `${z}px Paint`; F.line = Math.max(F.line, F.top + 26 + (F.ls < 19 ? 47 : 54) + pen2.measureText(level.name).actualBoundingBoxDescent + 5 - 21 + F.ls * 0.8); } // a g or a p keeps its tail clear of the words
+  F.card = F.shelf - 252;
+  // The root stands where the level has the most room: a plant that leans right moves the pot left, as far as the tiles let it. A wide window gives the wall beside the phone's column as well.
+  const half = POT_R * S0 * F.pot, lo = Math.min(RX, 79 + 8 + half), hi = Math.max(RX, 390 - 6 - half), xl = 14 - ox, xr = 378 + ox, tile = [[11, F.card - 42, 79, F.card + 42]];
+  const under = (rx, S) => meet(tile, blocks([rx, F.ry, S])) || pts.some(([x, y]) => rx + (x + 0.55) * S > 8 && rx + (x - 0.55) * S < 82 && F.ry - (y - 0.55) * S > F.card - 44);
+  const sizeAt = (rx) => { let S = Math.min(48, (F.ry - head) / top, (rx - xl) / (-x0 + 0.6), (xr - rx) / (x1 + 0.6)), lw; // the words keep clear of the goals, and nothing of the level lies under the second twig's tile
+    for (let i = 0; i < 5; i++) { [S, lw] = room4(words.play, S, (k) => [rx, F.ry, k]); if (!words.two || !under(rx, S)) break; while (S > 16 && under(rx, S)) S *= 0.98; } return [S, lw, rx]; };
+  const mid = Math.max(lo, Math.min(hi, (xl * (x1 + 0.6) + xr * (-x0 + 0.6)) / (x1 - x0 + 1.2))), home = sizeAt(RX), tries = [mid, (mid + RX) / 2, lo, hi].filter((x) => Math.abs(x - RX) > 1).map(sizeAt), most = Math.max(...tries.map((t) => t[0]), 0);
+  [F.S, F.lw, F.rx] = most > home[0] * 1.03 ? tries.find((t) => t[0] > most * 0.995) : home; F.was = home[0]; // a move for less than 3% is not worth it
   F.wpot = F.pot * 0.52; const wy = F.shelf - POT_H * F.wpot * S0; F.wy = wy; F.wS = Math.min(60, (wy - head - 18) / top, 372 / (x1 - x0 + 1.5)); const wx = (S) => Math.max(90, Math.min(292, 195 - S * (x0 + x1) / 2)); [F.wS, F.wlw] = room4(words.won, F.wS, (S) => [wx(S), wy, S]); F.wx = wx(F.wS); }
 // The words under the name keep clear of the goals: wrap them narrower first, then make the plant's space a little smaller.
 let words = { play: [], won: [] }; const pen2 = document.createElement('canvas').getContext('2d');
@@ -246,7 +252,7 @@ const blocks = ([x0, y0, S]) => ['drops', 'nests', 'stones', 'blooms'].flatMap((
 const rowBoxes = (rows) => rows.map((r, i) => [23, F.line + 21 + i * F.lh - F.ls * 0.8, 23 + long(r), F.line + 21 + i * F.lh + F.ls * 0.3]);
 const meet = (a, b) => a.some((p) => b.some((q) => p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1]));
 function room4(sets, S, view) { for (let i = 0; i <= 14; i++) { const k = S * (1 - i * 0.02), b = blocks(view(k)); for (const w of [300, 262, 228, 200, 172, 146]) if (!sets.some((p) => meet(rowBoxes(rowsOf(p, w)), b))) return [k, w]; } return [S * 0.86, 200]; }
-let shown = []; export const lineClash = (won) => meet(words.two && !won ? [...rowBoxes(shown), [11, F.card - 42, 79, F.card + 42]] : rowBoxes(shown), blocks(won ? [F.wx, F.wy, F.wS] : [RX, F.ry, F.S]));
+let shown = []; export const lineClash = (won) => meet(words.two && !won ? [...rowBoxes(shown), [11, F.card - 42, 79, F.card + 42]] : rowBoxes(shown), blocks(won ? [F.wx, F.wy, F.wS] : [F.rx, F.ry, F.S]));
 
 // ---------- room ----------
 const texts = {}, tiles = {}; let gobBase = 0, shelf;
@@ -351,8 +357,9 @@ export function wetLine(q, r, p) { // the wet stroke from a joint to the finger 
   wet.geometry.attributes.position.needsUpdate = wet.geometry.attributes.normal.needsUpdate = true; wet.visible = true; poke(now() + 0.02); }
 export const dots = (() => { const d = []; for (let q = -2; q <= 2; q++) for (let r = -4; r <= 6; r++) { const y = r + q / 2; if (y >= 0 && y <= 3) d.push([q, r]); } return d; })();
 export const step = () => U * S0 * F.pot * K;
-export function potPoint(q, r) { const [a, b] = toXY(q, r), x = a * U, y = ROOT + b * U; return toScreen(V(x, y + 0.02, bulge(x, y)).multiplyScalar(F.pot)); }
-export function toPot(sx, sy) { let z = 1.5; const p = [0, 0]; for (let i = 0; i < 7; i++) { const v = at(sx / K - ox, sy / K, z * F.pot).multiplyScalar(1 / F.pot); p[0] = v.x; p[1] = v.y; z = bulge(Math.max(-3, Math.min(3, v.x)), Math.max(-4.9, Math.min(-0.4, v.y))); } return p; }
+const potX = () => (F.rx - RX) / S0; // where the pot stands in the world while it is played
+export function potPoint(q, r) { const [a, b] = toXY(q, r), x = a * U, y = ROOT + b * U, v = V(x, y + 0.02, bulge(x, y)).multiplyScalar(F.pot); v.x += potX(); return toScreen(v); }
+export function toPot(sx, sy) { let z = 1.5; const p = [0, 0]; for (let i = 0; i < 7; i++) { const v = at(sx / K - ox, sy / K, z * F.pot); v.x -= potX(); v.multiplyScalar(1 / F.pot); p[0] = v.x; p[1] = v.y; z = bulge(Math.max(-3, Math.min(3, v.x)), Math.max(-4.9, Math.min(-0.4, v.y))); } return p; }
 export function onPot(sx, sy) { const p = toPot(sx, sy); return Math.abs(p[0]) < 3.15 && p[1] < 0.15 && p[1] > -5.2; }
 const budShape = (g, u, x, y, dir, white, line = 0.03) => { g.save(); g.translate(x, y); g.rotate(dir * Math.PI / 3); g.fillStyle = white ? '#fffdf5' : PINK; g.beginPath(); g.moveTo(0, -u * 0.52); g.bezierCurveTo(u * 0.1, -u * 0.36, u * 0.27, -u * 0.2, u * 0.22, 0); g.bezierCurveTo(u * 0.16, u * 0.2, -u * 0.16, u * 0.2, -u * 0.22, 0); g.bezierCurveTo(-u * 0.27, -u * 0.2, -u * 0.1, -u * 0.36, 0, -u * 0.52); g.fill(); g.strokeStyle = white ? COBALT : '#8f1242'; g.lineWidth = u * line; if (white) g.stroke(); g.lineCap = 'round'; for (const a of [-1, 0, 1]) { g.beginPath(); g.moveTo(a * u * 0.09, u * 0.06); g.quadraticCurveTo(a * u * 0.13, -u * 0.12, a * u * 0.03, -u * 0.32); g.stroke(); } g.restore(); };
 export function drawPot(card, hide = []) { // the one canvas of the pot, redrawn when the twig changes
@@ -485,7 +492,7 @@ export function rects() { const o = {}, r = (x, y, w, h) => ({ x: (x - w / 2 + o
 
 function pose(t) {
   uni.uT.value = t; uni.uR.value = val(thick, t); uni.uB.value = val(bloom, t);
-  const z = val(zoom, t), m = (a, b) => a + (b - a) * z, root = at(m(RX, F.wx), m(F.ry, F.wy), 0), p = m(F.pot, F.wpot);
+  const z = val(zoom, t), m = (a, b) => a + (b - a) * z, root = at(m(F.rx, F.wx), m(F.ry, F.wy), 0), p = m(F.pot, F.wpot);
   pot.position.copy(root); pot.position.y = -POT_H * F.pot + POT_H * p; pot.scale.setScalar(p); plant.position.copy(pot.position); plant.scale.setScalar(m(F.S, F.wS) / S0);
   gobo.position.x = val(light, t) * 6.5;
   const down = 1 - val(row, t); for (const k in tiles) { const q = tiles[k], s = val(q.sink, t), low = k === 'play' || k.startsWith('day'), away = Math.max(low ? down : 0, q.out === 'won' ? 1 - val(done, t) : q.out === 'skip' ? 1 - val(skip, t) : q.out ? Math.min(1, z * 2) : 0), d = low || q.out === 'won' || q.out === 'skip' ? [0, 130] : q.out || [0, 0]; q.m.visible = away < 0.99; q.m.position.copy(at(q.px + d[0] * away, q.py + d[1] * away, q.Z)); q.m.position.z += 0.04 - s * 0.16; if (k === 'card') { const e = t - (q.shake || -99); q.m.rotation.z = e < 0.65 ? 0.13 * Math.sin(e * 24) * Math.exp(-e * 4.5) : 0; } }
@@ -495,6 +502,7 @@ function pose(t) {
 
 // ---------- frames, only while something moves ----------
 let until = 0, raf = 0, lastT = 0, stepQ = 0, bad = 0, good = 0, fN = 0; const lock = opts.has('q'), LADDER = [[2, 40, 1], [1.5, 40, 1], [1, 40, 1], [1, 24, 1], [1, 14, 1], [1, 14, 3]];
+export const fitNow = () => ({ S: F.S, was: F.was, rx: F.rx, lw: F.lw, K, ox, potLeft: (F.rx - POT_R * S0 * F.pot + ox) * K, potRight: (F.rx + POT_R * S0 * F.pot + ox) * K });
 export const stats = { frames: [], scripts: [], calls: 0, tris: 0, draws: 0, first: 0, get step() { return stepQ; }, textures: () => ({ pot: [TW, TH], wall: [1024, 1024], bump: [512, 512], shadow: sun.shadow.mapSize.toArray(), count: R.info.memory.textures }), get px() { return R.getPixelRatio(); } };
 function quality() { const [p, n] = LADDER[stepQ]; R.setPixelRatio(Math.min(p, devicePixelRatio || 1)); lod(n / NEEDLES); size(); }
 let away = 0, lost = false; // away: when the page went to the back or the graphics card was lost
