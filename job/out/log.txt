@@ -1,0 +1,12 @@
+added 2 packages in 1s
+ok a wrong stem is only shown
+ok Fill every drop. Spare the nest. This stem is in the way.
+ok the second time it goes
+ok Fill every drop. Spare the nest. The next stem is painted.
+   won 3 stems, the fewest possible. A new one tomorrow.
+ok and hints finish it
+ok all stems right, a bud missing
+ok the joint that wants a bud is shown: Fill every drop. A bud belongs on this joint.
+ok the second time the bud is there and it wins
+ok no console errors
+exit 0
