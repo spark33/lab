@@ -1,0 +1,15 @@
+ok d001 3 stems, 0 taps
+ok d004 4 stems, 2 taps
+ok d007 5 stems, 2 taps
+ok d010 4 stems, 0 taps
+ok d013 5 stems, 0 taps
+ok d016 4 stems, 2 taps
+ok d019 5 stems, 0 taps
+ok d022 3 stems, 0 taps
+ok d025 4 stems, 1 taps
+ok d028 5 stems, 3 taps
+ok d031 4 stems, 1 taps
+ok d034 5 stems, 0 taps
+FAIL cdpSession.send: Target page, context or browser has been closed
+    at touch (/home/runner/work/lab/lab/job/paint.js:8:134)
+    at /home/runner/work/lab/lab/job/paint.js:13:193

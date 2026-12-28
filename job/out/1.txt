@@ -1,0 +1,12 @@
+ok d002 4 stems, 2 taps
+ok d005 5 stems, 2 taps
+ok d008 3 stems, 1 taps
+ok d011 4 stems, 0 taps
+ok d014 5 stems, 2 taps
+ok d017 4 stems, 0 taps
+ok d020 5 stems, 0 taps
+ok d023 3 stems, 0 taps
+ok d026 5 stems, 0 taps
+ok d029 3 stems, 1 taps
+ok d032 4 stems, 1 taps
+ok d035 5 stems, 2 taps
