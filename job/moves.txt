@@ -1,0 +1,27 @@
+wait 1
+press go
+load state8.json
+pick bow
+cell 8 5
+press go
+flag bow1 5 5
+flag bow2 8 7
+flag sling1 4 5
+flag sling2 2 5
+flag sling3 5 5
+flag hook2 5 6
+shot ready9
+press go
+until 8
+shot w9t8
+tap 390 1616
+until 14
+shot w9t14
+tap 390 1616
+until 20
+tap 390 1616
+shot w9t20
+until 26
+tap 390 1616
+wave 15
+shot cards10
