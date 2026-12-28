@@ -67,7 +67,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (max-height:600px){#say{font-size:15px;top:calc(48px + env(safe-area-inset-top))}}
 @media (max-height:600px){#cards{padding-bottom:calc(8px + env(safe-area-inset-bottom))}#deal{gap:7px}#why{margin-bottom:2px;font-size:15px}#soon{margin:0 auto 4px;font-size:14px}#newfoe{margin:-4px auto 4px;font-size:14px;line-height:1.1}#cards button{padding:3px 8px 4px 6px;grid-template-columns:50px 1fr;column-gap:8px}#cards img,#cards svg{width:44px;height:44px;margin:auto}#cards b{font-size:17px}#cards .tx{font-size:14px;line-height:1.14}#cards .fx{font-size:15px;line-height:1.1;margin-top:2px}#cards small{font-size:12px}}
 @media (max-height:600px){#cards em{display:inline}#cards em.no,#cards .nk:has(+ em:not(.no)){display:none}}
-@media (max-height:600px) and (min-aspect-ratio:1/1){#lines{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:12px;width:36vw;display:grid;gap:3px}#cards #lines p{margin:0}}
+@media (max-height:600px) and (min-aspect-ratio:1/1){#lines{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:12px;width:36vw;display:grid;gap:3px;padding:6px 10px 7px;border-radius:8px;background:#1c1b15d9}#cards #lines p{margin:0}}
 @media (max-height:720px) and (max-aspect-ratio:1/1){#cards{background:var(--peat);padding-top:4px}}
 @media (min-aspect-ratio:1/1){#cards{left:auto;top:0;margin:0;width:min(350px,46vw);display:grid;align-content:center;padding:52px max(14px,env(safe-area-inset-right)) 8px 0}#why,#soon,#newfoe{text-align:left;margin:0 0 6px}@keyframes up{from{transform:translateX(110%)}}}
 @media (min-aspect-ratio:1/1) and (max-height:600px){#cards{width:min(420px,50vw)}#deal{gap:5px}}
@@ -83,4 +83,5 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #miss{padding:5px 10px 6px;font-size:16px;font-weight:700;z-index:1}
 @media (min-width:900px) and (min-height:721px){#next{flex:0 0 auto;align-items:center}#acts{flex:0 0 100%;justify-content:center}}
 .risk{background:#8f2a1a}
-@media (max-width:350px){#enda button{padding:0 12px}}
+@media (max-width:389px){#enda button{padding:0 12px}}
+@media (max-width:319px){#wave small{display:none}#enda{gap:8px}#enda button{padding:0 9px;font-size:16px}#cards .fx{font-size:14px;column-gap:3px}#cards .fx small{font-size:10px}}
