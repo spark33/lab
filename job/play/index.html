@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9a91f">
+<title>Every Bud</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<link rel="modulepreload" href="three.module.min.js">
+</head>
+<body>
+<div id="shelf" aria-hidden="true"></div>
+<canvas id="c" aria-label="The pot. Drag to paint a stem, tap an end to turn its bud on or off."></canvas>
+<main id="ui"><h1 id="name"></h1></main>
+<p id="live" aria-live="polite"></p>
+<div id="fps" hidden></div>
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script>{ const n = +new URLSearchParams(location.hash.slice(1)).get('level') || 7; document.getElementById('name').textContent = (Levels[n - 1] || Levels[6]).name; }</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
