@@ -266,6 +266,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       await touchAt(p, await P(p, 'stemAt', '1,1|1')); await p.waitForFunction(() => Pot.way, null, { timeout: 5000 }); w = await get(p, 'way'); ok(w.ids.join() === '1,1|1' && w.stems.join() === 'A0', 'another stem: the first painted stem'); ok(await same() === was, 'nothing is edited'); await press(p, 'undo'); ok(!(await get(p, 'way')), 'an edit ends the light'); await p.context().close(); }
     { const p = await open('q=0&level=14', small); await stroke(p, [[0, 0], [0, 1]]); await tap(p, 0, 1); await press(p, 'card'); await wait(500); await stroke(p, [[0, 0], [0, 1]]); await still(p); await touchAt(p, await P(p, 'stemAt', '0,1|0')); await p.waitForFunction(() => Pot.way, null, { timeout: 5000 }); ok((await get(p, 'way')).stems.join() === 'B0', 'Rowan: a stem grown by the white bud lights the white twig\'s stem'); await p.context().close(); }
   }
+  if (part === 'keep') { // round 4, point 7: a win does not look like a broken rule
+    const p = await open('q=0', small);
+    for (const n of [7, 11, 13, 6, 9, 14, 15]) { const lv = L[n - 1], cards = Object.fromEntries(Object.entries(lv.solution).filter(([c]) => !(lv.locked && lv.locked[c])));
+      await p.evaluate(([id, cards, n]) => { localStorage.setItem('everybud-pot', JSON.stringify({ painted: true, cards: { [id]: cards } })); history.replaceState(0, '', '#q=0&level=' + n); }, [lv.id, cards, n]); await p.reload(); await p.waitForFunction(() => window.Pot && Pot.stats.first); await still(p); await wait(100);
+      const s = await get(p, 'shy'); ok(await get(p, 'state') === 'won' && s.nearest >= 0.8, `level ${n} ${lv.name}: no full flower's head within 0.8 of a step of a nest (nearest ${s.nearest.toFixed(2)}, it was ${s.was.toFixed(2)}; ${s.turned} turned away, ${s.small} kept small)`);
+      if ([7, 11, 13].includes(n)) { ok(s.was < 0.8 && s.turned > 0, 'there were flowers on a nest before'); await shot(p, `25-keep-${n}`); } }
+    await p.context().close();
+  }
   if (part === 'pics15') {
     const p = await open('q=0', { deviceScaleFactor: 1.25 }); for (const n of [1, 10, 12, 13, 14, 15]) for (const won of [0, 1]) { const lv = L[n - 1], cards = Object.fromEntries(Object.entries(lv.solution).filter(([c]) => !(lv.locked && lv.locked[c])));
       await p.evaluate(([id, cards, n]) => { localStorage.setItem('everybud-pot', JSON.stringify({ painted: n > 1, cards: cards ? { [id]: cards } : {} })); history.replaceState(0, '', '#q=0&level=' + n); }, [lv.id, won ? cards : null, n]); await p.reload(); await p.waitForFunction(() => window.Pot && Pot.stats.first); await still(p); await wait(100); await shot(p, `19-level${String(n).padStart(2, '0')}-${won ? 'won' : 'empty'}`); ok(await get(p, 'state') === (won ? 'won' : 'play'), `level ${n} ${won ? 'won' : 'empty'}`); }

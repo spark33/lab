@@ -221,7 +221,8 @@ export function setPlant({ segs, buds, blocked = [], days, waits = {} }, mode = 
     const st = hit ? landed[g.k] || t : t + 0.1; go(g.v, hit ? 1 : 0, st, mode === 'now' ? 0.2 : g.t === 'nest' ? 0.7 : 0.55, false); if (showing) g.v.a = 0; g.hitAt = hit && mode !== 'now' ? st : -99; if (hit) { poke(st + 2.2); if (g.t === 'drop') fire(st + 0.12, 'glass', g); } }
   write(); return Math.max(last, ...[...blooms.values()].map((f) => f.g.t + f.g.d)) + 0.02; }
 
-const dropAt = (k) => goals.some((g) => g.t === 'drop' && g.k === k);
+const dropAt = (k) => goals.some((g) => g.t === 'drop' && g.k === k), NEAR = 0.8, HEAD_UP = 0.42, NEST_Z = 0.3; // NEAR: how close a flower's head may come to the middle of a nest, in steps; HEAD_UP: how far the head is from its node; nests stand a little forward
+export const shy = () => { const all = [...blooms.values()].filter((f) => f.g.b && f.gap !== undefined); return { turned: all.filter((f) => f.shy).length, small: all.filter((f) => f.small < 1).length, nearest: Math.min(9, ...all.filter((f) => f.small === 1).map((f) => f.gap)), was: Math.min(9, ...all.map((f) => f.was)) }; }; // how the flowers keep off the nests: nearest head to a nest's middle now, and where it would have been
 function write() { // fill the instance buffers from the data; this is the whole cost of an edit
   const many = limbs.size > 90, crowd = blooms.size > 40; let all = 0, k = 0; for (const l of limbs.values()) all += l.tufts.length;
   const left = TRIS - (limbs.size + 1) * stems.tris(many) - blooms.size * flowers.tris(crowd), keep = Math.min(1, Math.max(0.12, left / (all * tufts.tris() || 1))); // too much for a phone: fewer leaves, evenly
@@ -230,8 +231,13 @@ function write() { // fill the instance buffers from the data; this is the whole
     stems.put({ aA: l.A.toArray(), aB: l.B.toArray(), aM: l.M.toArray(), aE: l.E.toArray(), aRad: [l.rr[0], l.rs[0], l.rr[1], l.rs[1]], aAge: [l.ar[0], l.as[0], l.ar[1], l.as[1]], aX: [(root ? 1 : 0) + (l.white ? 2 : 0), l.bump && !l.soil ? 1 : 0, l.s0, l.s1], aU: arr(l.u), aW: l.w, aG: arr(l.g), aH: l.way || DARK });
     for (const f of l.tufts) { const m = (p, q) => p + (q - p) * f.t, a = m(l.ar[1], l.as[1]); if (f.old && l.bare) continue; k += keep; if (k < 1) continue; k -= 1;
       tufts.put({ aC: f.c.toArray(), aN: f.n.toArray(), aS: [(SP.leaf ? SP.size * (0.86 + 0.18 * Math.min(1, a * 1.6)) : 0.31 + 0.1 * Math.min(1, a * 1.6)) * f.k, f.spin, f.z, m(l.s0, l.s1)], aQ: [m(l.rr[0], l.rs[0]), m(l.rr[1], l.rs[1]), m(l.ar[0], l.as[0]), a], aG: arr(f.g) }); } }
+  const nestAt = goals.filter((g) => g.t === 'nest').map((g) => [g.x, g.y + 0.08]);
   for (const f of blooms.values()) { const turn = SP.hang ? 0 : -f.b.h * Math.PI / 3 * 0.8, wet = !SP.hang && dropAt(key(f.b.q, f.b.r)), x = f.b.h > 3 ? f.b.h - 6 : f.b.h, side = x ? Math.sign(x) : f.p.x < -0.1 ? -1 : 1, lie = wet ? -side * Math.max(SP.nod, Math.abs(x) * 0.84) : 0, off = wet ? SP.aside : 0; // beside a drop the flower turns outward and a little down
-    const t2 = wet && x ? -x * Math.PI / 3 * 0.8 : turn; flowers.put({ aP: [f.p.x + side * off, f.p.y + (f.b.q || f.b.r ? 0 : 0.05) - off * 0.6, f.p.z + (wet ? 0.05 : 0), t2], aF: [f.z, f.b.c === 'B' ? 1 : 0, SP.hang && (f.b.h > 3 || (!(f.b.h % 3) && f.z < 0.5)) ? -SP.bloom : SP.bloom, wet ? lie - t2 : 0], aG: arr(f.g) }); }
+    let t2 = wet && x ? -x * Math.PI / 3 * 0.8 : turn, small = 1, back = 0;
+    if (nestAt.length && !wet) { // a flower's head never lies on a nest: it turns away, and where two nests leave no room it stays small, behind them
+      const gap = (th) => { const hx = SP.hang ? f.p.x : f.p.x - Math.sin(th) * HEAD_UP, hy = SP.hang ? f.p.y - HEAD_UP : f.p.y + Math.cos(th) * HEAD_UP; let d = 9, n = null; for (const p of nestAt) { const e = Math.hypot(hx - p[0], hy - p[1]); if (e < d) { d = e; n = p; } } return [d, n]; }, [d0, n] = gap(t2);
+      if (d0 < NEAR) { back = 1; f.shy = true; if (!SP.hang) { const away = Math.atan2(n[0] - f.p.x, f.p.y - n[1]), d = Math.atan2(Math.sin(away - t2), Math.cos(away - t2)); for (const k of [0.3, 0.55, 0.8]) { const th = t2 + Math.max(-1.75, Math.min(1.75, d)) * k; if (gap(th)[0] >= NEAR || k === 0.8) { t2 = th; break; } } } if (gap(t2)[0] < NEAR) small = 0.66; } else f.shy = false; f.gap = gap(t2)[0]; f.was = d0; f.small = small; }
+    flowers.put({ aP: [f.p.x + side * off, f.p.y + (f.b.q || f.b.r ? 0 : 0.05) - off * 0.6, back ? Math.min(f.p.z, -0.3) : f.p.z + (wet ? 0.05 : 0), t2], aF: [f.z, f.b.c === 'B' ? 1 : 0, (SP.hang && (f.b.h > 3 || (!(f.b.h % 3) && f.z < 0.5)) ? -SP.bloom : SP.bloom) * small, wet ? lie - t2 : 0], aG: arr(f.g) }); }
   stems.end(); tufts.end(); flowers.end(); }
 
 // ---------- layout: design pixels, 390 wide ----------
@@ -416,7 +422,7 @@ function bigger() { const p = ['drops', 'nests', 'stones', 'blooms'].flatMap((k)
 function buildGoals() {
   const old = Object.fromEntries(goals.map((g) => [g.t + g.k, g])), wood = std('#8d5330', { roughness: 0.7 }), brass = std('#b9822c', { metalness: 0.8, roughness: 0.35 }), deep = -WALL / Math.min(F.S, F.wS) * S0 + 0.05; goals = [];
   const G = (t, q, r, o) => { const [x, y] = toXY(q, r), k = key(q, r), was = old[t + k]; const g = Object.assign({ t, k, x, y, v: tw(0), hitAt: -99, tip: 0 }, was ? { v: was.v, tip: was.tip, hitAt: was.hitAt, on: was.on, s: was.s, full: was.full, from: was.from, shine: was.shine, lift: was.lift } : {}, o); goals.push(g); return g; };
-  const ledge = (x, y, w) => mesh(plant, new RoundedBoxGeometry(w, 0.09, deep + 0.42, 3, 0.04), wood).position.set(x, y, (0.42 - deep) / 2);
+  const ledge = (x, y, w, out = 0) => mesh(plant, new RoundedBoxGeometry(w, 0.09, deep + 0.42 + out, 3, 0.04), wood).position.set(x, y, (0.42 + out - deep) / 2);
   const pr = []; for (let i = 0; i <= 28; i++) { const t = i / 28 * Math.PI; pr.push(new T.Vector2(Math.sin(t) * Math.pow(Math.sin(t / 2), 1.35) * 0.36, Math.cos(t) * 0.46)); }
   const dg = new T.LatheGeometry(pr.reverse(), 28), th = new T.CylinderGeometry(0.014, 0.014, 1, 6), shell = new T.MeshPhysicalMaterial({ color: '#0f56d8', roughness: 0.1, side: T.BackSide });
   for (const [q, r] of level.drops || []) { const g = G('drop', q, r), p = new T.Group(); g.lift = g.lift || tw(0); p.position.set(g.x, g.y + 1.48, 0); plant.add(p);
@@ -430,7 +436,7 @@ function buildGoals() {
   for (const [q, r] of level.nests || []) { const g = G('nest', q, r), N = g.p = new T.Group(); N.position.set(g.x, g.y, 0); N.scale.setScalar(0.92 * big); plant.add(N); rnd(hash(q, r)); const parts = [];
     for (let i = 0; i < 46; i++) { const t = i / 46; O.position.set(0, -0.26 + t * 0.34, 0); O.rotation.set(Math.PI / 2 + (rnd() - 0.5) * 0.32, (rnd() - 0.5) * 0.32, rnd() * 6.28); O.updateMatrix(); parts.push([new T.TorusGeometry(0.22 + 0.24 * Math.sqrt(t) + (rnd() - 0.5) * 0.05, 0.018 + rnd() * 0.012, 4, 18, 2.4 + rnd() * 2.6), O.matrix.clone(), straw[i % 4]]); }
     mesh(N, merge(parts), std('#fff', { vertexColors: true, roughness: 0.9 })); parts.forEach((p) => p[0].dispose());
-    g.eggs = [0, 1, 2].map(() => mesh(plant, egg, shellM)); g.eggs.forEach((e) => e.scale.setScalar(big)); ledge(g.x, g.y - 0.34 * big, big); }
+    g.eggs = [0, 1, 2].map(() => mesh(plant, egg, shellM)); g.eggs.forEach((e) => e.scale.setScalar(big)); ledge(g.x, g.y - 0.34 * big, big, NEST_Z); }
   for (const [q, r] of level.blooms || []) { const g = G('bloom', q, r), z = pos(q, r).z, p = g.p = new T.Group(), far = deep + z; g.shine = g.shine || tw(0); p.position.set(g.x, g.y + 0.5 * big, z); p.scale.set(big, big, 1); plant.add(p); // hangs from its pin, so it can swing
     g.m = std('#fff', { metalness: 0.55 }); mesh(p, new T.TorusGeometry(0.48, 0.062, 10, 36), std('#5e3c1a', { roughness: 0.6 })).position.y = -0.48; mesh(p, new T.TorusGeometry(0.48, 0.042, 10, 36), g.m).position.set(0, -0.48, 0.045); // a bright ring in a dark one, so it reads on the yellow wall
     const pin = mesh(plant, new T.CylinderGeometry(0.05, 0.05, far + 0.08, 8), brass); pin.rotation.x = Math.PI / 2; pin.position.set(g.x, g.y + 0.5 * big, z + 0.04 - far / 2); } }
@@ -454,9 +460,9 @@ function poseNest(g, t) { // g.s: seconds into the accident. A knock, the nest r
   const tilt = 0.62 * over + (g.on && lively && dt < 2.2 ? 0.36 * Math.sin(dt * 15) * Math.exp(-dt * 3) : 0) + (g.on && lively && g.s >= 2 && again < ROCK ? 0.1 * Math.sin(again / ROCK * 12.566) * Math.sin(again / ROCK * 3.1416) : 0);
   if (g.on && lively && g.s >= 2 && again >= ROCK && !rockTimer) rockTimer = setTimeout(() => { rockTimer = 0; if (goals.some((x) => x.on)) { rockAt = now(); poke(rockAt + ROCK + 0.05); } }, 1300 * slow); // a small slow rock now and then, with still time between, so the phone can rest
   const cs = Math.cos(tilt), sn = Math.sin(tilt), nx = g.x - 0.08 * over, ny = g.y + 0.1 * over, px = S0 * F.pot / F.S, inPot = g.x > -POT_R * 0.85 * px, floor = inPot ? 0.14 : -POT_H * px + 0.16, land = inPot ? Math.max(g.x - 0.77, -1.9 * px) : g.x - 0.77;
-  g.p.rotation.z = tilt; g.p.position.x = nx; g.p.position.y = ny; g.tilt = tilt;
+  g.p.rotation.z = tilt; g.p.position.set(nx, ny, NEST_Z); g.tilt = tilt;
   g.eggs.forEach((e, i) => { const [hx, hy, hz] = EGGS[i].map((v) => v * big), roll = soft(part(g.s, 0.55 + i * 0.3, 0.8 + i * 0.3)), fall = part(g.s, 0.76 + i * 0.3, 1.2 + i * 0.3), ax = hx + (-0.62 - hx) * roll, ay = hy + 0.12 * Math.sin(roll * 3.14) + 0.06 * roll;
-    const x = nx + ax * cs - ay * sn, y = ny + ax * sn + ay * cs, z = hz + (0.75 - hz) * roll; e.position.set(x + (land + LAND[i] - x) * fall, y + (floor - y) * fall * fall, z + LAND[i] * 0.3 * fall); e.rotation.z = tilt - hx + 1.4 * roll + 3.1416 * fall; }); }
+    const x = nx + ax * cs - ay * sn, y = ny + ax * sn + ay * cs, z = hz + (0.75 - hz) * roll; e.position.set(x + (land + LAND[i] - x) * fall, y + (floor - y) * fall * fall, z + LAND[i] * 0.3 * fall + NEST_Z * (1 - fall)); e.rotation.z = tilt - hx + 1.4 * roll + 3.1416 * fall; }); }
 export const nests = () => goals.filter((g) => g.t === 'nest').map((g) => ({ k: g.k, on: !!g.on, s: g.s || 0, tilt: g.tilt || 0 }));
 
 // ---------- why: the way from the soil to a nest, or the one painted stem a stem of the plant copies ----------
