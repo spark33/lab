@@ -550,7 +550,7 @@
     if (before && real) past.push(before);
     if (past.length > 200) past.shift();
     const o = {}; for (const c of letters()) if (editable(c)) o[c] = plain(cards[c]);
-    save.cards[level.id] = o;
+    if (!dry) save.cards[level.id] = o; // a helper link leaves the save alone, in memory too
     if (real) edits++;
     judge(); drawCardTop(); store(); drawHelp();
     return real;
@@ -566,9 +566,11 @@
     if (line !== told) $('live').textContent = told = line;
     if (goals.ok) {
       const better = !(level.id in save.best) || goals.used < save.best[level.id];
-      if (better) save.best[level.id] = goals.used;
-      const o = {}; for (const c of letters()) o[c] = plain(cards[c]);
-      if (goals.used <= save.best[level.id]) save.done[level.id] = o; // the sheet keeps the best plant
+      if (!dry) {
+        if (better) save.best[level.id] = goals.used;
+        const o = {}; for (const c of letters()) o[c] = plain(cards[c]);
+        if (goals.used <= save.best[level.id]) save.done[level.id] = o; // the sheet keeps the best plant
+      }
       celebrate(better);
     }
     if (!celebrating) $('next').hidden = !(level.id in save.done);
