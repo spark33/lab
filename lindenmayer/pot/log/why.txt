@@ -1,0 +1,19 @@
+ok a nest that is not tipped shows nothing
+ok an empty drop shakes, nothing else
+ok no line about it before a nest is hit
+ok Bramble says so while a nest is hit: Fill every drop. Spare the nests. Tap the nest to see why.
+ok a tap on the tipped nest lights the way from the soil: 0,0|0 0,1|1 1,1|1
+ok and the twig stems in the order they were used: A0 A1 A0
+lit on the pot, in turn A0 A1 A0 A0A1A0 for 2187 ms
+ok for about 2 s
+ok the drawing did not change
+ok a tap on the stem in the nest shows the same way
+ok and edits nothing
+ok an edit ends it
+ok the line goes when the nest is free
+ok Larch: no line about it
+ok but the tap works there too
+ok reduced motion: the drop does not shake
+ok reduced motion: the whole way at once
+ok the light moves over the pot in the order the stems were used (6 times slower): A0 A1 A0 A0A1A0
+ok why: no console errors 

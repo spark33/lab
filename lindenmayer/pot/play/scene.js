@@ -187,7 +187,7 @@ export function setPlant({ segs, buds, blocked = [], days, waits = {} }, mode = 
     let st = base + (showing ? s.day - 1 : ds.indexOf(s.day)) * slot + pause + s.step * run, d = run * 1.3;
     if (a in landed) st = Math.max(st, landed[a] + (s.step ? 0 : pause)); if (mode === 'now') { st = t; d = 0.12; }
     if (g0 > 0.02 && !showing) st = t;
-    l.s = s; go(l.g, s.soil ? Math.min(0.7, (A0(l) + 0.13) / (A0(l) - l.B.y)) : s.bump ? 0.44 : 1, st, d); // into the soil: the tip ends a little under it born[id] = st; if (first[id]) landed[first[id]] = st + d * 0.77; last = Math.max(last, st + d); splits[a] = Math.min(splits[a] || NEVER, st);
+    l.s = s; go(l.g, s.soil ? Math.min(0.7, (A0(l) + 0.13) / (A0(l) - l.B.y)) : s.bump ? 0.44 : 1, st, d); /* into the soil: the tip ends a little under it */ born[id] = st; if (first[id]) landed[first[id]] = st + d * 0.77; last = Math.max(last, st + d); splits[a] = Math.min(splits[a] || NEVER, st);
     for (const f of l.tufts) go(f.g, 1, mode === 'now' ? t : st + d * (0.5 + f.t * 0.7), mode === 'now' ? 0.18 : showing ? 0.5 : 0.3);
     if (!s.bump) fire(st, 'creak', s); else if (s.soil && mode !== 'now' && g0 < 0.02) dug.push([l, st + d * 0.75]); }
   puffs(dug);

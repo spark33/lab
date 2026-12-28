@@ -1,0 +1,18 @@
+ok Rowan: the second twig is a big enough button above the count
+ok nothing of the level lies under it
+ok a tap turns pink to white
+ok then to none
+ok then to pink
+ok tapping the tile puts the white twig on the pot
+ok painting goes to the white twig, with a white bud
+ok tapping again swaps back
+ok Undo reaches the twig on the tile
+ok the plant says which bud waited where
+ok Rowan solved by swapping with real taps
+ok the tile goes away for the end screen
+ok Dogwood: one stem with a pink bud
+ok the bud to tap wiggles by itself
+ok the fixed tile cannot be painted on or swapped
+ok one tap to white wins Dogwood
+ok Thistle: a tap on the fixed tile wiggles the white bud on the pot
+ok cards: no console errors 

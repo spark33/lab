@@ -1,0 +1,21 @@
+ok level 1 opens empty
+ok level 1 Reed: solved by hand with 1 stems
+ok level 1: the result keeps clear of the goals
+ok Next goes to level 2 and the address follows
+ok level 2 opens empty
+ok level 2 Bent Grass: solved by hand with 2 stems
+ok level 2: the result keeps clear of the goals
+ok Next goes to level 3 and the address follows
+ok level 3 opens empty
+ok level 3 Clover: solved by hand with 2 stems
+ok level 3: the result keeps clear of the goals
+ok Next goes to level 4 and the address follows
+ok level 4 opens empty
+ok level 4 Elder: solved by hand with 3 stems
+ok level 4: the result keeps clear of the goals
+ok Next goes to level 5 and the address follows
+ok level 5 opens empty
+ok level 5 Bamboo: solved by hand with 3 stems
+ok level 5: the result keeps clear of the goals
+ok Next goes to level 6 and the address follows
+ok all1: no console errors 

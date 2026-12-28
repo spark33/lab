@@ -1,0 +1,11 @@
+ok level 7 Larch: no full flower's head within 0.8 of a step of a nest (nearest 0.83, it was 0.51; 1 turned away, 0 kept small)
+ok there were flowers on a nest before
+ok level 11 Yew: no full flower's head within 0.8 of a step of a nest (nearest 0.85, it was 0.52; 1 turned away, 0 kept small)
+ok there were flowers on a nest before
+ok level 13 Thistle: no full flower's head within 0.8 of a step of a nest (nearest 0.80, it was 0.67; 2 turned away, 0 kept small)
+ok there were flowers on a nest before
+ok level 6 Bramble: no full flower's head within 0.8 of a step of a nest (nearest 9.00, it was 9.00; 0 turned away, 0 kept small)
+ok level 9 Spruce: no full flower's head within 0.8 of a step of a nest (nearest 2.02, it was 2.02; 0 turned away, 0 kept small)
+ok level 14 Rowan: no full flower's head within 0.8 of a step of a nest (nearest 2.52, it was 2.52; 0 turned away, 0 kept small)
+ok level 15 Seed Pod: no full flower's head within 0.8 of a step of a nest (nearest 1.50, it was 1.50; 0 turned away, 0 kept small)
+ok keep: no console errors 

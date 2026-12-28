@@ -1,0 +1,2 @@
+ok the replay ends by itself
+ok replay: no console errors 

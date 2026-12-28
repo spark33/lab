@@ -1,0 +1,4 @@
+ok 360x640: the words keep clear of the goals on all levels 
+ok 390x844: the words keep clear of the goals on all levels 
+ok 430x932: the words keep clear of the goals on all levels 
+ok lines: no console errors 

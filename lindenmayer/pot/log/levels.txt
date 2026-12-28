@@ -1,0 +1,16 @@
+ok level 1 opens and takes a stem
+ok level 2 opens and takes a stem
+ok level 3 opens and takes a stem
+ok level 4 opens and takes a stem
+ok level 5 opens and takes a stem
+ok level 6 opens and takes a stem
+ok level 7 opens and takes a stem
+ok level 8 opens and takes a stem
+ok level 9 opens and takes a stem
+ok level 10 opens and takes a stem
+ok level 11 opens and takes a stem
+ok level 12 opens and takes a stem
+ok level 13 opens and takes a stem
+ok level 14 opens and takes a stem
+ok level 15 opens and takes a stem
+ok levels: no console errors 

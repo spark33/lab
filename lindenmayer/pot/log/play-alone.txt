@@ -1,0 +1,36 @@
+ok starts with an empty pot
+ok the ghost stroke plays by itself on a new player's empty pot, then rests
+ok no frames drawn while nothing moves
+ok one drag over two dots paints two stems
+ok a third stem from the joint
+ok the wrong answer touches a nest
+ok a wrong answer does not win
+ok the plant is fully grown at rest: 21 stems
+ok no fourth stem
+ok drawing along a painted stem keeps it
+ok drawing back over a stem erases it
+ok Undo brings it back
+ok tapping a bud on Larch does not remove it
+ok the tapped bud wiggles
+ok tapping a joint on Larch adds no bud
+ok tap on the middle of a stem removes it
+ok day 2 shows a younger plant: 7 stems
+ok day 0 is bare
+ok play runs to day 4
+ok Clear empties the pot
+ok the plant shrinks back after Clear
+ok no scroll or zoom from dragging
+ok the answer is found from an empty pot
+ok the win replay starts
+ok Again waits for the end of the replay
+ok no focus ring after a touch win
+FAIL the finished plant is not shown before the replay (bare at frame 64, full at -1)
+ok a glass note for each drop
+ok reload keeps the solved plant
+ok Again gives an empty pot
+ok no Undo back into the solved plant
+ok reload keeps an unfinished twig
+ok the sound button mutes
+ok a cancelled touch keeps the finished stems
+ok and they are saved
+ok play: no console errors 

@@ -1,0 +1,21 @@
+ok first line before the first stem
+ok tapping the starting bud wiggles it and shows a ghost stroke
+ok the ghost fades and the bud rests
+ok the dot ahead grows to 1.80 times
+ok it goes back after the stroke
+ok level 7 goal line: Fill every drop. Spare the nests. A stone can help.
+ok landing 20 px below a tip and sliding 10 px down erases nothing
+ok starting beside the tip and sliding to the next dot erases nothing
+ok coming back 62% of a step erases nothing
+ok coming back over 70% of a step erases
+ok the hit nest tips and its eggs roll off
+ok two nests on Larch
+ok the hit nest rocks again by itself
+ok Undo puts nest and eggs back
+ok and nothing moves after that
+ok level 1 goal line: Fill every drop.
+ok level 10 goal line: Fill every drop. End a bud on every ring. Joints can hold buds too.
+ok level 8: a stem with a bud
+ok level 8: tapping the bud removes it
+ok level 8: tapping again puts it back
+ok hand: no console errors 
