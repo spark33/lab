@@ -1,0 +1,8 @@
+LOAD (4x slower CPU, software graphics) [["first-paint",324],["first-contentful-paint",344]] full scene at 4843 ms
+ok something on screen within 1.5 s
+SCRIPT per frame while growing, ms, 4x slower CPU: median 6.4 p95 12 frames 12
+EDIT ms, 4x slower CPU: 17.4 7.6 14.9 18.9
+DRAW calls and triangles per frame, shadow pass included: 89 276578 textures {"pot":[1024,836],"wall":[1024,1024],"bump":[512,512],"shadow":[2048,2048],"count":18} pixel ratio 2
+FAIL p95 script under 12 ms
+ok an edit under 50 ms
+ok speed: no console errors 

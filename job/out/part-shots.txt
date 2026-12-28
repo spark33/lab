@@ -1,0 +1,5 @@
+ok a change in the middle of a regrowth takes over at once
+FAIL shots crashed cdpSession.send: Target page, context or browser has been closed
+    at touch (/home/runner/work/lab/lab/job/test.js:15:39)
+    at stroke (/home/runner/work/lab/lab/job/test.js:17:231)
+    at async /home/runner/work/lab/lab/job/test.js:58:212
