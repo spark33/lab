@@ -17,6 +17,7 @@ const T = {
   joltR: 1.6, joltHit: .3, joltBig: .06, joltStun: .6,   // a body pile that becomes a ridge jolts everyone this near: a shell plate, a share of full health, a stagger
   bury: .5,                                    // a tower whose flag is buried (it stands on a ridge made of bodies) shoots at this share of its pace, until the flag moves to open ground
   mix: .5,                                     // extra damage for each OTHER kind of tower (bow, sling, hook, frost, kiln) that has already touched the creature
+  most: 5, late: .06,                          // most lamps one wave can put out; whoever gets in after that costs nothing. In return, extra health per wave from wave 7 to 15 (work/round-lamps.md)
   prey: 3, tough: 1.35, toughFrom: 6, ask: 6,     // damage of a tower on the creature it beats (PREY); extra health of those creatures from that wave on; ask: from the cards before that wave on, one card is always a tower that beats something in it (0 = never)
   plate: 9, guard: [1, .3, .08, .02], shellAt: [1, 4, 9],   // steps walked per shell plate lost; share of a hit that gets through 0..3 plates; first wave with 1, 2, 3 plates
 };
@@ -67,7 +68,7 @@ function waveDef(n) {
   base.forEach((b, i) => WAVES[b - 1].forEach(g => out.push([g[0], g[0] === 'giant' ? g[1] : Math.round(g[1] * k * .75), g[2] + i * 7, g[3] * .85])));
   return out;
 }
-const hpAt = (kind, n) => T.life * KINDS[kind].hp * Math.pow(T.hp, n - 1) * (n > 15 ? Math.pow(1.07, n - 15) : 1) * (PREY[kind] && n >= T.toughFrom ? T.tough : 1);
+const hpAt = (kind, n) => T.life * KINDS[kind].hp * Math.pow(T.hp, n - 1) * (n > 6 ? Math.pow(1 + T.late, Math.min(n, 15) - 6) : 1) * (n > 15 ? Math.pow(1.07, n - 15) : 1) * (PREY[kind] && n >= T.toughFrom ? T.tough : 1);
 
 const X = i => i % W, Y = i => (i / W) | 0, at = (x, y) => x < 0 || y < 0 || x >= W || y >= H ? -1 : y * W + x;
 const cellOf = (x, y) => Math.max(0, Math.min(H - 1, Math.round(y))) * W + Math.max(0, Math.min(W - 1, Math.round(x)));
@@ -227,7 +228,7 @@ function spawn(s, kind) {
   const o = { id: s.id++, kind, x: fly ? s.mothX : 5, y: -1, hp, max: hp, pend: 0, c: -1, n: GATE, lane: K.big ? 0 : (rnd(s) - .5) * .56, dx: 0, dy: 1, age: 0, stun: 0, immune: 0, pull: null, hid: 0, slow: 1, ver: 0, dig: 0, sh: platesOf(kind, s.wave), gone: 0 };
   o.sh0 = o.sh; if (!fly) o.x += o.lane; s.cr.push(o); s.ev.push({ k: 'spawn', id: o.id, kind });
 }
-function getIn(s, o) { o.dead = 1; const n = Math.min(s.lit, KINDS[o.kind].in); s.lit -= n; s.lostHere += n; if (s.log) { s.log.in[o.kind] = (s.log.in[o.kind] || 0) + n; if (o.hp >= o.max) s.log.cold += n; else if (o.sh) s.log.shell += n; } s.ev.push({ k: 'in', n, kind: o.kind, id: o.id }); if (s.lit <= 0) { s.phase = 'lost'; s.ev.push({ k: 'lost' }); } }
+function getIn(s, o) { o.dead = 1; const n = Math.min(s.lit, KINDS[o.kind].in, Math.max(0, T.most - s.lostHere)); s.lit -= n; s.lostHere += n; if (s.log) { s.log.in[o.kind] = (s.log.in[o.kind] || 0) + n; if (o.hp >= o.max) s.log.cold += n; else if (o.sh) s.log.shell += n; } s.ev.push({ k: 'in', n, kind: o.kind, id: o.id }); if (s.lit <= 0) { s.phase = 'lost'; s.ev.push({ k: 'lost' }); } else if (n && s.lostHere >= T.most) s.ev.push({ k: 'shut' }); }
 const blocked = (s, x, y) => { const c = cellOf(x, y); return s.rock[c] || s.heft[c] >= RIDGE; };
 
 function walk(s, o) {
@@ -297,6 +298,13 @@ function land(s, h) {
 }
 /* nobody in a ring or about to be, and nobody a flag could be moved to: nothing to do but wait, so the page hurries */
 const quiet = s => !s.falls && !s.cr.some(o => !o.hid && s.towers.some(t => t.type !== 'drum' && (Math.hypot(o.x - t.mx, o.y - t.my) < radiusOf(t) + .8 || Math.hypot(o.x - X(t.c), o.y - Y(t.c)) < reachOf(s, t) + .5)));
+/* the last one or two, and nothing that can hurt them: none in the ring of a tower that shoots (or about to walk into one), at the door, or about to break through. Says who, and which tower they dig under; null otherwise. Reads only (work/round-drag.md) */
+function last(s) {
+  if (s.phase !== 'wave' || s.queue.length || !s.cr.length || s.cr.length > 2 || s.falls || s.jolts || s.shots.length) return null; let dig = 0, under = null, near = 0;
+  for (const o of s.cr) { if (o.pull || o.stun > 0 || o.y > 12 || o.dig && s.dug[o.n] > .92) return null; if (o.dig) { dig++; under = under || s.towers.find(t => t.c === o.n) || null; } if (o.hid) continue;
+    for (const t of s.towers) { if (t.type === 'drum') continue; if (TOWERS[t.type].dmg && Math.hypot(o.x - t.mx, o.y - t.my) <= radiusOf(t) + (o.dig ? .05 : .8)) return null; if (TOWERS[t.type].dmg && Math.hypot(o.x - X(t.c), o.y - Y(t.c)) <= reachOf(s, t)) near = 1; } }
+  return { n: s.cr.length, kind: s.cr[0].kind, dig: dig === s.cr.length, under, near };
+}
 function step(s) {
   if (s.phase !== 'wave') return;
   s.t += DT; s.clock += DT; s.rnd30 = Math.round(s.t * 30); s.digging = 0;
@@ -366,6 +374,6 @@ function endWave(s) {
 }
 function keepGoing(s) { if (s.phase !== 'won') return false; s.phase = 'cards'; deal(s); return true; }
 
-root.WTF = { BIT, W, H, N, DT, GATE, DOOR, RIDGE, CAP, T, TOWERS, KINDS, PREY, UPS, LAND, WAVES, waveDef, hpAt, platesOf, X, Y, at, cellOf, level, create, field, refresh, road, roadOf, digCost, reachOf, radiusOf, buried, clampMark, defaultMark, moveMark, canStand, canUp, canUse, use, ups, power, choose, start, step, quiet, cause, risks, keepGoing, drop };
+root.WTF = { BIT, W, H, N, DT, GATE, DOOR, RIDGE, CAP, T, TOWERS, KINDS, PREY, UPS, LAND, WAVES, waveDef, hpAt, platesOf, X, Y, at, cellOf, level, create, field, refresh, road, roadOf, digCost, reachOf, radiusOf, buried, clampMark, defaultMark, moveMark, canStand, canUp, canUse, use, ups, power, choose, start, step, quiet, last, cause, risks, keepGoing, drop };
 if (typeof module !== 'undefined') module.exports = root.WTF;
 })(typeof window !== 'undefined' ? window : globalThis);

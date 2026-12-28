@@ -12,8 +12,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #lit{display:grid;grid-template-columns:repeat(5,9px);gap:3px;padding:4px;background:#1c1b15cc;border-radius:3px}
 #lit i{width:9px;height:9px;background:#4a4a45;transition:background .4s}
 #lit i.on{background:var(--gold)}
+#lit i.out{background:#a03a26}
+#lit.shut{outline:2px solid var(--chalk)}
 #keys{margin-left:auto;display:flex}
 #keys button{width:44px;height:44px;display:grid;place-items:center;font-weight:700;font-size:18px;border-radius:50%}
+#speed.fast{background:var(--gold);color:var(--peat);text-shadow:none}
 #keys svg{width:24px;height:24px;filter:drop-shadow(0 1px 2px #000a)}
 #dock{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:520px;padding:8px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 #dock>*{pointer-events:auto}
