@@ -212,9 +212,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   }
   if (part === 'first') { // round 4, points 1 and 4: the first touch gets an answer wherever it lands
     const p = await open('q=0', Object.assign({ first: true }, small)), hidden = (id) => p.evaluate((id) => document.getElementById('b-' + id).hidden, id), touchAt = async (a) => { await touch(p, 'touchStart', ...a); await touch(p, 'touchEnd'); }, ghostEnds = () => p.waitForFunction(() => !Pot.hint.ghost, null, { timeout: 30000 });
+    await p.evaluate(() => { window.ghostAt = 0; const f = () => { if (Pot.hint.ghost) ghostAt = performance.now() - Pot.stats.first; else requestAnimationFrame(f); }; f(); }); // noted inside the page: this machine needs a quarter of a second for every question from outside
     ok(await get(p, 'num') === 1 && await get(p, 'line') === 'Paint a stem on the pot. Fill the drops.', 'first words: ' + await get(p, 'line')); ok(await p.evaluate(() => document.getElementById('name').title) === '1 of 15', 'the name says 1 of 15');
     ok(await hidden('play') && await hidden('day0') && await hidden('day3') && await get(p, 'row') === 0, 'the day row is hidden on an empty pot');
-    await p.waitForFunction(() => Pot.hint.ghost, null, { timeout: 30000 }); { const ms = Math.round(await p.evaluate(() => performance.now() - Pot.stats.first)); ok(ms > 1500 && ms < 3500, 'the ghost stroke plays by itself, ' + ms + ' ms after the first picture'); } ok(await get(p, 'used') === 0, 'and paints nothing'); await ghostEnds();
+    await p.waitForFunction(() => window.ghostAt, null, { timeout: 30000 }); { const ms = Math.round(await p.evaluate(() => ghostAt)); ok(ms > 1500 && ms < 3500, 'the ghost stroke plays by itself, ' + ms + ' ms after the first picture'); } ok(await get(p, 'used') === 0, 'and paints nothing'); await ghostEnds();
     // a touch that paints nothing
     await touchAt(await at(p, 1, 2)); ok((await get(p, 'hint')).ghost && await get(p, 'used') === 0, 'a tap in the middle of the pot plays the ghost stroke'); await ghostEnds();
     await touchAt([195, 300]); ok((await get(p, 'hint')).ghost && await get(p, 'used') === 0, 'a tap on the wall plays it too'); await ghostEnds();
