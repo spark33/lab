@@ -26,7 +26,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   if (part === 'play') {
     const p = await open('', small); await still(p);
     ok(await get(p, 'used') === 0, 'starts with an empty pot');
-    const d0 = await p.evaluate(() => Pot.stats.draws); await wait(700); ok(await p.evaluate(() => Pot.stats.draws) === d0, 'no frames drawn while nothing moves');
+    await p.waitForFunction(() => Pot.hint.ghost, null, { timeout: 30000 }); await p.waitForFunction(() => !Pot.hint.ghost, null, { timeout: 30000 }); await still(p); ok(true, 'the ghost stroke plays by itself on a new player\'s empty pot, then rests'); const d0 = await p.evaluate(() => Pot.stats.draws); await wait(700); ok(await p.evaluate(() => Pot.stats.draws) === d0, 'no frames drawn while nothing moves');
     await stroke(p, WRONG[0]); ok(await get(p, 'used') === 2, 'one drag over two dots paints two stems');
     await stroke(p, WRONG[1]); ok(await get(p, 'used') === 3, 'a third stem from the joint');
     ok(!(await get(p, 'ok')) && (await get(p, 'goals')).hitNests.length > 0, 'the wrong answer touches a nest');
@@ -68,7 +68,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   if (part === 'hand') {
     const p = await open('', small); await still(p);
     // first words and the first tap
-    ok(await get(p, 'line') === 'Paint on the pot. Every bud copies it.', 'first line before the first stem'); await tap(p, 0, 0);
+    ok(await get(p, 'line') === 'Paint a stem on the pot. Fill the drops.', 'first line before the first stem'); await tap(p, 0, 0);
     { const h = await get(p, 'hint'); ok(h.wiggle === '0,0' && h.ghost && await get(p, 'used') === 0, 'tapping the starting bud wiggles it and shows a ghost stroke'); await still(p); const e = await get(p, 'hint'); ok(!e.ghost && !e.wiggle, 'the ghost fades and the bud rests'); }
     // the dot ahead
     { const a = await at(p, 0, 0), b = await at(p, 0, 1); await touch(p, 'touchStart', ...a); for (const f of [0.15, 0.3, 0.45]) await touch(p, 'touchMove', a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f); await p.waitForFunction(() => Pot.hint.size > 1.75, null, { timeout: 20000 }); const h = await get(p, 'hint'); ok(String(h.dot) === '0,1', 'the dot ahead grows to ' + h.size.toFixed(2) + ' times'); await touch(p, 'touchMove', ...b); await touch(p, 'touchEnd'); ok(!(await get(p, 'hint')).dot && await get(p, 'used') === 1, 'it goes back after the stroke'); }
@@ -151,7 +151,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       await wait(650); await press(p, 'next'); await p.waitForFunction((n) => Pot.num === n, n + 1, { timeout: 20000 }); ok(await p.evaluate(() => location.hash).then((h) => h.includes('level=' + (n + 1))), 'Next goes to level ' + (n + 1) + ' and the address follows'); }
   }
   if (part === 'next') {
-    const p = await open('q=0', Object.assign({ first: true }, small)); ok(await get(p, 'num') === 1, 'a new player starts at level 1'); ok(await get(p, 'line') === 'Paint on the pot. Every bud copies it.' && !(await get(p, 'clash')), 'the first words fit level 1'); await still(p); await shot(p, '15-first');
+    const p = await open('q=0', Object.assign({ first: true }, small)); ok(await get(p, 'num') === 1, 'a new player starts at level 1'); ok(await get(p, 'line') === 'Paint a stem on the pot. Fill the drops.' && !(await get(p, 'clash')), 'the first words fit level 1'); await still(p); await shot(p, '15-first');
     ok(await solve(p, 1), 'level 1 solved'); await until(p, 'won'); await still(p); await p.reload(); await p.waitForFunction(() => window.Pot && Pot.stats.first); ok(await get(p, 'num') === 2, 'without a level in the address: the first unsolved one'); ok(await p.evaluate(() => document.getElementById('name').textContent) === L[1].name, 'and its name');
     ok(await solve(p, 2), 'level 2 solved'); await until(p, 'won'); await still(p); await press(p, 'again'); ok(await get(p, 'state') === 'play' && await get(p, 'used') === 0, 'Again beside Next still empties the pot'); await p.reload(); await p.waitForFunction(() => window.Pot && Pot.stats.first); ok(await get(p, 'num') === 3, 'a level that was solved once stays solved after Again');
     await p.evaluate(() => { history.replaceState(0, '', '#q=0&level=2'); }); await p.reload(); await p.waitForFunction(() => window.Pot && Pot.stats.first); ok(await get(p, 'num') === 2, 'a level in the address wins');
@@ -209,6 +209,27 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(L[7].budget === 2 && L[9].budget === 3 && L[7].par === 2 && L[9].par === 3, 'budgets 2 and 3, the fewest possible');
     const p = await open('q=0&level=8', small); await stroke(p, [[0, 0], [0, 1]]); await stroke(p, [[0, 0], [1, 0]]); await stroke(p, [[0, 1], [0, 2]]); ok(await get(p, 'used') === 2 && await get(p, 'state') === 'play', 'Horsetail: no third stem, and two stems with two buds do not win'); await tap(p, 1, 0); ok(await get(p, 'state') !== 'play', 'taking the bud off wins');
     await go(p, 10); await stroke(p, [[0, 0], [0, 1], [-1, 2]]); await stroke(p, [[0, 1], [1, 1]]); await stroke(p, [[1, 1], [1, 2]]); ok(await get(p, 'used') === 3 && await get(p, 'state') === 'play', 'Hawthorn: no fourth stem, and the fork alone does not win'); await tap(p, 0, 1); ok(await get(p, 'state') !== 'play', 'a bud on the joint wins');
+  }
+  if (part === 'first') { // round 4, points 1 and 4: the first touch gets an answer wherever it lands
+    const p = await open('q=0', Object.assign({ first: true }, small)), hidden = (id) => p.evaluate((id) => document.getElementById('b-' + id).hidden, id), touchAt = async (a) => { await touch(p, 'touchStart', ...a); await touch(p, 'touchEnd'); }, ghostEnds = () => p.waitForFunction(() => !Pot.hint.ghost, null, { timeout: 30000 });
+    ok(await get(p, 'num') === 1 && await get(p, 'line') === 'Paint a stem on the pot. Fill the drops.', 'first words: ' + await get(p, 'line')); ok(await p.evaluate(() => document.getElementById('name').title) === '1 of 15', 'the name says 1 of 15');
+    ok(await hidden('play') && await hidden('day0') && await hidden('day3') && await get(p, 'row') === 0, 'the day row is hidden on an empty pot');
+    await p.waitForFunction(() => Pot.hint.ghost, null, { timeout: 30000 }); { const ms = Math.round(await p.evaluate(() => performance.now() - Pot.stats.first)); ok(ms > 1500 && ms < 3500, 'the ghost stroke plays by itself, ' + ms + ' ms after the first picture'); } ok(await get(p, 'used') === 0, 'and paints nothing'); await ghostEnds();
+    // a touch that paints nothing
+    await touchAt(await at(p, 1, 2)); ok((await get(p, 'hint')).ghost && await get(p, 'used') === 0, 'a tap in the middle of the pot plays the ghost stroke'); await ghostEnds();
+    await touchAt([195, 300]); ok((await get(p, 'hint')).ghost && await get(p, 'used') === 0, 'a tap on the wall plays it too'); await ghostEnds();
+    { const d = await p.evaluate(() => Pot.goalAt('0,3')); await touchAt(d); const h = await get(p, 'hint'); ok((await get(p, 'shaking')).includes('0,3') && !h.ghost, 'a tap on an empty drop is answered by the drop alone'); }
+    await touchAt(await get(p, 'soilAt')); { const h = await get(p, 'hint'); ok(h.soil && h.wiggle === '0,0' && h.ghost, 'touching the bud in the soil wiggles it together with the painted one'); } await ghostEnds(); await still(p);
+    await tap(p, 0, 0); { const h = await get(p, 'hint'); ok(h.soil && h.wiggle === '0,0', 'touching the painted bud wiggles the one in the soil too'); } await ghostEnds(); await still(p); await shot(p, '21-first-empty');
+    // a stroke that starts anywhere starts at the bud
+    { const a = await at(p, 1, 1), s = (await at(p, 0, 0))[1] - (await at(p, 0, 1))[1]; await run(p, [a, [a[0] - s * 0.87, a[1] - s * 0.5]]); const c = await get(p, 'card'); ok(c.stems.length === 1 && String(c.stems[0]) === '0,0,5', 'a stroke up and to the left in the middle of the pot paints that stem at the bud'); }
+    ok(!(await hidden('play')) && !(await hidden('day0')), 'the day row comes with the first stem'); await still(p); ok(await get(p, 'row') === 1, 'and stands'); ok(await get(p, 'line') === 'Fill every drop.', 'then the goal: ' + await get(p, 'line')); await shot(p, '21-first-stem');
+    await press(p, 'clear'); ok(await hidden('day0'), 'Clear hides the days again'); await still(p);
+    { const s = (await at(p, 0, 0))[1] - (await at(p, 0, 1))[1]; await run(p, [[120, 330], [120 + s * 0.87, 330 - s * 0.5]]); const c = await get(p, 'card'); ok(c.stems.length === 1 && String(c.stems[0]) === '0,0,1', 'a stroke on the wall, up and to the right, paints that stem at the bud'); }
+    await stroke(p, [[1, 0], [1, 1]]); ok(await get(p, 'used') === 2, 'with a twig on the pot a stroke starts where the finger is'); await touchAt([195, 300]); ok(!(await get(p, 'hint')).ghost, 'and a tap on the wall no longer plays the ghost');
+    await press(p, 'clear'); await wait(3500); ok(!(await get(p, 'hint')).ghost && !(await get(p, 'moving')), 'someone who has painted before is not shown the ghost by itself');
+    await p.context().close();
+    for (const [w, h] of [[360, 640], [1440, 900]]) { const q = await open('q=0&level=10', { viewport: { width: w, height: h } }); await still(q); await shot(q, `21-name-${w}`); await q.context().close(); }
   }
   if (part === 'pics15') {
     const p = await open('q=0', { deviceScaleFactor: 1.25 }); for (const n of [1, 10, 12, 13, 14, 15]) for (const won of [0, 1]) { const lv = L[n - 1], cards = Object.fromEntries(Object.entries(lv.solution).filter(([c]) => !(lv.locked && lv.locked[c])));

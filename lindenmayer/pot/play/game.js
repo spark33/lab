@@ -29,9 +29,9 @@ function family() {
     buds = [...next.values()]; if (all.size > 6000) break; }
   return all; }
 function tapPlant(p) { // only shows, never edits: a tipped nest, or the stem in it, lights the way from the soil; an empty drop shakes its head
-  if (state !== 'play') return; const hit = S.pick(...p); if (!hit) return; if (hit.t === 'drop') { if (!calm.matches) S.shakeDrop(hit.k); return; }
+  if (state !== 'play') return false; const hit = S.pick(...p); if (!hit) return false; if (hit.t === 'drop') { if (!calm.matches) S.shakeDrop(hit.k); return !calm.matches; }
   const all = family(), list = []; for (let s = hit.id ? all.get(hit.id) : [...all.values()].find((x) => x.k === hit.k); s; s = s.up) list.unshift(s);
-  if (list.length) { S.showWay(list, calm.matches); $('live').textContent = 'The way to the nest is lit'; } }
+  if (list.length) { S.showWay(list, calm.matches); $('live').textContent = 'The way to the nest is lit'; } return list.length > 0; }
 const grow = (plant, mode, t0, step) => { const end = S.setPlant(plant, mode, t0, step); S.setRings(plant, mode); return end; };
 const show = (d, mode, t0, step) => grow(plantOn(d), calm.matches ? 'now' : mode, t0, step);
 const bare = () => grow(Object.assign({ days: level.days }, NONE), calm.matches ? 'now' : 'live');
@@ -39,18 +39,19 @@ const two = () => !!cards.B, spare = () => (tab === 'A' ? 'B' : 'A'); // the twi
 function paint() { S.setHand(two() ? tab : ''); S.drawPot(cards[tab]); if (two()) S.drawCard(cards[spare()]); }
 
 // the words under the name: what the level asks for, then its own line
-const FIRST = ['Paint on the pot.', 'Every bud copies it.'], result = (n) => [n <= level.par ? `${n} stem${n === 1 ? '' : 's'}, the fewest possible.` : `${n} stems. The fewest is ${level.par}.`];
+const FIRST = () => ['Paint a stem on the pot.', (level.drops || []).length ? 'Fill the drops.' : goalText()[0]], result = (n) => [n <= level.par ? `${n} stem${n === 1 ? '' : 's'}, the fewest possible.` : `${n} stems. The fewest is ${level.par}.`];
 const WHY = 'Tap the nest to see why.', teaches = () => level.id === 'arches';
 function goalText(why) { const has = (k) => (level[k] || []).length, own = level.id === 'reed' ? '' : level.text; // Reed's own line only repeats the goal
   return [[has('drops') && 'Fill every drop.', has('blooms') && 'End a bud on every ring.', has('nests') && `Spare the nest${has('nests') > 1 ? 's' : ''}.`].filter(Boolean).join(' '), own, why && WHY].filter(Boolean); }
 function drawText() {
-  const n = used(), won = state === 'won', rows = won ? result(n) : !n && !save.painted ? FIRST : goalText(teaches() && S.nests().some((g) => g.on));
+  const n = used(), won = state === 'won', rows = won ? result(n) : !n && !save.painted ? FIRST() : goalText(teaches() && S.nests().some((g) => g.on));
   S.setLine(rows, won, S.nests().some((g) => g.on)); $('goal').textContent = rows.join(' ');
   S.setCount(n, level.budget); }
 function drawTiles() {
   for (let d = 0; d <= level.days; d++) { S.mark('day' + d, d === day); if (btn['day' + d]) btn['day' + d].setAttribute('aria-pressed', d === day); }
   const c = !Object.keys(cards).some((k) => !locked(k) && cards[k].stems.length); S.mark('undo', false, !past.length); S.mark('clear', false, c); btn.undo.disabled = !past.length; btn.clear.disabled = c;
-  const won = state !== 'play'; for (const k in btn) btn[k].hidden = k === 'again' || k === 'next' ? state !== 'won' : k === 'skip' ? !(state === 'show' && canSkip) : k === 'play' || k === 'sound' ? false : won; }
+  const won = state !== 'play', none = !won && !used(); S.setRow(none ? 0 : 1, calm.matches ? 0 : 0.3); // the days say nothing before there is a stem
+  for (const k in btn) btn[k].hidden = k === 'again' || k === 'next' ? state !== 'won' : k === 'skip' ? !(state === 'show' && canSkip) : k === 'sound' ? false : k === 'play' ? none : /^day/.test(k) ? won || none : won; }
 
 // ---------- editing: the same rules as the flat game ----------
 function addStem(from, dir) {
@@ -127,18 +128,22 @@ const joints = () => Object.keys(E.nodes(cards[tab])).map(unkey);
 function stemAt(p) { let hit = -1, d = 16; cards[tab].stems.forEach((s, i) => { const a = px(s[0], s[1]), b = px(...E.stemEnd(s)), L = far(a, b) ** 2, t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L; if (t < 0.27 || t > 0.73) return; const e = far(p, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); if (e < d) { d = e; hit = i; } }); return hit; }
 function startAt(p) { const all = joints(), c = closest(p, all), s = S.step(); if (c.d <= Math.max(24, s * 0.5)) return c.n; const o = px(...closest(p, S.dots).n); return closest(p, all.filter((n) => far(px(...n), o) < s * 1.05)).n; }
 let poked = null; // a touch beside the pot; it means something only if it goes up where it came down
+// Until a twig is painted, a stroke counts from the bud wherever the finger comes down, also on the wall: off is the way from the finger to the bud.
+let idleAt = 0; const rest = (s = 2) => { idleAt = S.now() + s; }, blank = () => !cards[tab].stems.length && !locked(tab);
+function hello() { if (!calm.matches) { S.wiggle([0, 0]); S.nod(); } S.ghostStroke(calm.matches); rest(6); return true; } // the painted bud and the one in the soil are the same bud
+setInterval(() => { if (!S.stats.first) return rest(); if (!level || save.painted || state !== 'play' || pen || document.hidden || S.gone() || !blank() || S.now() < idleAt) return; rest(6); S.ghostStroke(calm.matches); }, 250); // a new player who waits is shown the stroke
 function down(e) {
-  wake(); if (pen || S.gone() || state !== 'play' || (e.pointerType === 'mouse' && e.button)) return;
-  const p = [e.clientX, e.clientY]; if (!S.onPot(...p)) { poked = { id: e.pointerId, p }; return; } poked = null;
+  wake(); rest(); if (pen || S.gone() || state !== 'play' || (e.pointerType === 'mouse' && e.button)) return;
+  const real = [e.clientX, e.clientY], on = S.onPot(...real), free = blank(); poked = on ? null : { id: e.pointerId, p: real }; if (!on && !free) return;
   e.preventDefault(); S.unghost(); try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* already gone */ }
-  const c = closest(p, joints());
-  pen = { id: e.pointerId, start: p, at: p, cur: startAt(p), on: c.d <= Math.max(22, S.step() * 0.42) ? { joint: c.n } : { stem: stemAt(p) }, moved: false, was: {}, before: snapshot(), t: performance.now() }; warm(p); }
+  const c = closest(real, joints()), bud = px(0, 0), off = free && (!on || far(real, bud) > Math.max(24, S.step() * 0.5)) ? [bud[0] - real[0], bud[1] - real[1]] : [0, 0], p = [real[0] + off[0], real[1] + off[1]];
+  pen = { id: e.pointerId, real, off, start: p, at: p, cur: free ? [0, 0] : startAt(p), on: c.d <= Math.max(22, S.step() * 0.42) ? { joint: c.n } : { stem: stemAt(p) }, moved: false, was: {}, before: snapshot(), t: performance.now() }; warm(p); }
 // a stem is only taken back by a finger that really was on its tip
 const warm = (p) => { if (pen.cur && far(p, px(...pen.cur)) <= S.step() * 0.35) pen.hot = key(...pen.cur); };
 function move(e) {
   if (!pen || e.pointerId !== pen.id) return; e.preventDefault(); if (S.gone()) return;
   const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [], from = pen.at;
-  for (const v of list.length ? list : [e]) { const p = [v.clientX, v.clientY], a = pen.at, n = Math.max(1, Math.ceil(far(p, a) / 6)); for (let i = 1; i <= n; i++) drag([a[0] + (p[0] - a[0]) * i / n, a[1] + (p[1] - a[1]) * i / n]); pen.at = p; }
+  for (const v of list.length ? list : [e]) { const p = [v.clientX + pen.off[0], v.clientY + pen.off[1]], a = pen.at, n = Math.max(1, Math.ceil(far(p, a) / 6)); for (let i = 1; i <= n; i++) drag([a[0] + (p[0] - a[0]) * i / n, a[1] + (p[1] - a[1]) * i / n]); pen.at = p; }
   const t = performance.now(); brushSound(far(from, pen.at) / Math.max(8, t - pen.t)); pen.t = t; rubber(); }
 function rubber() { // the wet line, from the joint to the finger
   if (!pen || !pen.cur || locked(tab) || used() >= level.budget) { S.aimAt(null); return S.wetLine(0, 0, null); }
@@ -160,14 +165,17 @@ function hop(dir, p) {
   pen.cur = to; pen.no = false; warm(p);
   return true; }
 function up(e) {
-  if (poked && e.pointerId === poked.id) { const q = poked; poked = null; if (e.type === 'pointerup' && !pen && far(q.p, [e.clientX, e.clientY]) < 12) tapPlant(q.p); return; }
-  if (!pen || e.pointerId !== pen.id) return; const p = pen;
-  if (e.type === 'pointerup' && !p.moved && !locked(tab)) { // a cancelled touch keeps the stems that were finished
-    if (p.on.stem >= 0) cutStem(key(...E.stemEnd(cards[tab].stems[p.on.stem]))); else if (p.on.joint) tapJoint(p.on.joint); }
-  pen = null; S.aimAt(null); S.wetLine(0, 0, null); brushSound(0); settle(p.before); if (fitLater) resized(); }
+  const q = poked && e.pointerId === poked.id ? poked : null, lifted = e.type === 'pointerup'; if (q) poked = null; rest();
+  if (!pen || e.pointerId !== pen.id) { if (q && lifted && !pen && far(q.p, [e.clientX, e.clientY]) < 12) tapPlant(q.p); return; }
+  const p = pen; let said = false;
+  if (lifted && !p.moved && !locked(tab)) { // a cancelled touch keeps the stems that were finished
+    if (blank() && far(p.real, S.soilPoint()) < Math.max(24, S.step() * 0.45)) said = hello(); else if (q) said = tapPlant(q.p);
+    else if (p.on.stem >= 0) cutStem(key(...E.stemEnd(cards[tab].stems[p.on.stem]))); else if (p.on.joint) said = tapJoint(p.on.joint); }
+  pen = null; S.aimAt(null); S.wetLine(0, 0, null); brushSound(0); settle(p.before); if (fitLater) resized();
+  if (lifted && !said && state === 'play' && blank() && flat(p.before) === flat(cards)) { S.ghostStroke(calm.matches); rest(6); } } // a touch that painted nothing is shown the stroke
 function tapJoint(j) { // buds can be taken off from Horsetail (level 8) on, where the game teaches it
-  const k = key(...j), card = cards[tab]; if (k === '0,0') { if (!card.stems.length) { if (!calm.matches) S.wiggle([0, 0]); S.ghostStroke(calm.matches); } return; }
-  if (num >= 8 || (!card.buds[k] && !card.stems.some((s) => key(s[0], s[1]) === k))) return toggleBud(k); if (card.buds[k] && !calm.matches) S.wiggle(j); }
+  const k = key(...j), card = cards[tab]; if (k === '0,0') return !card.stems.length && hello();
+  if (num >= 8 || (!card.buds[k] && !card.stems.some((s) => key(s[0], s[1]) === k))) { toggleBud(k); return true; } if (card.buds[k] && !calm.matches) S.wiggle(j); return true; }
 canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move);
 for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(t, up);
 for (const t of ['touchstart', 'touchmove']) document.addEventListener(t, (e) => { if (e.cancelable && e.target === canvas) e.preventDefault(); }, { passive: false });
@@ -204,7 +212,7 @@ function sound(what, x) {
 S.listen((what, x) => { if (what === 'knock' || what === 'calm') drawText(); sound(what, x); });
 
 // ---------- opening ----------
-function dress() { S.build(level, { play: [FIRST, goalText(teaches())], won: [result(level.par), result(level.budget)], two: two() && (locked(spare()) ? 'fixed' : 'free'), next: num < levels.length }); paint(); S.setSound(!save.mute); drawText(); if (state === 'show') S.showLine(0, 0); drawTiles(); place(); }
+function dress() { S.build(level, { nth: `${num} of ${levels.length}`, play: [FIRST(), goalText(teaches())], won: [result(level.par), result(level.budget)], two: two() && (locked(spare()) ? 'fixed' : 'free'), next: num < levels.length }); paint(); S.setSound(!save.mute); drawText(); if (state === 'show') S.showLine(0, 0); drawTiles(); place(); }
 function open() {
   const n = startLevel(); num = Math.max(1, Math.min(levels.length, n)); level = levels[num - 1]; $('name').textContent = level.name;
   const mine = save.cards[level.id] || {}, pair = (level.solution && level.solution.B) || (level.locked && level.locked.B); cards = {}; pen = null; changed = false; running = false; S.hush(true);
@@ -212,7 +220,7 @@ function open() {
   tab = locked('A') ? 'B' : 'A'; past = []; day = level.days; goals = E.check(level, cards); state = goals.ok ? 'won' : 'play';
   $('ui').querySelectorAll('button').forEach((b) => b.remove()); for (const k in btn) delete btn[k];
   button('sound', 'Sound', mute); btn.sound.setAttribute('aria-pressed', !save.mute); button('undo', 'Undo', undo); button('clear', 'Clear', clear); button('play', 'Play the days', playDays); for (let d = 0; d <= level.days; d++) button('day' + d, 'Day ' + d, () => setDay(d)); button('skip', 'Skip', () => { if (state === 'show' && canSkip) finish(); }); button('again', 'Again', again); if (num < levels.length) button('next', 'Next', next); if (two()) { button('card', '', swap); nameCard(); } canSkip = false; S.setSkip(0, 0); S.setFold(0, 0);
-  S.setZoom(goals.ok ? 1 : 0, 0); S.setDone(goals.ok ? 1 : 0, 0); S.setBloom(goals.ok ? 1 : 0, 0); dress(); show(day, goals.ok ? 'now' : 'live'); hintTap(); }
+  S.setZoom(goals.ok ? 1 : 0, 0); S.setDone(goals.ok ? 1 : 0, 0); S.setBloom(goals.ok ? 1 : 0, 0); S.setRow(goals.ok || used() ? 1 : 0, 0); $('name').title = `${num} of ${levels.length}`; rest(); dress(); show(day, goals.ok ? 'now' : 'live'); hintTap(); }
 addEventListener('hashchange', open);
 let rs = 0, fitLater = false; // while a finger is painting the picture stays where it is, the resize waits for it
 function resized() { fitLater = false; if (!level) return; if (S.refit()) { drawText(); place(); } else dress(); S.drawNow(); }
@@ -220,5 +228,5 @@ addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimati
 document.addEventListener('visibilitychange', () => { if (document.hidden && ac) ac.suspend(); }); // the next touch wakes it
 if (/\bfps\b/.test(location.hash)) { $('fps').hidden = false; setInterval(() => { const t = performance.now(), f = S.stats.frames.filter((x) => t - x[0] < 1000); $('fps').textContent = f.length ? `${f.length} fps, slowest ${Math.round(Math.max(...f.map((x) => x[1])))} ms, step ${S.stats.step}` : `still, step ${S.stats.step}`; }, 500); }
 
-window.Pot = { edits: [], notes: 0, bells: 0, get num() { return num; }, get tab() { return tab; }, get cards() { return snapshot(); }, get rings() { return S.rings(); }, get waits() { return plantOn(day).waits; }, get gone() { return S.gone(); }, stats: S.stats, at: (q, r) => S.potPoint(q, r), get used() { return used(); }, get ok() { return E.check(level, cards).ok; }, get card() { return copy(cards[tab]); }, get day() { return day; }, get state() { return state; }, get steps() { return past.length; }, get moving() { return S.moving(); }, get grown() { return S.grown(); }, get standing() { return S.standing(); }, get goals() { return E.check(level, cards); }, get sound() { return ac && ac.state; }, get zoomed() { return S.zoomed(); }, get running() { return running; }, get way() { return S.wayNow(); }, get shaking() { return S.shaking(); }, goalAt: S.goalPoint, stemAt: S.stemPoint, get hint() { return S.hint(); }, get nests() { return S.nests(); }, get line() { return $('goal').textContent; }, get clash() { return S.lineClash(state === 'won'); } };
+window.Pot = { edits: [], notes: 0, bells: 0, get num() { return num; }, get tab() { return tab; }, get cards() { return snapshot(); }, get rings() { return S.rings(); }, get waits() { return plantOn(day).waits; }, get gone() { return S.gone(); }, stats: S.stats, at: (q, r) => S.potPoint(q, r), get used() { return used(); }, get ok() { return E.check(level, cards).ok; }, get card() { return copy(cards[tab]); }, get day() { return day; }, get state() { return state; }, get steps() { return past.length; }, get moving() { return S.moving(); }, get grown() { return S.grown(); }, get standing() { return S.standing(); }, get goals() { return E.check(level, cards); }, get sound() { return ac && ac.state; }, get zoomed() { return S.zoomed(); }, get running() { return running; }, get way() { return S.wayNow(); }, get shaking() { return S.shaking(); }, goalAt: S.goalPoint, stemAt: S.stemPoint, get hint() { return S.hint(); }, get soilAt() { return S.soilPoint(); }, get row() { return S.rowUp(); }, get nests() { return S.nests(); }, get line() { return $('goal').textContent; }, get clash() { return S.lineClash(state === 'won'); } };
 document.fonts.load('40px Paint').then(open);

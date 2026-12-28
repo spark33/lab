@@ -45,16 +45,17 @@ function merge(parts) { // [geometry, matrix, colour] -> one geometry
   const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); o.setAttribute('color', new T.Float32BufferAttribute(C, 3)); o.setIndex(I); return o; }
 
 // ---------- the plant's shaders ----------
-const uni = { uT: { value: 0 }, uR: { value: 1 }, uB: { value: 0 }, uYoung: { value: new T.Color('#8fae3a') }, uOld: { value: new T.Color('#7a4f33') }, uPal: { value: ['#1f7a3c', '#2f9440', '#4fac3c', '#7cc53a', '#a9da44'].map((c) => new T.Color(c)) }, uRing: { value: new T.Color() }, uCore: { value: new T.Color() }, uTh: { value: new T.Vector4() }, uFl: { value: new T.Vector4() }, uTip: { value: 0 }, uWay: { value: 0 }, uAll: { value: 0 } };
+const uni = { uT: { value: 0 }, uR: { value: 1 }, uB: { value: 0 }, uYoung: { value: new T.Color('#8fae3a') }, uOld: { value: new T.Color('#7a4f33') }, uPal: { value: ['#1f7a3c', '#2f9440', '#4fac3c', '#7cc53a', '#a9da44'].map((c) => new T.Color(c)) }, uRing: { value: new T.Color() }, uCore: { value: new T.Color() }, uTh: { value: new T.Vector4() }, uFl: { value: new T.Vector4() }, uTip: { value: 0 }, uWay: { value: 0 }, uAll: { value: 0 }, uNod: { value: 0 } };
 const HEAD = `uniform float uT,uR,uB; uniform vec3 uYoung,uOld,uPal[5]; varying vec3 vCol; attribute vec4 aG;
 float kf(vec4 a){float x=clamp((uT-a.z)/a.w,0.,1.);x=1.-(1.-x)*(1.-x)*(1.-x);return mix(a.x,a.y,x);}\n`;
-const STEM = HEAD + `uniform vec3 uRing; uniform float uWay; attribute vec2 aH; attribute vec3 aA,aB,aM,aE; attribute vec4 aRad,aAge,aX,aU,aW;
+const STEM = HEAD + `uniform vec3 uRing; uniform float uWay,uNod; attribute vec2 aH; attribute vec3 aA,aB,aM,aE; attribute vec4 aRad,aAge,aX,aU,aW;
 float bw(float y){return .2*pow(max(0.,sin(3.1416*pow(clamp(y,0.,1.),.62))),.85);}
 void shape(out vec3 P,out vec3 N){ bool bud=position.y>1.5; float g=kf(aG),t=bud?g:position.y*g,L=length(aB-aA),t2=t*t,t3=t2*t; vec3 m0=aM*L,m1=aE*L;
  vec3 c=(2.*t3-3.*t2+1.)*aA+(t3-2.*t2+t)*m0+(3.*t2-2.*t3)*aB+(t3-t2)*m1;
  vec3 d=normalize((6.*t2-6.*t)*aA+(3.*t2-4.*t+1.)*m0+(6.*t-6.*t2)*aB+(3.*t2-2.*t)*m1),s=normalize(cross(d,vec3(0.,0.,1.))),u=cross(s,d),o=s*position.x+u*position.z;
  if(bud){ float y=position.y-2.,sw=smoothstep(0.,1.,(uT-aW.z)/aW.w),z=step(.002,g)*kf(aU)*(1.-smoothstep(0.,1.,(uT-aW.x)/aW.y))*(1.+.4*sw),lobe=abs(cos(1.5*atan(position.z,position.x)+y*1.3)),R=bw(y)*(.86+.2*lobe)*(1.+.15*sw);
-  P=c+(d*(y-.07)*.62+o*R)*z; N=normalize(o*.62-d*(bw(y+.04)-bw(y-.04))*12.5+d*.001);
+  vec3 q=(d*(y-.07)*.62+o*R)*z; N=normalize(o*.62-d*(bw(y+.04)-bw(y-.04))*12.5+d*.001);
+  if(aA.y<-.2){ float cn=cos(uNod),sn=sin(uNod); q=vec3(q.x*cn-q.y*sn,q.x*sn+q.y*cn,q.z)*(1.+.5*abs(uNod)); N=vec3(N.x*cn-N.y*sn,N.x*sn+N.y*cn,N.z); } P=c+q; // only the bud in the soil starts below it: it can shake its head
   vec3 pk=mix(vec3(.3,.006,.06),mix(vec3(.72,.03,.16),vec3(.9,.12,.3),y),smoothstep(.12,.66,lobe)),wh=mix(vec3(.45,.5,.72),vec3(.92,.9,.82),smoothstep(.12,.66,lobe));
   vCol=mix(uYoung*.8,aX.x>1.5?wh:pk,smoothstep(.16,.26,y+.08*lobe)); return; }
  vec2 x=clamp((uR-aX.zw)/(1.-aX.zw),0.,1.),rr=mix(aRad.xy,aRad.zw,x); float r=mix(rr.x,rr.y,t),e=min(t,1.-t);
@@ -277,7 +278,7 @@ function buildRoom() {
     const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2; box(a.x - B / 2, cy, B, 60); box(b.x + B / 2, cy, B, 60); box(cx, a.y + B / 2, 60, B);
     for (let x = 188 - 4 * 178; x < r - 40; x += 178) if (x > l + 40 && (side || x === 188)) box(at(x, 0, WALL).x, cy, 0.26, b.x - a.x + 40); }
   const t = F.top;
-  decal('name', 14, t + 26, 230, 84).draw(ink(level.name, level.name.length > 8 ? 42 : F.ls < 19 ? 47 : 53, 6, F.ls < 19 ? 47 : 54)); decal('line', 14, F.line, 330, 150); decal('count', 8, F.shelf - 206, 96, 54); decal('sound', 332, t + 34, 40, 36);
+  decal('name', 14, t + 26, 316, 84).draw((g) => { const y = F.ls < 19 ? 47 : 54; g.font = `${level.name.length > 8 ? 42 : F.ls < 19 ? 47 : 53}px Paint`; g.fillText(level.name, 6, y); if (!words.nth) return; const x = 6 + g.measureText(level.name).width + 11; let z = F.ls + 1; g.font = `${z}px Paint`; while (z > 13 && x + g.measureText(words.nth).width > 312) g.font = `${--z}px Paint`; g.fillText(words.nth, x, y); }); /* which level of how many, small, on the name's line */ decal('line', 14, F.line, 330, 150); decal('count', 8, F.shelf - 206, 96, 54); decal('sound', 332, t + 34, 40, 36);
   tile('undo', 45, F.shelf - 119, 66, 44, WHITE, say('Undo', 22), WALL + 0.1, [-110, 0]); tile('clear', 45, F.shelf - 65, 66, 44, WHITE, say('Clear', 22), WALL + 0.1, [-110, 0]);
   tile('play', 38, F.tiles, 46, 46, WHITE, tri, FRONT, null);
   const n = level.days, st = Math.min(58, 252 / n); for (let d = 0; d <= n; d++) tile('day' + d, 348 - (n - d) * st, F.tiles, Math.min(46, st - 5), 46, WHITE, say(String(d), 25), FRONT, [0, 130]);
@@ -326,12 +327,14 @@ const spot = (q, r) => { const [x, y] = toXY(q, r); return [x * U, ROOT + y * U]
 export function wiggle(...list) { // the buds painted at these nodes shake their heads
   if (fly) land(); const card = lastCard, n = E.nodes(card); list = list.filter(([q, r]) => (key(q, r) === '0,0' ? !card.stems.length : card.buds[key(q, r)])); if (!list.length) return; drawPot(card, list.map((p) => key(...p)));
   wig = { t: now(), k: key(...list[0]), all: list.map(([q, r], i) => { const k = key(q, r), start = k === '0,0', [x, y] = spot(q, r), p = budPs[i] || (budPs[i] = patch(1.5, 192, 0.03)); p.draw((c, u) => budShape(c, u, 0, 0, 0, start ? hand === 'B' : card.buds[k] === 'B')); return { p, x, y: y + (start ? 0.06 * U : 0), turn: n[k] * Math.PI / 3 }; }) }; poke(wig.t + 0.7); }
+let nodAt = -99; export function nod() { nodAt = now(); poke(nodAt + 0.7); } // the bud in the soil shakes its head like the painted one
 export function ghostStroke(calm) { ghost = { t: now() - (calm ? 0.5 : 0), n: -1 }; poke(ghost.t + 1.9); }
 export function unghost() { if (ghost) { ghost = null; ghostP.m.visible = false; poke(now() + 0.02); } }
 export function aimAt(d, calm) { // the dot the finger is heading for swells
   if ((d && key(...d)) === (aim && key(...aim))) return; aim = d; if (!d) { dotP.m.visible = false; poke(now() + 0.02); return; } aimed.a = aimed.b = 1; aimed.t = 0; go(aimed, 1.8, now(), calm ? 0 : 0.14); }
-export const hint = () => ({ dot: aim && aim.slice(), size: aim ? val(aimed, now()) : 1, wiggle: wig && wig.k, ghost: !!ghost });
+export const hint = () => ({ dot: aim && aim.slice(), size: aim ? val(aimed, now()) : 1, wiggle: wig && wig.k, ghost: !!ghost, soil: now() - nodAt < 0.65 });
 function poseHand(t) {
+  { const d = t - nodAt; uni.uNod.value = d >= 0 && d < 0.65 ? 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8) : 0; }
   if (fly) { const x = Math.min(1, (t - fly.t) / 0.25), e = ease(x); if (x >= 1) land(); else fly.way.forEach(([a, b], i) => { const m = flyers[i], Z = 2, k = (D - Z) / D / S0, u = a[2] + (b[2] - a[2]) * e; m.position.copy(at(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + (i ? 24 : -24) * Math.sin(x * 3.1416), Z)); m.scale.setScalar(u * k); m.visible = true; }); }
   if (wig) { const d = t - wig.t; if (d > 0.65) drawPot(lastCard); else for (const w of wig.all) w.p.put(w.x, w.y, w.turn + 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8), 1 + 0.14 * Math.sin(Math.min(1, d / 0.4) * 3.14)); }
   if (aim) dotP.put(...spot(...aim), 0, val(aimed, t));
@@ -443,6 +446,7 @@ function poseWay(t) { if (!way || fly) return; if (way.n < 0 && !way.calm && t >
   if (t >= way.end) return endWay(); const n = way.calm ? 0 : Math.min(way.list.length, Math.floor((t - way.t) / way.step)); if (n !== way.n) { way.n = n; drawPot(lastCard); drawCard(); } }
 export const wayNow = () => way && { ids: way.list.map((w) => w.id), stems: way.list.map((w) => w.c + w.i), n: way.n, lit: [...litOn('A').map((i) => 'A' + i), ...litOn('B').map((i) => 'B' + i)] };
 const onScreen = (x, y, z = 0) => toScreen(V(x, y, z).multiplyScalar(plant.scale.x).add(plant.position));
+export const soilPoint = () => onScreen(0, 0.3, 0); // the middle of the bud in the soil
 export const goalPoint = (k) => { const g = goals.find((x) => x.k === k); return g && onScreen(g.x, g.y); }, stemPoint = (id, t = 0.5) => { const l = limbs.get(id); return l && onScreen(...curve(l, t).toArray()); };
 export function pick(sx, sy) { // what of the plant a tap means: a tipped nest, a stem that ends in one, or an empty drop
   let best = null, d = 1e9; const see = (p, r, o) => { const e = Math.hypot(p[0] - sx, p[1] - sy); if (e < r && e < d) { d = e; best = o; } }, on = new Set(goals.filter((g) => g.t === 'nest' && g.on).map((g) => g.k)), r = Math.max(24, 0.6 * plant.scale.x * S0 * K);
@@ -464,6 +468,7 @@ export const zoomed = () => val(zoom, now());
 const done = tw(0); // 1 once the replay is over: only then does Again come up
 export const setDone = (v, d = 0.35, wait = 0) => go(done, v, now() + wait, d);
 export const againUp = () => val(done, now()) > 0.95;
+const row = tw(0); export const setRow = (v, d) => { if (row.b !== v || !d) go(row, v, now(), d, true); }, rowUp = () => val(row, now()); // the play tile and the days: up once there is a stem
 const skip = tw(0), fold = tw(0); export const setSkip = (v, d = 0.3) => go(skip, v, now(), d);
 export const setFold = (v, d) => { if (fold.b !== v || !d) go(fold, v, now(), d, true); }; // the whole plant sinks into the soil in one move
 export const showLine = (v, d) => go(texts.line.fade, v, now(), d);
@@ -480,7 +485,7 @@ function pose(t) {
   const z = val(zoom, t), m = (a, b) => a + (b - a) * z, root = at(m(RX, F.wx), m(F.ry, F.wy), 0), p = m(F.pot, F.wpot);
   pot.position.copy(root); pot.position.y = -POT_H * F.pot + POT_H * p; pot.scale.setScalar(p); plant.position.copy(pot.position); plant.scale.setScalar(m(F.S, F.wS) / S0);
   gobo.position.x = val(light, t) * 6.5;
-  for (const k in tiles) { const q = tiles[k], s = val(q.sink, t), away = q.out === 'won' ? 1 - val(done, t) : q.out === 'skip' ? 1 - val(skip, t) : q.out ? Math.min(1, z * 2) : 0, d = q.out === 'won' || q.out === 'skip' ? [0, 130] : q.out || [0, 0]; q.m.visible = away < 0.99; q.m.position.copy(at(q.px + d[0] * away, q.py + d[1] * away, q.Z)); q.m.position.z += 0.04 - s * 0.16; if (k === 'card') { const e = t - (q.shake || -99); q.m.rotation.z = e < 0.65 ? 0.13 * Math.sin(e * 24) * Math.exp(-e * 4.5) : 0; } }
+  const down = 1 - val(row, t); for (const k in tiles) { const q = tiles[k], s = val(q.sink, t), low = k === 'play' || k.startsWith('day'), away = Math.max(low ? down : 0, q.out === 'won' ? 1 - val(done, t) : q.out === 'skip' ? 1 - val(skip, t) : q.out ? Math.min(1, z * 2) : 0), d = low || q.out === 'won' || q.out === 'skip' ? [0, 130] : q.out || [0, 0]; q.m.visible = away < 0.99; q.m.position.copy(at(q.px + d[0] * away, q.py + d[1] * away, q.Z)); q.m.position.z += 0.04 - s * 0.16; if (k === 'card') { const e = t - (q.shake || -99); q.m.rotation.z = e < 0.65 ? 0.13 * Math.sin(e * 24) * Math.exp(-e * 4.5) : 0; } }
   texts.count.m.material.opacity = 1 - Math.min(1, z * 2); texts.count.m.visible = z < 0.5; const sh = t - texts.count.shake; texts.count.m.position.x = texts.count.home.x + (sh < 0.4 ? Math.sin(sh * 48) * 0.12 * (1 - sh / 0.4) : 0);
   { const f = val(fold, t); for (const x of [stems, tufts, flowers]) { x.m.visible = f < 0.995; x.m.scale.set(1 - 0.6 * f, Math.max(0.01, 1 - f), 1); } } texts.line.m.material.opacity = val(texts.line.fade, t);
   poseWay(t); poseHand(t); poseGoals(t); }
@@ -511,7 +516,7 @@ function shift(d) { // everything that has a time moves on by the time away, so 
   for (const l of [seed0, ...limbs.values()]) { w(l.g); w(l.u); l.w = [l.w[0] + d, l.w[1], l.w[2] + d, l.w[3]]; if (l.way) l.way = [l.way[0] + d, l.way[1]]; l.tufts.forEach((f) => w(f.g)); }
   if (way) { way.t += d; way.end += d; uni.uWay.value = way.end; }
   for (const f of blooms.values()) w(f.g); for (const g of goals) { if (g.lift) w(g.lift); if (g.shake) g.shake += d; if (g.v) w(g.v); if (g.shine) w(g.shine); if (g.hitAt > 0) g.hitAt += d; }
-  [thick, zoom, light, bloom, done, skip, fold, aimed, ...cues].forEach(w); for (const o of [wig, ghost, fly]) if (o) w(o); for (const k in texts) { w(texts[k].fade); texts[k].shake += d; } for (const k in tiles) { w(tiles[k].sink); if (tiles[k].shake) tiles[k].shake += d; } until += d; write(); }
+  [thick, zoom, light, bloom, done, skip, fold, row, aimed, ...cues].forEach(w); nodAt += d; for (const o of [wig, ghost, fly]) if (o) w(o); for (const k in texts) { w(texts[k].fade); texts[k].shake += d; } for (const k in tiles) { w(tiles[k].sink); if (tiles[k].shake) tiles[k].shake += d; } until += d; write(); }
 const leave = () => { if (!away) away = now(); };
 function back() { if (lost || document.hidden) return; if (away) { const d = now() - away; away = 0; shift(d); lastT = 0; } poke(now() + 0.05); }
 document.addEventListener('visibilitychange', () => (document.hidden ? leave() : back()));
