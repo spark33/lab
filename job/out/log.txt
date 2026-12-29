@@ -1,0 +1,60 @@
+added 2 packages in 2s
+0.0s date 2027 1 4 9
+0.0s seed 7
+0.0s size 390 844
+0.0s open today
+4.8s still
+4.8s stroke 239,693 239,647 239,600
+23.1s stroke 239,693 192,678
+30.3s still
+37.8s shot m-win
+   {"name":"Mon 4 Jan","words":"3 stems, the fewest possible. A new one tomorrow.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Play the days@38,794 (50x52)","Again@147,794 (142x58)","The shelf@303,794 (142x58)"]}
+39.9s tap 306,52
+40.0s still
+42.7s wait 3000
+45.7s shot m-shelf
+   {"name":"The shelf","words":"","spoken":"Solved","buttons":["Reed, solved in 1 stem, the fewest@70,148 (125x110)","Bent Grass, solved in 2 stems, the fewest@195,148 (125x110)","Clover, solved in 2 stems, the fewest@320,148 (125x110)","Elder, solved in 3 stems, the fewest@70,263 (125x110)","Bamboo, solved in 3 stems, the fewest@195,263 (125x110)","Bramble, solved in 3 stems, the fewest@320,263 (125x110)","Larch, solved in 3 stems, the fewest@70,377 (125x110)","Horsetail, open@195,377 (125x110)","Spruce, not open yet@320,377 (125x110)","Hawthorn, not open yet@70,492 (125x110)","Yew, not open yet@195,492 (125x110)","Dogwood, not open yet@320,492 (125x110)","Thistle, not open yet@70,607 (125x110)","Rowan, not open yet@195,607 (125x110)","Seed Pod, not open yet@320,607 (125x110)","Today, Mon 4 Jan, solved in 3 stems, the fewest@195,755 (230x174)"]}
+46.9s date 2027 1 5 9
+46.9s open
+49.9s still
+49.9s wait 2000
+51.9s shot n-land
+   {"name":"The shelf","words":"","spoken":"","buttons":["Reed, solved in 1 stem, the fewest@70,148 (125x110)","Bent Grass, solved in 2 stems, the fewest@195,148 (125x110)","Clover, solved in 2 stems, the fewest@320,148 (125x110)","Elder, solved in 3 stems, the fewest@70,263 (125x110)","Bamboo, solved in 3 stems, the fewest@195,263 (125x110)","Bramble, solved in 3 stems, the fewest@320,263 (125x110)","Larch, solved in 3 stems, the fewest@70,377 (125x110)","Horsetail, open@195,377 (125x110)","Spruce, not open yet@320,377 (125x110)","Hawthorn, not open yet@70,492 (125x110)","Yew, not open yet@195,492 (125x110)","Dogwood, not open yet@320,492 (125x110)","Thistle, not open yet@70,607 (125x110)","Rowan, not open yet@195,607 (125x110)","Seed Pod, not open yet@320,607 (125x110)","Today, Tue 5 Jan, open@195,755 (230x174)"]}
+54.1s tap 195,755
+54.6s still
+57.4s shot n0
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+59.1s stroke 239,693 239,647
+65.6s stroke 239,647 192,625
+74.9s stroke 239,647 287,625
+84.9s still
+85.7s shot n1
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"1 of 2 drops, a nest is touched","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+87.3s tap 45,652
+88.9s wait 500
+89.4s stroke 239,693 239,647 239,600
+107.1s stroke 239,693 192,678
+115.4s still
+116.1s shot n2
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+117.8s tap 45,652
+117.9s wait 500
+118.4s stroke 239,693 192,678
+128.6s stroke 239,693 239,647
+137.9s stroke 239,647 287,625
+147.4s still
+148.1s shot n3
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+149.8s tap 45,481
+149.9s still
+152.4s shot n4hint
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest. This stem is in the way.","spoken":"This stem is in the way.","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+154.2s tap 45,481
+154.2s still
+155.9s shot n5hint
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest. A new stem in its place.","spoken":"A new stem in its place. 0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+158.0s tap 45,481
+158.1s still
+161.0s shot n6hint
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest. This stem is in the way.","spoken":"This stem is in the way.","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+exit 0
