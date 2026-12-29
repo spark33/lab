@@ -1,0 +1,9 @@
+PASS say2: 390 sling tapped "Sling. Knocks a group back up the road, each one 5 times at most, but not giants or moths. Triple damage to boulders."
+PASS say2: 390 hook tapped "Hook. Drags one at a time to its flag, each one 5 times at most, but not giants. Triple damage to moles."
+PASS say2: 390 lost, 1 dug "You held until wave 15. They dug through a ridge. Diggers stand still, so next time drag every flag onto them."
+PASS say2: 390 lost, 7 dug "You held until wave 15. They dug through 7 ridges. Diggers stand still, so next time drag every flag onto them."
+PASS say2: 320 sling tapped "Sling. Knocks a group back up the road, each one 5 times at most, but not giants or moths. Triple damage to boulders."
+FAIL say2: 320 hook tapped "Drag the red flag. What the tower kills in its ring piles up at the flag."
+PASS say2: 320 lost, 1 dug "You held until wave 15. They dug through a ridge. Diggers stand still, so next time drag every flag onto them."
+PASS say2: 320 lost, 7 dug "You held until wave 15. They dug through 7 ridges. Diggers stand still, so next time drag every flag onto them."
+part say2 exit 1
