@@ -1,0 +1,25 @@
+added 2 packages in 2s
+ok 07: the player had 0 turns
+ok 07 January: why, where, then one step or the player's turn, every time
+ok 07: at most three rows (2), never over the plant or the button (0), at 360x640
+ok 07: one press more rings an open goal, paints nothing and doesn't count: A stem still hits this nest.
+ok 07: the last move by hand wins after 3 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   07 This stem leads to the nest. | Tap this stem away. | The last one is yours.
+  rows 08 3 The nest comes later. The next stem starts here.
+ok 08: the player had 2 turns
+ok 08 January: why, where, then one step or the player's turn, every time
+ok 08: at most three rows (3), never over the plant or the button (0), at 360x640
+ok 08: one press more rings an open goal, paints nothing and doesn't count: This drop is still empty.
+ok 08: the last move by hand wins after 15 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   08 This stem leads to the nest. | Tap this stem away. | A new stem in its place. | Your turn: tap the pale stem. | This drop is still empty. | It takes another first stem. | The next stem starts here. | Your turn: try a stem yourself. | Painted. A nest tips for now. | This way leads to the nest. | The nest comes later. The next stem starts here. | One stem is missing. | The last one is yours.
+ok 09: the player had 1 turns
+ok 09 January: why, where, then one step or the player's turn, every time
+ok 09: at most three rows (2), never over the plant or the button (0), at 360x640
+ok 09: one press more rings an open goal, paints nothing and doesn't count: This drop is still empty.
+ok 09: the last move by hand wins after 11 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   09 Buds copy your twig. Aim for day 3. | The next stem starts here. | The next stem is painted. | Your turn: try a stem yourself. | This drop is still empty. | Day 1 gets this far. A stem is missing. | Day 3 gets this far. No days left. | One stem is missing. | The last one is yours.
+ok no console errors
+exit 0
