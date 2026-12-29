@@ -1,0 +1,9 @@
+PASS win: 390: a win says what to beat ["0 of them are part of the hill now. 4 windows still lit. Can you hold all ten?","0 of them are part of the hill now. 7 windows still lit. Your most yet: it was 4.","0 of them are part of the hill now. 5 windows still lit. Your best is 7.","0 of them are part of the hill now. 10 windows still lit. Not one window lost for good."]
+PASS win: 390: picks before the end, none on the win screen [[true,"Wave 15 of 15","ready"],[false,"Wave 15 of 15","won"]]
+PASS win: 390: after Keep going the top says wave 16 [[true,"Wave 16","cards"],[true,"Wave 16","ready"]]
+PASS win: 390: none on the loss screen
+PASS win: 320: a win says what to beat ["0 of them are part of the hill now. 4 windows still lit. Can you hold all ten?","0 of them are part of the hill now. 7 windows still lit. Your most yet: it was 4.","0 of them are part of the hill now. 5 windows still lit. Your best is 7.","0 of them are part of the hill now. 10 windows still lit. Not one window lost for good."]
+PASS win: 320: picks before the end, none on the win screen [[true,"Wave 15 of 15","ready"],[false,"Wave 15 of 15","won"]]
+PASS win: 320: after Keep going the top says wave 16 [[true,"Wave 16","cards"],[true,"Wave 16","ready"]]
+PASS win: 320: none on the loss screen
+part win exit 0
