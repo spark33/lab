@@ -351,6 +351,17 @@ function risks(s, high) {
   if (!hit && lay.length > 1 && falls(lay)) { let set = lay; for (const q of lay) { const less = set.filter(p => p !== q); if (less.length && falls(less)) set = less; } add(set.find(q => s.heft[q.c] < RIDGE) || set[0], set); }
   return out;
 }
+/* creatures that fly are coming and the flags as they stand will let most by: how many, and the tower whose flag would help most. null when enough shots reach their line.
+   share = how much of their health the towers can take off while they are in the rings: time in the ring, pace, whole hits per creature. Under .6 about nine waves in ten let three or more in, from .6 on about one in fifty (work/round-moth-warning.md). Puts every flag back */
+function fliers(s) {
+  const L = waveDef(s.wave + 1).filter(g => KINDS[g[0]].fly), n = L.reduce((a, g) => a + g[1], 0); if (n < 4) return null;
+  const kind = L[0][0], K = KINDS[kind], hp = hpAt(kind, s.wave + 1), dx = 5 - s.mothX, dy = 15.2, len = Math.hypot(dx, dy);
+  const share = t => { const B = TOWERS[t.type]; if (!B.dmg) return 0; const r = radiusOf(t), off = Math.abs((t.mx - s.mothX) * dy - (t.my + .6) * dx) / len; if (off >= r) return 0; const P = power(t), hits = Math.ceil(hp / (B.dmg * P.dmg * (T.high[level(s, t.c)] || 1) * preyOf({ kind }, t.type)) - 1e-6);
+    return ((n - 1) * L[0][3] * T.gap + 2 * Math.sqrt(r * r - off * off) / (K.v * T.pace)) * t.beat * (buried(s, t) ? T.bury : 1) / (B.cd * P.cd) / hits / n; };
+  const now = s.towers.map(share); if (now.reduce((a, b) => a + b, 0) >= .6) return null;
+  let b = null, bv = .05; s.towers.forEach((t, i) => { if (!TOWERS[t.type].dmg) return; const was = [t.mx, t.my]; for (let y = 1; y < 14; y++) { [t.mx, t.my] = clampMark(s, t, s.mothX + dx * (y + .6) / dy, y); const v = share(t) - now[i]; if (v > bv) { bv = v; b = t; } } [t.mx, t.my] = was; });
+  return b && { kind, n, id: b.id, type: b.type };
+}
 /* why lamps went out this wave, from what was counted while it ran. Only plain facts, the most useful first; null when none of them holds.
    log: in = lamps lost by kind, cold = to creatures nothing had hurt, shell = to hurt ones with shell left, dug = ridges dug through, tw = [shots, shots while buried] per tower, room = a ridge was free when it began */
 function cause(s) {
@@ -374,6 +385,6 @@ function endWave(s) {
 }
 function keepGoing(s) { if (s.phase !== 'won') return false; s.phase = 'cards'; deal(s); return true; }
 
-root.WTF = { BIT, W, H, N, DT, GATE, DOOR, RIDGE, CAP, T, TOWERS, KINDS, PREY, UPS, LAND, WAVES, waveDef, hpAt, platesOf, X, Y, at, cellOf, level, create, field, refresh, road, roadOf, digCost, reachOf, radiusOf, buried, clampMark, defaultMark, moveMark, canStand, canUp, canUse, use, ups, power, choose, start, step, quiet, last, cause, risks, keepGoing, drop };
+root.WTF = { BIT, W, H, N, DT, GATE, DOOR, RIDGE, CAP, T, TOWERS, KINDS, PREY, UPS, LAND, WAVES, waveDef, hpAt, platesOf, X, Y, at, cellOf, level, create, field, refresh, road, roadOf, digCost, reachOf, radiusOf, buried, clampMark, defaultMark, moveMark, canStand, canUp, canUse, use, ups, power, choose, start, step, quiet, last, cause, risks, fliers, keepGoing, drop };
 if (typeof module !== 'undefined') module.exports = root.WTF;
 })(typeof window !== 'undefined' ? window : globalThis);

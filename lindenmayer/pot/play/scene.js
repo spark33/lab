@@ -248,7 +248,13 @@ function inset(side) { const d = document.createElement('div'); d.style.cssText 
 function measure() {
   const w = innerWidth, h = innerHeight; K = w / h > 0.75 ? h / 800 : Math.min(w / 390, h / 690); dw = w / K; dh = h / K; ox = (dw - 390) / 2;
   const it = inset('top') / K, ib = inset('bottom') / K, small = Math.min(1, Math.max(0, (dh - it - ib - 690) / 150));
-  F.shelf = dh - ib - 118 - 9 * small; F.pot = 0.92 + 0.08 * small; F.tiles = dh - ib - 50; F.top = it + (small < 0.5 ? -12 : 0);
+  F.ib = ib; F.top = it + (small < 0.5 ? -12 : 0);
+  // The front of the counter has two rows: play and the days below, Undo, Clear, Hint and the count above. A low, wide window has one row: there the upper one stands left of play.
+  F.bw = K < 0.6 ? 80 : 66; F.cs = K < 0.6 ? Math.min(26, 14 / K) : 22; const cw = F.cs * 6.2, end = 38 - Math.max(23, 22 / K) - 14, pitch = Math.max(74, 44 / K + 4), x1st = end - cw - 10 - F.bw / 2; F.one = K < 0.6 || (ox > 60 && x1st - 2 * pitch - F.bw / 2 - 8 > -ox);
+  F.bt = F.one ? Math.min(58, Math.max(44, 38 / K)) : Math.max(40, 38 / K); F.dt = F.one ? 46 : 42 + 4 * small; F.pot = F.one ? 0.92 + 0.08 * small : 0.87 + 0.075 * small; F.tiles = dh - ib - (F.one ? 50 : 11 + 6 * small + F.dt / 2);
+  F.upper = F.one ? F.tiles : F.tiles - Math.max(48 + 2 * small, (Math.max(44 / K, F.dt + 6) + Math.max(44 / K, F.bt + 6)) / 2 + 0.5); F.end = F.one ? F.tiles : F.tiles - 9;
+  F.bx = F.one ? { hint: x1st - 2 * pitch, undo: x1st - pitch, clear: x1st } : { undo: 15 + F.bw / 2, clear: 15 + F.bw / 2 + pitch, hint: 15 + F.bw / 2 + 2 * pitch }; F.cr = F.one ? end : 371; // cr: where the count ends
+  F.shelf = F.one ? dh - ib - 118 - 9 * small : F.upper - F.bt / 2 - 4 - 4 * small - (CAM + POT_H * F.pot) * (D / (D - FRONT) - 1) * S0; // the last part: how far below the pot's foot the counter's front edge shows
   F.ry = F.shelf - POT_H * F.pot * S0; F.cx = ((dw / 2 - ox) - RX) / S0;
   const pts = []; for (const k of ['drops', 'stones', 'nests', 'blooms']) for (const p of level[k] || []) pts.push([...toXY(...p), k === 'drops' ? 1.48 : 0.6]);
   const g = E.grow(level, level.solution); for (const s of g.segs) pts.push([...toXY(...E.stemEnd([s.q, s.r, s.dir])), 0.7]);
@@ -256,12 +262,12 @@ function measure() {
   F.ls = small < 0.5 ? 18 : 19; F.lh = F.ls + 2; F.line = F.top + (small < 0.5 ? 74 : 81); { const z = level.name.length > 7 ? 42 : F.ls < 19 ? 47 : 53; pen2.font = `${z}px Paint`; F.line = Math.max(F.line, F.top + 26 + (F.ls < 19 ? 47 : 54) + pen2.measureText(level.name).actualBoundingBoxDescent + 5 - 21 + F.ls * 0.8); // a g or a p keeps its tail clear of the words
     const x = 20 + pen2.measureText(level.name).width + 11, y = F.top + 26 + (F.ls < 19 ? 47 : 54) - 8, n = words.nth || ''; let q = F.ls + 1; pen2.font = `${q}px Paint`; while (q > 13 && x + pen2.measureText(n).width > 288) pen2.font = `${--q}px Paint`;
     F.nth = n ? [x, y, q, [x - 2, y - q * 0.85, x + pen2.measureText(n).width + 2, y + 3]] : null; } // which level of how many: small, beside the name, a little above its foot so that a drop's pin passes under it
-  F.card = F.shelf - 252; F.gap = words.hint ? Math.max(54, 45 / K) : 54; F.bw = words.hint ? Math.max(66, 44 / K) : 66; F.bt = words.hint ? Math.max(44, 38 / K) : 44; F.hint = F.shelf - 160 - F.gap - F.bt / 2; // gap: from Undo to Clear; with a Hint above them the three keep a finger's width on a small window
+  F.card = F.shelf - 130; // the second twig's tile: on the wall beside the pot, below its rim, so no plant grows over it
   // The root stands where the level has the most room: a plant that leans right moves the pot left, as far as the tiles let it. A wide window gives the wall beside the phone's column as well.
-  const half = POT_R * S0 * F.pot, lo = Math.min(RX, 79 + 8 + half), hi = Math.max(RX, 390 - 6 - half), xl = 14 - ox, xr = 378 + ox, ty = words.hint ? F.hint : F.card, th = words.hint ? F.bt / 2 + 2 : 42, tile = [[words.hint ? 45 - F.bw / 2 : 11, ty - th, words.hint ? 46 + F.bw / 2 : 79, ty + th]];
-  const under = (rx, S) => meet(tile, blocks([rx, F.ry, S])) || pts.some(([x, y]) => rx + (x + 0.55) * S > 8 && rx + (x - 0.55) * S < (words.hint ? 49 + F.bw / 2 : 82) && F.ry - (y - 0.55) * S > ty - th - 2);
+  const half = POT_R * S0 * F.pot, lo = Math.min(RX, (words.two ? 79 + 8 : 6) + half), hi = Math.max(RX, 390 - 6 - half), xl = 14 - ox, xr = 378 + ox, tile = [[11, F.card - 42, 79, F.card + 42]];
+  const under = (rx, S) => meet(tile, blocks([rx, F.ry, S])) || pts.some(([x, y]) => rx + (x + 0.55) * S > 8 && rx + (x - 0.55) * S < 82 && F.ry - (y - 0.55) * S > F.card - 44);
   const sizeAt = (rx) => { let S = Math.min(48, (F.ry - head) / top, (rx - xl) / (-x0 + 0.6), (xr - rx) / (x1 + 0.6)), lw; // the words keep clear of the goals, and nothing of the level lies under the second twig's tile
-    for (let i = 0; i < 5; i++) { [S, lw] = room4(words.play, S, (k) => [rx, F.ry, k]); if (!(words.two || words.hint) || !under(rx, S)) break; while (S > 16 && under(rx, S)) S *= 0.98; } return [S, lw, rx]; };
+    for (let i = 0; i < 5; i++) { [S, lw] = room4(words.play, S, (k) => [rx, F.ry, k]); if (!words.two || !under(rx, S)) break; while (S > 16 && under(rx, S)) S *= 0.98; } return [S, lw, rx]; };
   const mid = Math.max(lo, Math.min(hi, (xl * (x1 + 0.6) + xr * (-x0 + 0.6)) / (x1 - x0 + 1.2))), home = sizeAt(RX), tries = [mid, (mid + RX) / 2, lo, hi].filter((x) => Math.abs(x - RX) > 1).map(sizeAt), most = Math.max(...tries.map((t) => t[0]), 0);
   [F.S, F.lw, F.rx] = most > home[0] * 1.03 ? tries.find((t) => t[0] > most * 0.995) : home; F.was = home[0]; // a move for less than 3% is not worth it
   F.wpot = F.pot * 0.52; F.wy = F.shelf - POT_H * F.wpot * S0; winView(); }
@@ -283,8 +289,8 @@ function rowsOf(parts, w) { // each part starts a row; a part that doesn't fit b
 const blocks = ([x0, y0, S]) => ['drops', 'nests', 'stones', 'blooms'].flatMap((k) => (level[k] || []).map((p) => { const [x, y] = toXY(...p), w = (k === 'drops' ? 0.36 : 0.58) * S + 6, up = k === 'drops' ? 1.48 * S + 9 : 0.5 * S; return [x0 + x * S - w, y0 - y * S - up, x0 + x * S + w, y0 - y * S + 0.5 * S]; }));
 const rowBoxes = (rows) => rows.map((r, i) => [23, F.line + 21 + i * F.lh - F.ls * 0.8, 23 + long(r), F.line + 21 + i * F.lh + F.ls * 0.3]).concat(F.nth ? [F.nth[3]] : []); // the words under the name, and the small count beside it
 const meet = (a, b) => a.some((p) => b.some((q) => p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1]));
-function room4(sets, S, view) { for (let i = 0; i <= 14; i++) { const k = S * (1 - i * 0.02), b = blocks(view(k)); for (const w of [300, 262, 228, 200, 172, 146]) if (!sets.some((p) => meet(rowBoxes(rowsOf(p, w)), b))) return [k, w]; } return [S * 0.86, 200]; }
-let shown = []; export const lineClash = (won) => meet(words.two && !won ? [...rowBoxes(shown), [11, F.card - 42, 79, F.card + 42]] : words.hint && !won ? [...rowBoxes(shown), [45 - F.bw / 2, F.hint - F.bt / 2, 45 + F.bw / 2, F.hint + F.bt / 2]] : rowBoxes(shown), blocks(won ? [F.wx, F.wy, F.wS] : [F.rx, F.ry, F.S]));
+function room4(sets, S, view) { for (let i = 0; i <= 28; i++) { const k = S * (1 - i * 0.01), b = blocks(view(k)); for (const w of [300, 262, 228, 200, 172, 146]) if (!sets.some((p) => meet(rowBoxes(rowsOf(p, w)), b))) return [k, w]; } return [S * 0.86, 200]; }
+let shown = []; export const lineClash = (won) => meet(words.two && !won ? [...rowBoxes(shown), [11, F.card - 42, 79, F.card + 42]] : rowBoxes(shown), blocks(won ? [F.wx, F.wy, F.wS] : [F.rx, F.ry, F.S]));
 
 // ---------- room ----------
 const texts = {}, tiles = {}; let gobBase = 0, shelf;
@@ -317,13 +323,12 @@ function buildRoom() {
     const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2; box(a.x - B / 2, cy, B, 60); box(b.x + B / 2, cy, B, 60); box(cx, a.y + B / 2, 60, B);
     for (let x = 188 - 4 * 178; x < r - 40; x += 178) if (x > l + 40 && (side || x === 188)) box(at(x, 0, WALL).x, cy, 0.26, b.x - a.x + 40); }
   const t = F.top;
-  decal('name', 14, t + 26, 316, 84).draw((g) => { const y = F.ls < 19 ? 47 : 54; g.font = `${level.name.length > 7 ? 42 : F.ls < 19 ? 47 : 53}px Paint`; g.fillText(level.name, 6, y); if (F.nth) { g.font = `${F.nth[2]}px Paint`; g.fillText(words.nth, F.nth[0] - 14, F.nth[1] - t - 26); } }); /* which level of how many, small, on the name's line */ decal('line', 14, F.line, 330, 150); decal('count', 8, F.shelf - 152 - F.gap, 96, 54); decal('sound', 332, t + 34, 40, 36); decal('shelf', 292, t + 34, 32, 36, WALL + 0.016).draw(shelfSign);
-  const { bw, bt } = F, bz = words.hint ? Math.max(22, 15 / K) : 22; // on the pot of the day, on a window that is not high, the three are larger
-  tile('undo', 45, F.shelf - 65 - F.gap, bw, bt, WHITE, say('Undo', bz), WALL + 0.1, [-110, 0]); tile('clear', 45, F.shelf - 65, bw, bt, WHITE, say('Clear', bz), WALL + 0.1, [-110, 0]); if (words.hint) tile('hint', 45, F.hint, bw, bt, WHITE, say('Hint', bz), WALL + 0.1, [-110, 0]);
-  tile('play', 38, F.tiles, 46, 46, WHITE, tri, FRONT, null);
-  const n = level.days, st = Math.min(58, 252 / n); for (let d = 0; d <= n; d++) tile('day' + d, 348 - (n - d) * st, F.tiles, Math.min(46, st - 5), 46, WHITE, say(String(d), 25), FRONT, [0, 130]);
+  decal('name', 14, t + 26, 316, 84).draw((g) => { const y = F.ls < 19 ? 47 : 54; g.font = `${level.name.length > 7 ? 42 : F.ls < 19 ? 47 : 53}px Paint`; g.fillText(level.name, 6, y); if (F.nth) { g.font = `${F.nth[2]}px Paint`; g.fillText(words.nth, F.nth[0] - 14, F.nth[1] - t - 26); } }); /* which level of how many, small, on the name's line */ decal('line', 14, F.line, 330, 150); { const w = F.cs * 6.6, h = F.cs * 1.6; decal('count', F.cr - w + 2, F.upper - h / 2, w, h, FRONT + 0.012); } decal('sound', 332, t + 34, 40, 36); decal('shelf', 292, t + 34, 32, 36, WALL + 0.016).draw(shelfSign);
+  const bz = Math.min(31, Math.max(22, 15 / K)); for (const [id, word] of [['undo', 'Undo'], ['clear', 'Clear'], ...(words.hint ? [['hint', 'Hint']] : [])]) tile(id, F.bx[id], F.upper, F.bw, F.bt, WHITE, say(word, bz), FRONT, [0, 130]);
+  tile('play', 38, F.tiles, 46, F.dt, WHITE, tri, FRONT, null);
+  const n = level.days, st = Math.min(58, 252 / n); for (let d = 0; d <= n; d++) tile('day' + d, 348 - (n - d) * st, F.tiles, Math.min(46, st - 5), F.dt, WHITE, say(String(d), 25), FRONT, [0, 130]);
   if (words.two) { tile('card', 45, F.card, 68, 84, WHITE, () => {}, WALL + 0.1, [-110, 0]); tiles.card.f.material.color.set('#fff'); drawCard(); if (words.two === 'fixed') for (const x of [-1, 1]) for (const y of [-1, 1]) { const k = (D - WALL) / D / S0, p = mesh(tiles.card.m, new T.SphereGeometry(3.1 * k, 14, 10), std('#c8902f', { metalness: 0.7, roughness: 0.3 })); p.scale.z = 0.7; p.position.set(x * 27.5 * k, y * 35.5 * k, 0.16); } }
-  tile('again', words.next ? 147 : 299, F.tiles, words.next ? 138 : 146, 52, WHITE, say('Again', 27), FRONT, 'won'); if (words.next) { tile('next', 303, F.tiles, 138, 52, PINK, say(words.next === true ? 'Next' : words.next, 27), FRONT, 'won'); tiles.next.f.material.color.set('#fff'); } tile('skip', 299, F.tiles, 146, 52, WHITE, say('Skip', 27), FRONT, 'skip'); }
+  tile('again', words.next ? 147 : 299, F.end, words.next ? 138 : 146, 52, WHITE, say('Again', 27), FRONT, 'won'); if (words.next) { tile('next', 303, F.end, 138, 52, PINK, say(words.next === true ? 'Next' : words.next, 27), FRONT, 'won'); tiles.next.f.material.color.set('#fff'); } tile('skip', 299, F.end, 146, 52, WHITE, say('Skip', 27), FRONT, 'skip'); }
 
 // ---------- pot ----------
 let prof = [], potCanvas, potBase, potMap, wet, wetP, wetN;
@@ -404,18 +409,25 @@ export function drawPot(card, hide = []) { // the one canvas of the pot, redrawn
   drawTwig(g, u, P, card, hand, hide);
   potMap.needsUpdate = true; poke(now() + 0.03); }
 function goldRim(g) { const p = []; for (let i = 0; i <= 40; i++) p.push([i / 40 * TW, toTex(0, 0)[1] + Math.sin(i * 0.9) * 2]); rnd(12); brush(g, p, POT_H * 0.078 * PX, '#efb21e', ['#a86400', '#fff4b8']); } // solved with the fewest stems
-// What a hint points at, on the pot: a stem or a bud that turns pale and back three times and then stays pale until the drawing changes, or a pale bud where one belongs. 'jolt': a painted stem that stays shakes.
-let flash1 = null; const OLD = '#0a1236', PALE = '#b4c0e6', pale = () => flash1 && flash1.n % 2 === 0, atFlash = (kind, x) => flash1 && flash1.kind === kind && String(flash1.at) === String(x);
-export function flash(kind, at, calm) { if (!kind) { if (!flash1) return; flash1 = null; if (!fly) drawPot(lastCard); return; } flash1 = { kind, at, t: now(), n: calm ? 6 : 0 }; if (!wig) drawPot(lastCard); poke(flash1.t + (kind === 'jolt' ? 0.5 : calm ? 0.03 : 1.6)); }
-export const flashing = () => flash1 && { kind: flash1.kind, at: String(flash1.at) };
+// What a hint points at, on the pot: a stem or a bud that turns pale and back three times and then stays pale until the drawing changes, or a pale bud where one belongs. 'joint': a brush ring where the next stem starts; 'drop', 'bloom': the same ring on the wall. 'jolt': a painted stem that stays shakes. also: more of these at the same time, [[kind, at]].
+let flash1 = null, halo = null; const OLD = '#0a1236', PALE = '#b4c0e6', pale = () => flash1 && flash1.n % 2 === 0, atFlash = (kind, x) => flash1 && flash1.all.some(([k, a]) => k === kind && String(a) === String(x)), LIT = '#2f8cff';
+export function flash(kind, at, calm, also = []) { if (!kind) { if (!flash1) return; flash1 = null; circle(); if (!fly) drawPot(lastCard); return; } flash1 = { kind, at, all: [[kind, at], ...also], t: now(), n: calm ? 6 : 0 }; circle(); if (!wig) drawPot(lastCard); poke(flash1.t + (kind === 'jolt' ? 0.5 : calm ? 0.03 : 1.6)); }
+const loop = (g, x, y, r, wd) => { const p = []; for (let i = 0; i <= 30; i++) { const a = -2.2 + i / 30 * 6.7, k = r * (0.96 + 0.09 * i / 30); p.push([x + Math.cos(a) * k, y + Math.sin(a) * k]); } rnd(5); brush(g, p, wd, LIT, ['#1c62d6', '#9cc8ff']); }; // one round stroke whose end passes its start
+function circle() { // the ring around a drop or a bloom ring; it goes with the goals when they are built again or lent away
+  const m = flash1 && flash1.all.find(([k]) => k === 'drop' || k === 'bloom'), g = m && goals.find((x) => x.t === m[0] && x.k === String(m[1])); if (halo && halo.parent !== kit.goals) halo = null;
+  if (!g || !kit.goals) { if (halo) halo.visible = false; return; }
+  if (!halo) { halo = mesh(kit.goals, new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: sheet(256, 256, (c) => loop(c, 128, 128, 96, 13)), transparent: true, depthTest: false, depthWrite: false, toneMapped: false }), false, false); halo.renderOrder = 9; }
+  halo.position.set(g.x, g.y, 0); halo.scale.setScalar(big); halo.visible = pale(); }
+export const flashing = () => flash1 && { kind: flash1.kind, at: String(flash1.at), all: flash1.all.map(([k, a]) => k + ' ' + a), ring: !!halo && halo.visible };
 function poseFlash(t) { if (!flash1 || fly) return; const d = t - flash1.t; if (flash1.kind === 'jolt') { if (d > 0.42) flash1 = null; return drawPot(lastCard); }
-  const n = flash1.n === 6 ? 6 : Math.min(6, Math.floor(d / 0.25)); if (n !== flash1.n) { flash1.n = n; drawPot(lastCard); } }
+  const n = flash1.n === 6 ? 6 : Math.min(6, Math.floor(d / 0.25)); if (n !== flash1.n) { flash1.n = n; circle(); drawPot(lastCard); } }
 function drawTwig(g, u, P, card, who, hide = [], fat = 1, turn = 0) { const lit = litOn(who || 'A'); // who: the colour of the bud this twig belongs to, '' where there is only one
   const n = E.nodes(card), bu = u * fat, ln = fat > 1 ? 0.05 : 0.03;
   for (const [si, s] of card.stems.entries()) { const on = lit.includes(si), old = (level.given || []).some((v) => String(v) === String(s)), out = pale() && atFlash('stem', s), jolt = atFlash('jolt', s) ? Math.sin((now() - flash1.t) * 46) * u * 0.07 * Math.max(0, 1 - (now() - flash1.t) / 0.42) : 0, [x, y] = P(s[0], s[1]).map((v, i) => (i ? v : v + jolt)), [ex, ey] = P(...E.stemEnd(s)).map((v, i) => (i ? v : v + jolt)), pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12, b = Math.sin(t * 3.14) * 0.05; pts.push([x + (ex - x) * t - (ey - y) * b, y + (ey - y) * t + (ex - x) * b]); } rnd(hash(...s)); brush(g, pts, bu * (0.24 - 0.02 * toXY(s[0], s[1])[1]) * (on ? 1.45 : 1), on ? '#2f8cff' : out ? PALE : old ? OLD : COBALT, out ? ['#93a4d8', '#dfe5f7'] : undefined); if (old && fat === 1) { const [px, py] = pts[6]; g.fillStyle = '#d9a23a'; g.strokeStyle = '#6b4310'; g.lineWidth = u * 0.022; g.beginPath(); g.arc(px, py, u * 0.062, 0, 7); g.fill(); g.stroke(); } } // a brass pin holds it, as on the tile of a fixed twig
   const [rx, ry] = P(0, 0); g.fillStyle = COBALT; g.beginPath(); g.ellipse(rx, ry, bu * 0.19, bu * 0.13, 0, 0, 7); g.fill();
   if (!hide.includes('0,0')) { if (!card.stems.length) budShape(g, bu, rx, ry - u * 0.06, 0, who === 'B', ln); else if (who) budShape(g, bu * 0.8, rx, ry - u * 0.04, 0, who === 'B', ln); }
-  for (const k in n) if (k !== '0,0' && !hide.includes(k)) { const [x, y] = P(...unkey(k)); if (card.buds[k]) { g.globalAlpha = pale() && atFlash('off', k) ? 0.35 : 1; budShape(g, bu, x, y, n[k] + turn * 3 / Math.PI, card.buds[k] === 'B', ln); g.globalAlpha = 1; } else { g.fillStyle = '#f2f1ea'; g.strokeStyle = COBALT; g.lineWidth = bu * 0.055; g.beginPath(); g.arc(x, y, bu * 0.11, 0, 7); g.fill(); g.stroke(); if (pale() && atFlash('on', k)) { g.globalAlpha = 0.45; budShape(g, bu, x, y, n[k], false, ln); g.globalAlpha = 1; } } } }
+  for (const k in n) if (k !== '0,0' && !hide.includes(k)) { const [x, y] = P(...unkey(k)); if (card.buds[k]) { g.globalAlpha = pale() && atFlash('off', k) ? 0.35 : 1; budShape(g, bu, x, y, n[k] + turn * 3 / Math.PI, card.buds[k] === 'B', ln); g.globalAlpha = 1; } else { g.fillStyle = '#f2f1ea'; g.strokeStyle = COBALT; g.lineWidth = bu * 0.055; g.beginPath(); g.arc(x, y, bu * 0.11, 0, 7); g.fill(); g.stroke(); if (pale() && atFlash('on', k)) { g.globalAlpha = 0.45; budShape(g, bu, x, y, n[k], false, ln); g.globalAlpha = 1; } } }
+  if (pale() && fat === 1) for (const [k, a] of flash1.all) if (k === 'joint') loop(g, ...P(...a), u * 0.4, u * 0.1); }
 // the second twig, on its tile
 const BARE = { stems: [], buds: {} }, MID = 1.6, WIDE = 5; // a flying twig's picture: 5 steps square around the point 1.6 steps above its start
 function fit(card) { const p = Object.keys(E.nodes(card)).map((k) => toXY(...unkey(k))), xs = p.map((a) => a[0]), ys = p.map((a) => a[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), free = words.two === 'free'; // a tile that can be swapped keeps its foot for the two arrows
@@ -489,11 +501,12 @@ export const nests = () => goals.filter((g) => g.t === 'nest').map((g) => ({ k: 
 // ---------- why: the way from the soil to a nest, or the one painted stem a stem of the plant copies ----------
 let way = null; // { list: [{ id: the plant's stem, c: whose twig, i: which stem of it }], t, step, end, n: how far the light is }
 const litOn = (c) => { if (!way || way.n < 0) return []; const all = way.calm || way.n >= way.list.length; return way.list.filter((w, j) => w.c === c && (all || j === way.n)).map((w) => w.i); };
-export function showWay(list, calm) {
-  endWay(); const t = now(), step = calm ? 0 : Math.min(0.35, 1.25 / list.length); way = { list, calm, t, step, n: -1, end: t + (calm ? 2 : Math.max(2, list.length * step + 0.8)) };
-  list.forEach((w, j) => { const l = limbs.get(w.id); if (l) l.way = calm ? [t - 9, 1] : [t + j * step, step]; }); uni.uWay.value = way.end; write(); poke(way.end + 0.05); }
+export function showWay(list, calm, hold) { // hold: for a hint the light stays, standing still, until something changes
+  endWay(); const t = now(), step = calm ? 0 : Math.min(0.35, 1.25 / list.length); way = { list, calm, t, step, n: -1, hold, end: t + (hold ? 1e5 : calm ? 2 : Math.max(2, list.length * step + 0.8)) };
+  list.forEach((w, j) => { const l = limbs.get(w.id); if (l) l.way = calm ? [t - 9, 1] : [t + j * step, step]; }); uni.uWay.value = way.end; write(); poke(wayPoke()); }
+const wayPoke = () => (way.hold ? way.t + way.list.length * way.step + 0.4 : way.end + 0.05); // no longer drawn than it moves
 export function endWay() { if (!way) return; way = null; for (const l of limbs.values()) l.way = null; write(); if (!fly) { drawPot(lastCard); drawCard(); } poke(now() + 0.03); }
-function poseWay(t) { if (!way || fly) return; if (way.n < 0 && !way.calm && t > way.t) { const d = t - way.t; way.t = t; way.end += d; uni.uWay.value = way.end; for (const l of limbs.values()) if (l.way) l.way[0] += d; write(); poke(way.end + 0.05); } // the light starts with the first picture, however late that comes
+function poseWay(t) { if (!way || fly) return; if (way.n < 0 && !way.calm && t > way.t) { const d = t - way.t; way.t = t; way.end += d; uni.uWay.value = way.end; for (const l of limbs.values()) if (l.way) l.way[0] += d; write(); poke(wayPoke()); } // the light starts with the first picture, however late that comes
   if (t >= way.end) return endWay(); const n = way.calm ? 0 : Math.min(way.list.length, Math.floor((t - way.t) / way.step)); if (n !== way.n) { way.n = n; drawPot(lastCard); drawCard(); } }
 export const wayNow = () => way && { ids: way.list.map((w) => w.id), stems: way.list.map((w) => w.c + w.i), n: way.n, lit: [...litOn('A').map((i) => 'A' + i), ...litOn('B').map((i) => 'B' + i)] };
 const onScreen = (x, y, z = 0) => toScreen(V(x, y, z).multiplyScalar(plant.scale.x).add(plant.position));
@@ -527,7 +540,8 @@ export const showLine = (v, d) => go(texts.line.fade, v, now(), d);
 export const press = (id, v) => tiles[id] && go(tiles[id].sink, v, now(), v ? 0.05 : 0.16);
 export const mark = (id, lit, dim) => { const t = tiles[id]; if (!t) return; t.lit = lit; t.dim = dim; t.m.material.color.set(lit ? PINK : WHITE); t.f.material.color.set(lit ? '#fff' : dim ? '#8b98c4' : COBALT); poke(now() + 0.03); };
 export const setLine = (parts, won, hot) => { shown = rowsOf(parts, won ? F.wlw : F.lw); texts.line.draw((g) => shown.forEach((s, i) => { let x = 9; g.font = `${F.ls}px Paint`; for (const w of s.split(/(nests?)/)) { g.fillStyle = hot && /^nests?$/.test(w) ? '#c4134f' : COBALT; g.fillText(w, x, 21 + i * F.lh); x += long(w); } })); };
-export const setCount = (n, of) => texts.count.draw((g) => { ink(`${n} of ${of}`, 22, 6, 23)(g); ink(of === 1 ? 'stem' : 'stems', 19, 6, 44)(g); });
+export const rowsFor = (parts) => rowsOf(parts, F.lw).length;
+export const setCount = (n, of) => texts.count.draw((g, w, h) => { g.fillStyle = WHITE; g.textAlign = 'right'; ink(`${n} of ${of} ${of === 1 ? 'stem' : 'stems'}`, F.cs, w - 2, h / 2 + F.cs * 0.34)(g); g.textAlign = 'left'; }); // white: cobalt can't be read on the blue
 export const shakeCount = () => { texts.count.shake = now(); poke(now() + 0.45); };
 export const setSound = (on) => texts.sound.draw((g) => { g.beginPath(); g.moveTo(5, 14); g.lineTo(11, 14); g.lineTo(19, 7); g.lineTo(18, 29); g.lineTo(11, 22); g.lineTo(5, 22); g.closePath(); g.fill(); g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); if (on) { g.arc(18, 18, 8, -0.8, 0.8); g.moveTo(18 + 14 * Math.cos(-0.8), 18 + 14 * Math.sin(-0.8)); g.arc(18, 18, 14, -0.8, 0.8); } else { g.moveTo(25, 13); g.lineTo(35, 23); g.moveTo(35, 13); g.lineTo(25, 23); } g.stroke(); });
 export function rects() { const o = {}, r = (x, y, w, h) => ({ x: (x - w / 2 + ox) * K, y: (y - h / 2) * K, w: w * K, h: h * K }); const m = 44 / K; for (const k in tiles) { const t = tiles[k]; o[k] = r(t.px, t.py, Math.max(m, t.w + 4), Math.max(m, t.h + 6)); } o.sound = r(352, F.top + 52, Math.max(m, 48), Math.max(m, 48)); { const w = Math.max(m, 44); o.shelf = r(328 - w / 2, F.top + 52, w, Math.max(m, 48)); } return o; }
@@ -544,7 +558,7 @@ function pose(t) {
 
 // ---------- frames, only while something moves ----------
 let until = 0, raf = 0, lastT = 0, stepQ = 0, bad = 0, good = 0, fN = 0; const lock = opts.has('q'), LADDER = [[2, 40, 1], [1.5, 40, 1], [1, 40, 1], [1, 24, 1], [1, 14, 1], [1, 14, 3]];
-export const fitNow = () => ({ win: { S: F.wS, top: F.wtop * K, foot: (F.line + 21 + (shown.length - 1) * F.lh + F.ls * 0.3) * K, pot: F.wy * K }, S: F.S, was: F.was, rx: F.rx, lw: F.lw, K, ox, potLeft: (F.rx - POT_R * S0 * F.pot + ox) * K, potRight: (F.rx + POT_R * S0 * F.pot + ox) * K });
+export const fitNow = () => ({ pot: F.pot, one: F.one, edge: (F.shelf + (CAM + POT_H * F.pot) * (D / (D - FRONT) - 1) * S0) * K, foot0: F.shelf * K, count: [(F.cr - F.cs * 6.2 + ox) * K, (F.upper - F.cs / 2) * K, (F.cr + ox) * K, (F.upper + F.cs / 2) * K], drawn: { w: F.bw * K, h: F.bt * K, day: F.dt * K }, rows: shown.length, foot: F.line + 21 + (shown.length - 1) * F.lh + F.ls * 0.3, win: { S: F.wS, top: F.wtop * K, foot: (F.line + 21 + (shown.length - 1) * F.lh + F.ls * 0.3) * K, pot: F.wy * K }, S: F.S, was: F.was, rx: F.rx, lw: F.lw, K, ox, potLeft: (F.rx - POT_R * S0 * F.pot + ox) * K, potRight: (F.rx + POT_R * S0 * F.pot + ox) * K });
 export const stats = { frames: [], scripts: [], calls: 0, tris: 0, draws: 0, first: 0, get step() { return stepQ; }, textures: () => ({ pot: [TW, TH], wall: [1024, 1024], bump: [512, 512], shadow: sun.shadow.mapSize.toArray(), count: R.info.memory.textures }), get px() { return R.getPixelRatio(); } };
 function quality() { const [p, n] = LADDER[stepQ]; R.setPixelRatio(Math.min(p, devicePixelRatio || 1)); lod(n / NEEDLES); size(); }
 let away = 0, lost = false; // away: when the page went to the back or the graphics card was lost
@@ -577,9 +591,9 @@ canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = 
 canvas.addEventListener('webglcontextrestored', () => { lost = false; sun.shadow.map = null; reflect(); size(); back(); });
 export function refit() { // only the height changed a little (a phone's address bar): move things, build nothing
   if (!level || innerWidth !== seen[0] || Math.abs(innerHeight - seen[1]) > 170) return false; if (innerHeight === seen[2]) return true;
-  const a = F.shelf, b = F.tiles, l = F.line, tp = F.top; measure(); view(); seen[2] = innerHeight;
-  for (const k in tiles) tiles[k].py += tiles[k].Z === FRONT ? F.tiles - b : F.shelf - a;
-  for (const k in texts) { const t = texts[k]; t.box[1] += k === 'count' ? F.shelf - a : k === 'line' ? F.line - l : F.top - tp; t.home.copy(at(...t.box)); t.m.position.copy(t.home); }
+  const l = F.line, tp = F.top; measure(); view(); seen[2] = innerHeight;
+  for (const k in tiles) tiles[k].py = k === 'card' ? F.card : k in F.bx ? F.upper : tiles[k].out === 'won' || tiles[k].out === 'skip' ? F.end : F.tiles;
+  for (const k in texts) { const t = texts[k]; if (k === 'count') t.box[1] = F.upper; else t.box[1] += k === 'line' ? F.line - l : F.top - tp; t.home.copy(at(...t.box)); t.m.position.copy(t.home); }
   shelf.position.set(F.cx, -POT_H * F.pot - 4, shelf.position.z); size(); poke(now() + 0.05); return true; }
 let seen = [0, 0, 0]; // window width and height at the last build, height at the last refit
 function fresh(lv) { way = null; level = lv; limbs = new Map(); blooms = new Map(); goals = []; puffing = []; thick = tw(1); other = null; cardWig = null; flash1 = null; unghost(); if (fly) land(); species(lv.species || lv.id); keepOff = [...(lv.drops || []).map((p) => [...toXY(...p), 0.45, 0.44]), ...(lv.nests || []).map((p) => [...toXY(...p), 0.05, 0.62]), ...(lv.blooms || []).map((p) => [...toXY(...p), 0, 0.5])].map(([x, y, h, far]) => [x, y + h, far]); }
@@ -587,7 +601,7 @@ export function build(lv, say) { // everything that depends on the level or the 
   const same = level === lv && !kit.lent; kit.lent = false; words = say; if (same) level = lv; else fresh(lv);
   seen = [innerWidth, innerHeight, innerHeight]; measure(); const drop = (g, keep = []) => [...g.children].forEach((c) => { if (!keep.includes(c)) { g.remove(c); c.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && o.material.map !== wallMap) o.material.map.dispose(); o.material.dispose(); } }); } });
   drop(room); drop(gobo); drop(plant, [stems.m, tufts.m, flowers.m, crumbs]); for (const k in tiles) if (!same) delete tiles[k];
-  view(); big = bigger(); if (!pot.children.length) buildPot(); buildRoom(); buildGoals(); kit.goals = new T.Group(); kit.goals.add(...plant.children.filter((c) => ![stems.m, tufts.m, flowers.m, crumbs].includes(c))); plant.add(kit.goals); quality(); poke(now() + 0.05); }
+  view(); big = bigger(); if (!pot.children.length) buildPot(); buildRoom(); buildGoals(); kit.goals = new T.Group(); kit.goals.add(...plant.children.filter((c) => ![stems.m, tufts.m, flowers.m, crumbs].includes(c))); plant.add(kit.goals); circle(); quality(); poke(now() + 0.05); }
 function view() { // the camera and the sun's shadow fit the window
   const X0 = (-ox - RX) / S0, X1 = X0 + dw / S0, Y1 = F.ry / S0, Y0 = Y1 - dh / S0, near = 10; cam.position.set(F.cx, CAM, D);
   cam.projectionMatrix.makePerspective((X0 - F.cx) * near / D, (X1 - F.cx) * near / D, (Y1 - CAM) * near / D, (Y0 - CAM) * near / D, near, 80); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); cam.updateMatrixWorld();

@@ -43,7 +43,7 @@
     { id: 'thistle', name: 'Thistle', days: 4, budget: 5, par: 4, text: 'Any joint can hold a white bud.',
       drops: [[-4, 3], [4, -1]], stones: [], nests: [[-3, 7], [3, 4]], blooms: [[-1, 8], [1, 7]], locked: { B: spread },
       solution: { A: { stems: [[0, 0, 0], [0, 1, 0], [0, 1, 5], [0, 1, 1]], buds: { '0,2': 'A', '-1,2': 'B', '1,1': 'B' } }, B: spread } },
-    { id: 'rowan', name: 'Rowan', days: 4, budget: 6, par: 5, text: 'Now both twigs are yours.',
+    { id: 'rowan', name: 'Rowan', days: 4, budget: 6, par: 5, text: 'Both twigs are yours.',
       drops: [[0, 8]], stones: [], nests: [[-1, 2], [1, 1]], blooms: [[-4, 3], [4, -1], [-5, 5], [5, 0]],
       solution: { A: { stems: [[0, 0, 0], [0, 1, 0]], buds: { '0,1': 'B', '0,2': 'A' } }, B: { stems: [[0, 0, 0], [0, 1, 5], [0, 1, 1]], buds: { '-1,2': 'B', '1,1': 'B' } } } },
     { id: 'lantern', name: 'Seed Pod', days: 4, budget: 6, par: 5,

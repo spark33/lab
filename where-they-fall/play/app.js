@@ -64,17 +64,27 @@ const urlSeed = (/seed=(\d+)/.exec(location.hash) || [])[1];
 /* ---- words ---- */
 const say = (t, hold) => { const n = performance.now(); if (!hold && n < sayLock) return; sayLock = hold ? n + hold : 0; if ($('say').textContent !== t) $('say').textContent = t; };
 /* what will go wrong if the wave is sent as things stand, worked out again whenever the land or a flag moves */
-let risks = [], riskKey = '';
+let risks = [], sky = null, riskKey = '';
 const mine = t => 'your ' + NAME[t].toLowerCase();
+/* many that fly and too few shots on their line: said after a tower about to be lost, before anything milder */
+const skyLine = () => !sky || risks.length && risks[0].k !== 'idle' ? '' : 'Too few shots reach the ' + nOf(sky.kind, sky.n) + '. Drag ' + (s.towers.filter(t => t.type === sky.type).length > 1 ? 'a ' : 'your ') + NAME[sky.type].toLowerCase() + '\u2019s flag to their pale line.';
 function riskLine() {
   const r = risks[0]; if (!r) return ''; if (r.k === 'dig') return 'They will dig out ' + mine(r.type) + '. The other ways are shut or too long.';
   if (r.k === 'seal') return (r.n > 1 ? 'A ridge at each of these flags' : 'One more ridge at this flag') + ' and they dig out ' + mine(r.lostType) + '. Move ' + (r.n > 1 ? 'one of them.' : 'the flag.');
   return 'Nothing will pass through the ring of ' + mine(r.type) + '. Drag its flag to the road.';
 }
-/* a buried flag's nearest open bit of road in reach: clear of the other flags, and not where its next ridge would cost a tower */
-function openRoad(t, deep) {
-  let b = null, bv = 1e9; for (const c of G.roadOf(s)) { if (c === G.GATE || c === G.DOOR || s.rock[c] || s.heft[c] >= G.RIDGE) continue; const x = G.X(c), y = G.Y(c), q = G.clampMark(s, t, x, y); if (q[0] !== x || q[1] !== y) continue; if (!deep) return q;
-    const m = s.towers.reduce((m, o) => o === t || o.type === 'drum' ? m : Math.min(m, Math.hypot(o.mx - x, o.my - y)), 9), was = [t.mx, t.my]; t.mx = x; t.my = y; const bad = G.risks(s).some(r => r.k === 'seal'); [t.mx, t.my] = was; const v = Math.hypot(x - t.mx, y - t.my) + (m < 2 ? (2 - m) * 3 : 0) + (bad ? 8 : 0); if (v < bv) { bv = v; b = q; } }
+/* during a wave, how much of the crowd is still to walk over each cell, and how soon: 1 for each creature due within six seconds, less the later it comes. Those still outside the gate count only when asked */
+function dueSoon(gate) {
+  const due = new Array(G.N).fill(0); if (s.phase !== 'wave') return due;
+  const go = (kind, n, x, y, e) => { const K = G.KINDS[kind], f = K.under ? s.fu : s.f, v = K.v * G.T.pace; if (K.fly) return; for (let i = 0; n >= 0 && i < G.N; i++, n = f.next[n]) { e += Math.hypot(G.X(n) - x, G.Y(n) - y) / v; if (!K.under && s.heft[n] >= G.RIDGE) e += G.T.digBase / ((K.dig || 1) * v); if (e > .5) due[n] += Math.min(1, 6 / e); x = G.X(n); y = G.Y(n); } };
+  if (gate) for (const q of s.queue) go(q.kind, G.GATE, 5, -1, Math.max(0, q.t - s.t)); else for (const o of s.cr) if (!o.dead) go(o.kind, o.n >= 0 ? o.n : o.c >= 0 ? (G.KINDS[o.kind].under ? s.fu : s.f).next[o.c] : o.n === -2 ? -1 : G.cellOf(o.x, o.y), o.x, o.y, 0);
+  return due;
+}
+/* where a buried or left-behind flag should go: open road in reach, never a cell another flag has while there is any other. In a wave, where the crowd is about to walk; else the nearest. Clear of the other flags, and not where its next ridge would cost a tower */
+function openRoad(t, dues) {
+  const can = []; for (const c of G.roadOf(s)) { if (c === G.GATE || c === G.DOOR || s.rock[c] || s.heft[c] >= G.RIDGE) continue; const x = G.X(c), y = G.Y(c), q = G.clampMark(s, t, x, y); if (q[0] !== x || q[1] !== y) continue; if (!dues) return q; can.push(c); }
+  if (!dues) return null; const near = c => s.towers.reduce((m, o) => o === t || o.type === 'drum' ? m : Math.min(m, Math.hypot(o.mx - G.X(c), o.my - G.Y(c))), 9), free = can.filter(c => near(c) > 0), list = free.length ? free : can, due = dues.find(d => list.some(c => d[c])), top = due ? Math.max(...list.map(c => due[c])) : 0;
+  let b = null, bv = 1e9; for (const c of list) { const x = G.X(c), y = G.Y(c), m = near(c), was = [t.mx, t.my]; t.mx = x; t.my = y; const bad = G.risks(s).some(r => r.k === 'seal'); [t.mx, t.my] = was; const v = Math.hypot(x - t.mx, y - t.my) + (m < 2 ? (2 - m) * 3 : 0) + (bad ? 8 : 0) + (top ? 12 * (1 - due[c] / top) : 0); if (v < bv) { bv = v; b = [x, y]; } }
   return b;
 }
 /* a flag the road has left: its ring touched the way they walk, the flag was not moved, and now no way in this wave passes through it. One put off the road on purpose never counts */
@@ -87,7 +97,7 @@ function strand() { for (const t of s.towers) { if (t.type === 'drum') continue;
 const stuck = () => s.towers.filter(t => (G.buried(s, t) || lost.has(t.id)) && openRoad(t));
 /* where one press would put each buried flag: tried in turn, then put back. The field draws these and the button uses them */
 function plan() {
-  const out = []; for (const t of stuck()) { const q = openRoad(t, 1); if (q) { out.push({ t, x: q[0], y: q[1], was: [t.mx, t.my], lost: lost.has(t.id) }); t.mx = q[0]; t.my = q[1]; } }
+  const out = [], dues = [dueSoon(), dueSoon(1)], /* the flag with the fewest places to go picks first, so no other takes its only one */ room = t => G.roadOf(s).filter(c => { const m = G.clampMark(s, t, G.X(c), G.Y(c)); return c !== G.GATE && c !== G.DOOR && !s.rock[c] && s.heft[c] < G.RIDGE && m[0] === G.X(c) && m[1] === G.Y(c); }).length; for (const t of stuck().map(t => [room(t), t]).sort((a, b) => a[0] - b[0]).map(a => a[1])) { const q = openRoad(t, dues); if (q) { out.push({ t, x: q[0], y: q[1], was: [t.mx, t.my], lost: lost.has(t.id) }); t.mx = q[0]; t.my = q[1]; } }
   for (const o of out) [o.t.mx, o.t.my] = o.was; return out;
 }
 let offer = [];
@@ -95,15 +105,15 @@ let offer = [];
 const left = () => offer.filter(o => o.lost).length, leftLine = () => { const n = left(); return !n ? '' : n > 1 ? 'The road moved. ' + n + ' flags still aim at the old one.' : 'The road moved. Your ' + NAME[offer.find(o => o.lost).t.type].toLowerCase() + '\u2019s flag still aims at the old one.'; };
 const freeWord = () => left() ? (offer.length > 1 ? 'Move ' + offer.length + ' flags' : 'Move flag') + (s.phase === 'wave' ? ' to the new road' : '') : offer.length > 1 ? 'Unbury ' + offer.length + ' flags' : 'Unbury flag', point = () => s.wave === 1 && offer.length && !saw.freed ? 'The road moved and your flag is buried. Press \u201c' + freeWord() + '\u201d.' : '';
 function recheck() {
-  const on = mode === 'play' && (s.phase === 'ready' || s.phase === 'wave'), key = on ? [s.id, s.ver, s.phase, s.wave, s.mothX, armed, s.hand.length, !!V.reach, s.towers.map(t => [t.c, t.mx, t.my])].join('|') : mode + s.phase; if (key === riskKey) return; riskKey = key; const old = riskLine();
-  risks = on && s.phase === 'ready' ? G.risks(s) : []; const told = point() + leftLine(); if (on) strand(); offer = V.offer = on && armed < 0 && !(s.phase === 'ready' && owed() >= 0) ? plan() : []; $('free').hidden = !offer.length; if (offer.length) $('free').textContent = freeWord(); if (point() + leftLine() !== told) { const n = sayLock - performance.now(); if (n > 0 && !point()) later(n + 50); else hint(); }
-  V.risks = risks; if (riskLine() !== old && s.phase === 'ready' && performance.now() >= sayLock) hint();
+  const on = mode === 'play' && (s.phase === 'ready' || s.phase === 'wave'), key = on ? [s.id, s.ver, s.phase, s.wave, s.mothX, armed, s.hand.length, !!V.reach, s.phase === 'wave' && offer.length ? Math.floor(s.t / 2) : '', /* the crowd walks on, so the pale flags are worked out again */ s.towers.map(t => [t.c, t.mx, t.my])].join('|') : mode + s.phase; if (key === riskKey) return; riskKey = key; const old = riskLine() + skyLine();
+  risks = on && s.phase === 'ready' ? G.risks(s) : []; sky = on && s.phase === 'ready' ? G.fliers(s) : null; const told = point() + leftLine(); if (on) strand(); offer = V.offer = on && armed < 0 && !(s.phase === 'ready' && owed() >= 0) ? plan() : []; $('free').hidden = !offer.length; if (offer.length) $('free').textContent = freeWord(); if (point() + leftLine() !== told) { const n = sayLock - performance.now(); if (n > 0 && !point()) later(n + 50); else hint(); }
+  V.risks = skyLine() ? risks.concat({ k: 'sky', id: sky.id }) : risks; if (riskLine() + skyLine() !== old && s.phase === 'ready' && performance.now() >= sayLock) hint();
 }
 function hint() {
   if (mode !== 'play') return say('', 1); sayLock = 0; if (s.phase === 'cards') return say('');
   if (armed >= 0) { const it = s.hand[armed]; const t = PUT[it.kind] ? PUT[it.kind](NAME[it.type].toLowerCase()) : PUT[it.type](); return say(it.kind === 'tower' && !V.sites.length ? 'No free ridge yet. Keep it until bodies make one.' : V.reach ? (it.type === 'drum' ? 'Towers inside the circle would shoot faster.' : 'Its flag can go anywhere in the dashed circle.') + (V.reach.mouse ? ' Click to build here.' : ' Tap again to build here.') : t); }
   if (paused) return say('Paused. You can still move the flags.');
-  if (s.phase === 'ready') { if (point() && (!risks.length || risks[0].k === 'idle')) return say(point()); if (leftLine() && (!risks.length || risks[0].k === 'idle')) return say(leftLine()); if (risks.length) return say(riskLine()); if (s.wave === 0) return say(dragged ? 'Four bodies fill the marks and make a ridge. It blocks the road, and a tower can stand on it.' : 'Drag the red flag. What the tower kills in its ring piles up at the flag.');
+  if (s.phase === 'ready') { if (skyLine()) return say(skyLine()); if (point() && (!risks.length || risks[0].k === 'idle')) return say(point()); if (leftLine() && (!risks.length || risks[0].k === 'idle')) return say(leftLine()); if (risks.length) return say(riskLine()); if (s.wave === 0) return say(dragged ? 'Four bodies fill the marks and make a ridge. It blocks the road, and a tower can stand on it.' : 'Drag the red flag. What the tower kills in its ring piles up at the flag.');
     const digs = G.roadOf(s).filter(c => s.heft[c] >= G.RIDGE && !s.rock[c]), meet = G.waveDef(s.wave + 1).map(g => g[0]).find(k => MEET[k] && !saw[k]);
     if (digs.length && !saw.warned) return say('No way round is left, so they will dig at the picks.');
     if (meet) return say(MEET[meet]); if (G.platesOf('pebble', s.wave + 1) > G.platesOf('pebble', s.wave)) return say('Their shells are thicker now, so they take a longer walk to crack off. Look where the blue starts.');
@@ -193,7 +203,7 @@ function again() { S.wake(); S.tap(); store.set({ runs: 1, run: null }); fresh(u
 $('go').onclick = () => { S.wake(); S.tap(); if (mode === 'title') return begin(); if (s.phase !== 'ready' || performance.now() - builtAt < 600) return; if (V.reach) { if (performance.now() - aimedAt > 350) build(V.reach.c); return; } const w = owed(); if (w >= 0) { if (armed !== w) arm(w); V.nudge = V.time; aimedAt = performance.now(); $('go').style.minWidth = $('go').offsetWidth + 'px'; /* so a second tap in the same place can't land on the button beside it */ look(bestSite(), mousey); return; } send(); };
 $('skip').onclick = () => { if (mode !== 'play' || s.phase !== 'ready' || performance.now() - Math.max(builtAt, pickedAt) < 600) return; S.wake(); S.tap(); send(); };
 function send() { if (armed >= 0) arm(-1); G.waveDef(s.wave + 1).forEach(g => { if (MEET[g[0]]) saw[g[0]] = 1; }); if (G.roadOf(s).some(c => s.heft[c] >= G.RIDGE && !s.rock[c])) saw.warned = 1; store.set({ saw }); if (G.start(s)) { V.ghost = null; drain(); dock(); } }
-$('free').onclick = () => { S.wake(); S.tap(); const to = plan(), dug = to.some(o => G.buried(s, o.t)); for (const o of to) G.moveMark(s, o.t.id, o.x, o.y); if (dug && !saw.freed) { saw.freed = 1; store.set({ saw }); hint(); } dragged = true; save(); };
+$('free').onclick = () => { S.wake(); S.tap(); const to = offer.slice(), dug = to.some(o => G.buried(s, o.t)); for (const o of to) G.moveMark(s, o.t.id, o.x, o.y); if (dug && !saw.freed) { saw.freed = 1; store.set({ saw }); hint(); } dragged = true; save(); };
 $('alt').onclick = () => { S.wake(); S.tap(); begin(store.get().run); };
 $('pause').onclick = () => { S.tap(); paused = !paused; dock(); }; $('speed').onclick = () => { S.tap(); if (performance.now() - calmed < 500) return; /* that press only ended the hurry */ speed = speed === 1 ? 2 : 1; top(); }; $('mute').onclick = () => { S.wake(); S.mute(!S.muted); store.set({ mute: S.muted }); top(); };
 const setDay = now => { const w = s.wave, f = s.phase === 'wave' ? .55 : s.phase === 'ready' || s.phase === 'cards' ? 1 : .8; let p = w ? (w - 1 + f) / 14.6 : 0; if (w > 15) p = .25 + ((w - 16 + f) % 14) / 14 * .75; if (s.phase === 'won') p = 1.2; V.dayGoal = p; if (now) V.jump = 1; };

@@ -24,16 +24,7 @@ function plantOn(d) { // the plant as it stands on day d
   const g = E.grow(level, cards), stone = new Set((level.stones || []).map((s) => key(...s))), have = new Set(g.segs.map((s) => key(s.q, s.r) + '|' + s.dir));
   const waits = {}; for (const day of g.history.slice(0, d)) for (const b of day) { const k = key(b.q, b.r); if (cards[b.c] && cards[b.c].stems.length && !(k in waits)) waits[k] = b.c; } // whose bud sat on a node before it split
   return { waits, open: d >= level.days, segs: g.segs.filter((s) => s.day <= d), buds: g.history[Math.min(d, g.history.length - 1)], days: level.days, blocked: g.blocked.filter((b) => b.day <= d && !have.has(key(b.q, b.r) + '|' + b.dir)).map((b) => (stone.has(key(...E.stemEnd([b.q, b.r, b.dir]))) ? b : Object.assign({ soil: true }, b))) }; } // stopped by a stone, or by the soil
-// every stem of the plant, with the twig's stem that made it and the stem it grew from: the same walk as Engine.grow
-function family() {
-  const stone = new Set((level.stones || []).map((s) => key(...s))), all = new Map(); let buds = [{ q: 0, r: 0, h: 0, c: level.seed || 'A', up: null }];
-  for (let day = 1; day <= level.days; day++) { const next = new Map();
-    for (const b of buds) { const card = cards[b.c]; if (!card || !card.stems.length) { next.set(key(b.q, b.r) + b.h + b.c, b); continue; } const alive = { '0,0': b.up };
-      card.stems.forEach((s, i) => { const from = key(s[0], s[1]); if (!(from in alive)) return; const [oq, or] = E.rot(s[0], s[1], b.h), dir = (s[2] + b.h) % 6, q = b.q + oq, r = b.r + or, e = E.stemEnd([q, r, dir]), k = key(...e); if (stone.has(k) || E.underground(...e)) return;
-        const id = key(q, r) + '|' + dir, back = all.get(k + '|' + (dir + 3) % 6), local = key(...E.stemEnd(s)); if (!back && !all.has(id)) all.set(id, { id, k, day, c: b.c, i, up: alive[from] });
-        alive[local] = back ? back.up : all.get(id); if (card.buds[local]) next.set(k + dir + card.buds[local], { q: e[0], r: e[1], h: dir, c: card.buds[local], up: alive[local] }); }); }
-    buds = [...next.values()]; if (all.size > 6000) break; }
-  return all; }
+const family = () => Hint.family(level, cards); // every stem of the plant, with the twig's stem that made it and the stem it grew from
 function tapPlant(p) { // only shows, never edits: a tipped nest, or the stem in it, lights the way from the soil; any other stem lights the painted stem it copies; an empty drop shakes its head
   if (state !== 'play') return false; const hit = S.pick(...p); if (!hit) return false; if (hit.t === 'drop') { if (!calm.matches) S.shakeDrop(hit.k); return !calm.matches; }
   const all = family(), list = [], one = hit.t === 'stem' && !hit.nest; for (let s = hit.id ? all.get(hit.id) : [...all.values()].find((x) => x.k === hit.k); s; s = one ? null : s.up) list.unshift(s);
@@ -42,18 +33,20 @@ const grow = (plant, mode, t0, step) => { const end = S.setPlant(plant, mode, t0
 const show = (d, mode, t0, step) => grow(plantOn(d), calm.matches ? 'now' : mode, t0, step);
 const bare = () => grow(Object.assign({ days: level.days }, NONE), calm.matches ? 'now' : 'live');
 const two = () => !!cards.B, spare = () => (tab === 'A' ? 'B' : 'A'); // the twig on the tile
-function paint() { S.kit.gold = !!goals && goals.ok && used() <= level.par; S.setHand(two() ? tab : ''); S.drawPot(cards[tab]); if (two()) S.drawCard(cards[spare()]); }
+function paint() { S.kit.gold = !!goals && goals.ok && used() <= level.par && !hinted(); S.setHand(two() ? tab : ''); S.drawPot(cards[tab]); if (two()) S.drawCard(cards[spare()]); }
 
 // the words under the name: what the level asks for, then its own line
-const FIRST = () => ['Paint a stem on the pot.', (level.drops || []).length ? 'Fill the drops.' : goalText()[0]], result = (n, gold = golden()) => [n <= level.par ? `${n} stem${n === 1 ? '' : 's'}, the fewest possible.` : `Solved with ${n} stems. It can be done in ${level.par}.`].concat(level.date ? 'A new one tomorrow.' : gold && n <= level.par ? 'The pot gets a gold rim.' : []);
+const FIRST = () => ['Paint a stem on the pot.', (level.drops || []).length ? 'Fill the drops.' : goalText()[0]], result = (n, gold = golden(), h = hinted()) => [h ? `Solved with ${h === 1 ? 'a hint' : 'hints'}.` : n <= level.par ? `${n} stem${n === 1 ? '' : 's'}, the fewest possible.` : `Solved with ${n} stems. It can be done in ${level.par}.`].concat(level.date ? (level.last || level.past ? [] : 'A new one tomorrow.') : gold && n <= level.par ? 'The pot gets a gold rim.' : []);
+const earned = () => { const w = kept().won; return !!w && !hinted() && Object.values(w).reduce((n, c) => n + c.stems.length, 0) <= level.par; }; // won before in the fewest stems without a hint: that stays, whatever is tried afterwards
+const hinted = () => (level.date && ((save.days || {})[level.date] || {}).hints) || 0; // presses on Hint, counted for the whole day: Clear and Again don't take them away
 const golden = () => !level.date && (save.gold || []).includes(level.id); // the first three levels won with the fewest stems say what the gold rim is
-const WHY = 'Tap the nest to see why.', teaches = () => level.id === 'arches', UNUSED = 'No white bud uses this twig yet.';
+const WHY = 'Tap the nest to see why.', teaches = () => level.id === 'arches', UNUSED = 'No white bud uses this twig yet.', SOIL = 'It grew into the soil.';
 // both twigs are the player's, the white one has stems, and no bud of the pink one is white: nothing the player paints on it can show
 const unused = () => two() && !locked('A') && !locked('B') && cards.B.stems.length > 0 && !Object.values(cards.A.buds).includes('B');
 function goalText(why, say) { const has = (k) => (level[k] || []).length, own = say || (level.id === 'reed' ? '' : level.text); // Reed's own line only repeats the goal
   return [[has('drops') && 'Fill every drop.', has('blooms') && 'End a bud on every ring.', has('nests') && `Spare the nest${has('nests') > 1 ? 's' : ''}.`].filter(Boolean).join(' '), own, why && WHY].filter(Boolean); }
 function drawText() {
-  const n = used(), won = state === 'won', rows = won ? result(n) : !n && !save.painted && !note ? FIRST() : goalText(teaches() && S.nests().some((g) => g.on), note || (unused() && UNUSED));
+  const n = used(), won = state === 'won'; let rows = won ? result(n) : !n && !save.painted && !note ? FIRST() : goalText(teaches() && S.nests().some((g) => g.on), note || (unused() && UNUSED)); if (note && rows.length > 1 && S.rowsFor(rows) > 2) rows = [note]; // where the goals alone take two rows, a hint stands by itself
   S.setLine(rows, won, S.nests().some((g) => g.on)); $('goal').textContent = rows.join(' ');
   S.setCount(n, level.budget); }
 function drawTiles() {
@@ -93,6 +86,7 @@ function settle(before) {
   if (before && flat(before) !== flat(cards)) past.push(before); if (past.length > 200) past.shift();
   { const mine = Object.fromEntries(Object.keys(cards).filter((c) => !locked(c)).map((c) => [c, cards[c]])); if (level.date) kept().cards = mine; else save.cards[level.id] = mine; } store(); drawTiles();
   $('live').textContent = goals.ok ? 'Solved' : `${(level.drops || []).length - goals.missedDrops.length} of ${(level.drops || []).length} drops` + (goals.hitNests.length ? ', a nest is touched' : '') + (unused() ? '. ' + UNUSED : '');
+  if (!goals.ok && level.id === 'arch' && !save.soil && plantOn(level.days).blocked.some((b) => b.soil)) { save.soil = 1; store(); note = SOIL; drawText(); $('live').textContent += '. ' + SOIL; } // said once, on Bent Grass, where it happens first
   if (!goals.ok && tab === 'B') pinkBuds();
   if (goals.ok) win(); }
 
@@ -125,13 +119,20 @@ function swap() { // the tile with the second twig
 const nameCard = () => { if (btn.card) btn.card.setAttribute('aria-label', `${tab === 'A' ? 'White' : 'Pink'} twig` + (locked(spare()) ? ', fixed' : ', put it on the pot')); };
 
 // ---------- the hint, only on the pot of the day ----------
-let asks = 0, note = ''; // hints given at this same drawing; the line that says what the last one did
-const SAY = { light: 'This stem is in the way.', gone: 'That stem is gone.', swap: 'A new stem in its place.', swap2: 'New stems in its place.', stem: 'The next stem is painted.', on: 'A bud belongs on this joint.', off: 'This bud is one too many.', put: 'The joint has a bud now.', took: 'That bud is gone.', stays: 'This stem stays.' };
+let asks = 0, note = ''; // hints given at this same drawing (1 why, 2 where, 3 the step itself); the line that says what the last one did
+const SAY = { nest: 'This stem leads to the nest.', way: 'This way leads to the nest.', drop: 'Nothing reaches this drop yet.', ring: 'No bud ends on this ring yet.', out: 'Try it without this stem.', joint: 'The next stem starts here.', off: 'Look at this bud.', on: 'A bud belongs here.', last: 'The last one is yours.',
+  stem: 'The next stem is painted.', swap: 'A new stem in its place.', swap2: 'New stems in its place.', gone: 'That stem is gone.', put: 'The joint has a bud now.', took: 'That bud is gone.', stays: 'This stem stays.' };
+const MANY = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'], room = (w, c) => (!c ? `${MANY[w]} stems are gone.` : w > 2 ? `${MANY[w]} stems went for ${c > 1 ? 'these' : 'this one'}.` : `Two stems made room for ${c > 1 ? 'these' : 'this one'}.`), tips = (w, c = 1) => `${w > 1 ? MANY[w] + ' went' : c ? 'Painted' : 'Done'}. A nest tips for now.`;
+function told(s) { const w = (s.went || []).length, c = s.kind === 'stem' ? 1 : (s.came || []).length; if (s.tips.length) return tips(w, c); // a step that makes something worse says so
+  return s.kind === 'stem' ? SAY.stem : s.kind === 'bud' ? (s.to ? SAY.put : SAY.took) : w > 1 ? room(w, c) : c > 1 ? SAY.swap2 : c ? SAY.swap : SAY.gone; }
+const notes = () => [...Object.values(SAY), room(2, 1), room(3, 1), ...((level.nests || []).length ? [tips(1), tips(2), tips(3)] : [])]; // every line a hint can say, so the words always have their place
 function hint() {
-  if (state !== 'play') return; const s = Hint.next(level, cards, asks); if (!s || s.kind === 'done') return; kept().hints = (kept().hints || 0) + 1; let say;
-  if (s.cards) { const b = snapshot(); for (const c in s.cards) if (!locked(c)) cards[c] = copy(s.cards[c]); edited(); say = s.kind === 'swap' ? (!s.came.length ? 'gone' : s.came.length > 1 ? 'swap2' : 'swap') : s.kind === 'stem' ? 'stem' : s.to ? 'put' : 'took'; note = SAY[say]; drawText(); settle(b); if (state === 'play') $('live').textContent = `${note} ${$('live').textContent}`; return; }
-  asks++; store(); S.endWay(); S.unghost(); if (s.kind === 'light') { say = 'light'; S.flash('stem', s.stem, calm.matches); } else { say = s.to ? 'on' : 'off'; if (!s.to && !calm.matches) S.wiggle(s.at); S.flash(say, s.at, calm.matches || !s.to); }
-  note = SAY[say]; drawText(); $('live').textContent = note; }
+  if (state !== 'play') return; const s = Hint.next(level, cards, asks), c = calm.matches; if (!s || s.kind === 'done') return; if (asks < 3 && !earned()) kept().hints = hinted() + 1; // the last one said again doesn't count again
+  if (s.cards) { const b = snapshot(); for (const k in s.cards) if (!locked(k)) cards[k] = copy(s.cards[k]); edited(); note = told(s); drawText(); settle(b); if (state === 'play') $('live').textContent = `${note} ${$('live').textContent}`; return; }
+  asks++; store(); S.flash(null); S.endWay(); S.unghost(); if (running || day !== level.days) setDay(level.days); // it speaks of the whole plant
+  if (s.way) S.showWay(s.way, c, true); else if (s.kind === 'why') { S.flash(s.goal === 'ring' ? 'bloom' : 'drop', s.at, c); if (s.goal === 'drop' && !c) S.shakeDrop(E.key(...s.at)); }
+  else if (s.bud) { if (!s.to && !c) S.wiggle(s.bud); S.flash(s.to ? 'on' : 'off', s.bud, c || !s.to); } else if (s.stem) S.flash('stem', s.stem, c, s.joint ? [['joint', s.joint]] : []); else S.flash('joint', s.joint, c);
+  note = SAY[s.kind === 'why' ? s.goal : s.kind === 'last' ? 'last' : s.stem ? 'out' : s.joint ? 'joint' : s.to ? 'on' : 'off']; drawText(); $('live').textContent = note; }
 function stays(s) { note = SAY.stays; asks = 0; S.endWay(); S.flash(calm.matches ? null : 'jolt', s); drawText(); $('live').textContent = note; return true; } // a tap on a stem that was painted before
 let nudge = 0; function hintTap() { // until a bud was tapped once on this level, the one to tap wiggles by itself
   clearInterval(nudge); const h = level.hint && level.hint.tap; if (!h || save.tapped[level.id]) return;
@@ -238,7 +239,7 @@ function sound(what, x) {
 S.listen((what, x) => { if (what === 'knock' || what === 'calm') drawText(); sound(what, x); });
 
 // ---------- opening ----------
-function dress() { S.build(level, { nth: level.date ? '' : `${num} of ${levels.length}`, hint: !!level.date, play: [FIRST(), goalText(teaches()), ...(level.date ? Object.values(SAY).map((s) => goalText(false, s)) : []), ...(two() && !locked('A') && !locked('B') ? [goalText(false, UNUSED)] : [])], won: [result(level.par, true), result(level.budget)], two: two() && (locked(spare()) ? 'fixed' : 'free'), next: home() ? 'The shelf' : num < levels.length }); paint(); S.setSound(!save.mute); drawText(); if (state === 'show') S.showLine(0, 0); drawTiles(); place(); }
+function dress() { S.build(level, { nth: level.date ? '' : `${num} of ${levels.length}`, hint: !!level.date, play: [FIRST(), goalText(teaches()), ...(level.id === 'arch' ? [goalText(false, SOIL)] : []), ...(level.date ? notes().map((s) => goalText(false, s)) : []), ...(two() && !locked('A') && !locked('B') ? [goalText(false, UNUSED)] : [])], won: [result(level.par, true, 0), result(level.budget, golden(), 0), ...(level.date ? [result(level.par, false, 88)] : [])], two: two() && (locked(spare()) ? 'fixed' : 'free'), next: home() ? 'The shelf' : num < levels.length }); paint(); S.setSound(!save.mute); drawText(); if (state === 'show') S.showLine(0, 0); drawTiles(); place(); }
 function open() {
   const d = Today.wanted(); if (d) level = d; else { const n = startLevel(); num = Math.max(1, Math.min(levels.length, n)); level = levels[num - 1]; } asks = 0; note = ''; $('name').textContent = level.name;
   const mine = Shelf.drawing(level) || (d ? ((save.days || {})[d.date] || {}).cards : save.cards[level.id]) || {}, pair = (level.solution && level.solution.B) || (level.locked && level.locked.B); cards = {}; pen = null; changed = false; running = false; S.hush(true);
@@ -250,7 +251,7 @@ function open() {
   S.setZoom(goals.ok ? 1 : 0, 0); S.setDone(goals.ok ? 1 : 0, 0); S.setBloom(goals.ok ? 1 : 0, 0); S.setRow(goals.ok || used() ? 1 : 0, 0); $('name').title = level.date ? '' : `${num} of ${levels.length}`; rest(); dress(); show(day, goals.ok ? 'now' : 'live'); hintTap(); }
 function route(first) { // the address says what is on screen: the shelf or a level
   if (Shelf.wanted(first)) { if (first) open(); state = 'shelf'; pen = null; running = false; clearInterval(nudge); Shelf.enter(first); } else { open(); Shelf.leave(); } }
-Shelf.init({ save, store, calm, get num() { return level.date ? levels.length + 1 : num; }, // the pot of the day is the sixteenth on the shelf
+Shelf.init({ save, store, calm, get level() { return level; }, get num() { return level.date ? levels.length + 1 : num; }, // the pot of the day is the sixteenth on the shelf
   get byKey() { return byKey; } });
 addEventListener('hashchange', () => route());
 let rs = 0, fitLater = false; // while a finger is painting the picture stays where it is, the resize waits for it
@@ -259,5 +260,5 @@ addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimati
 document.addEventListener('visibilitychange', () => { if (document.hidden && ac) ac.suspend(); }); // the next touch wakes it
 if (/\bfps\b/.test(location.hash)) { $('fps').hidden = false; setInterval(() => { const t = performance.now(), f = S.stats.frames.filter((x) => t - x[0] < 1000); $('fps').textContent = f.length ? `${f.length} fps, slowest ${Math.round(Math.max(...f.map((x) => x[1])))} ms, step ${S.stats.step}` : `still, step ${S.stats.step}`; }, 500); }
 
-window.Pot = { get date() { return level.date; }, get note() { return note; }, get flash() { return S.flashing(); }, edits: [], notes: 0, bells: 0, thuds: 0, get dust() { return S.dust(); }, get shy() { return S.shy(); }, get stubs() { return plantOn(day).blocked.filter((b) => b.soil).length; }, get num() { return num; }, get tab() { return tab; }, get cards() { return snapshot(); }, get rings() { return S.rings(); }, get waits() { return plantOn(day).waits; }, get gone() { return S.gone(); }, stats: S.stats, at: (q, r) => S.potPoint(q, r), get used() { return used(); }, get ok() { return E.check(level, cards).ok; }, get card() { return copy(cards[tab]); }, get day() { return day; }, get state() { return state; }, get steps() { return past.length; }, get moving() { return S.moving(); }, get grown() { return S.grown(); }, get standing() { return S.standing(); }, get goals() { return E.check(level, cards); }, get sound() { return ac && ac.state; }, get zoomed() { return S.zoomed(); }, get running() { return running; }, get way() { return S.wayNow(); }, get shaking() { return S.shaking(); }, goalAt: S.goalPoint, stemAt: S.stemPoint, get hint() { return S.hint(); }, get soilAt() { return S.soilPoint(); }, get row() { return S.rowUp(); }, get fit() { return S.fitNow(); }, get nests() { return S.nests(); }, get line() { return $('goal').textContent; }, get clash() { return S.lineClash(state === 'won'); } };
+window.Pot = { get date() { return level.date; }, get note() { return note; }, get flash() { return S.flashing(); }, edits: [], notes: 0, bells: 0, thuds: 0, get dust() { return S.dust(); }, get shy() { return S.shy(); }, get stubs() { return plantOn(day).blocked.filter((b) => b.soil).length; }, get num() { return num; }, get tab() { return tab; }, get cards() { return snapshot(); }, get rings() { return S.rings(); }, get waits() { return plantOn(day).waits; }, get gone() { return S.gone(); }, stats: S.stats, at: (q, r) => S.potPoint(q, r), get used() { return used(); }, get ok() { return E.check(level, cards).ok; }, get card() { return copy(cards[tab]); }, get day() { return day; }, get state() { return state; }, get steps() { return past.length; }, get moving() { return S.moving(); }, get grown() { return S.grown(); }, get standing() { return S.standing(); }, get goals() { return E.check(level, cards); }, get sound() { return ac && ac.state; }, get zoomed() { return S.zoomed(); }, get running() { return running; }, get way() { return S.wayNow(); }, get shaking() { return S.shaking(); }, goalAt: S.goalPoint, stemAt: S.stemPoint, get hint() { return S.hint(); }, get soilAt() { return S.soilPoint(); }, get row() { return S.rowUp(); }, get fit() { return S.fitNow(); }, get nests() { return S.nests(); }, get line() { return $('goal').textContent; }, get hints() { return hinted(); }, get clash() { return S.lineClash(state === 'won'); } };
 document.fonts.load('40px Paint').then(() => route(true));

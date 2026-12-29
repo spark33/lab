@@ -1,10 +1,10 @@
 // Every Bud: the puzzle of a day as a level the game can load. Browser global `DailyLevel`, or require() in Node. Needs daily.js (global `Daily`).
-//   DailyLevel.forDate(new Date()) -> level, or null before the first day. The day is the player's own local date.
+//   DailyLevel.forDate(new Date()) -> level, or null before the first day and after the last: no puzzle comes twice. The day is the player's own local date.
 // On top of the fields in levels.js: species (which plant of species.js), given (painted stems that stay), start (the drawing to begin with),
-// all (every answer, for the hint), puzzle (its id in daily.js), date ('2027-01-04').
+// all (every answer, for the hint), puzzle (its id in daily.js), date ('2027-01-04'), last (true on the last puzzle: none tomorrow).
 (function (root) {
   const Daily = typeof module !== 'undefined' && module.exports ? require('./daily.js') : root.Daily;
-  // Which plant for which puzzle: change it here by hand. Names are the keys in species.js. Never the same one two days running, also from the last back to the first (test.js checks it).
+  // Which plant for which puzzle: change it here by hand. Names are the keys in species.js. Never the same one two days running (test.js checks it).
   const PLANT = {
     d001: 'larch',    // straight trunk, a side twig: a small conifer
     d002: 'rowan',    // a tall tree that forks high up
@@ -30,10 +30,11 @@
     for (const [q, r, d] of given) { const e = [q + D[d][0], r + D[d][1]]; if (!given.some((s) => s[0] === e[0] && s[1] === e[1])) card.buds[e.join()] = 'A'; }
     return card; }
   function forDate(date) {
-    const n = dayNo(date) - dayNo(Daily.START); if (!(n >= 0)) return null;
-    const p = Daily.list[n % Daily.list.length], iso = `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+    const n = dayNo(date) - dayNo(Daily.START); if (!(n >= 0 && n < Daily.list.length)) return null;
+    const p = Daily.list[n], iso = `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
     return Object.assign({ id: 'day-' + iso, name: `${DAYS[date.getDay()]} ${date.getDate()} ${MONTHS[date.getMonth()]}`, date: iso, puzzle: p.id, species: PLANT[p.id] || 'larch' },
-      copy({ days: p.days, budget: p.budget, par: p.par, drops: p.drops, stones: p.stones, nests: p.nests, blooms: p.blooms, given: p.given, solution: p.solution, all: p.all }), { start: { A: startCard(p.given) } }); }
-  const api = { forDate, PLANT };
+      copy({ days: p.days, budget: p.budget, par: p.par, drops: p.drops, stones: p.stones, nests: p.nests, blooms: p.blooms, given: p.given, solution: p.solution, all: p.all }), { start: { A: startCard(p.given) } }, n === Daily.list.length - 1 ? { last: true } : {}); }
+  const lastDate = () => new Date(Daily.START.getFullYear(), Daily.START.getMonth(), Daily.START.getDate() + Daily.list.length - 1);
+  const api = { forDate, lastDate, PLANT };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DailyLevel = api;
 })(typeof self !== 'undefined' ? self : this);
