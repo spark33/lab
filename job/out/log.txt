@@ -1,0 +1,35 @@
+added 2 packages in 1s
+   drop 4 [[0,1,1]] {"kind":"why","twig":"A","answer":0,"goal":"drop","at":[-4,5],"far":"stem","day":1,"way":[{"id":"0,0|0","c":"A","i":0,"day":1},{"id":"0,1|0","c":"A","i":1,"day":1}]}
+ok drop: before: day 2,2
+ok drop: the plant and the button are at the day of the words: This branch is on its way. A stem is missing.: day 1,1
+ok the light runs over stems that stand on that day
+ok drop: the next press goes back: day 2,2
+ok and the light is out
+ok drop: said again: day 1,1
+ok drop: a stroke goes back: day 2,2
+ok drop: said again: day 1,1
+ok drop: Undo goes back: day 2,2
+ok drop: said again: day 1,1
+ok drop: Clear goes back: day 2,2
+ok drop: said again: day 1,1
+ok drop: the player picks a day: day 2,2
+ok drop: and it stays through a stroke: day 2,2
+   nest 8 [[0,0,0],[1,0,1]] {"kind":"why","twig":"A","answer":1,"goal":"nest","at":[2,1],"way":[{"id":"0,0|0","c":"A","i":1,"day":1},{"id":"0,1|1","c":"A","i":0,"day":2},{"on":true,"id":"1,1|1","c":"A","i":2,"day":2}],"times":1,"day":2,"lands":true}
+ok nest: before: day 3,3
+ok nest: the plant and the button are at the day of the words: Day 2: this stem hits the nest.: day 2,2
+ok the words name it
+ok the light runs over stems that stand on that day
+ok the nest is tipped on that day
+ok nest: the next press goes back: day 3,3
+ok and the light is out
+ok nest: said again: day 2,2
+ok nest: a stroke goes back: day 3,3
+ok nest: said again: day 2,2
+ok nest: Undo goes back: day 3,3
+ok nest: said again: day 2,2
+ok nest: Clear goes back: day 3,3
+ok nest: said again: day 2,2
+ok nest: the player picks a day: day 1,1
+ok nest: and it stays through a stroke: day 1,1
+ok no console errors
+exit 0
