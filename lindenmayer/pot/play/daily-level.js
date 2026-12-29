@@ -6,6 +6,11 @@
   const Daily = typeof module !== 'undefined' && module.exports ? require('./daily.js') : root.Daily;
   // Which plant for which puzzle: change it here by hand. Names are the keys in species.js. Never the same one two days running (test.js checks it).
   const PLANT = {
+    e01: 'larch',     // straight painted trunk, a side twig on each side
+    e07: 'thistle',   // a trunk with one stiff arm hanging low
+    e06: 'arms',      // two arms from the soil, one longer
+    e09: 'dogwood',   // a fork with one tall arm
+    e08: 'arch',      // a tall stem that leans over
     d001: 'larch',    // straight trunk, a side twig: a small conifer
     d002: 'rowan',    // a tall tree that forks high up
     d003: 'arches',   // side twigs hang down to the soil: bramble
