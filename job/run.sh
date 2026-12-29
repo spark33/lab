@@ -1,4 +1,4 @@
-export PARTS=week
+export PARTS=wnight
 export LIST=old
 [ "$LIST" = old ] && cp first14.js play/daily.js # parts that need certain puzzles run on the first fourteen, kept as a fixture
 mkdir -p out; npm i playwright 2>&1 | tail -1
