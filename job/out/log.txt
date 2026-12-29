@@ -1,0 +1,29 @@
+added 2 packages in 1s
+0.0s seed 6
+0.0s open level=7
+6.2s stroke 239,694 239,653
+14.2s stroke 239,653 192,625
+24.5s still
+25.1s shot e1
+   {"name":"Larch","words":"Fill every drop. Spare the nests. A stone can help.","spoken":"0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+26.5s tap 45,350
+26.6s still
+26.6s shot e2
+   {"name":"Larch","words":"Fill every drop. Spare the nests. A stone can help.","spoken":"0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+26.7s stroke 239,653 239,600
+32.1s still
+40.7s shot e3
+   {"name":"Larch","words":"3 stems, the fewest possible.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Play the days@38,794 (50x52)","Again@147,794 (142x58)","Next@303,794 (142x58)"]}
+42.6s seed 13
+42.6s open level=14
+46.1s stroke 234,694 234,653
+54.2s stroke 234,653 187,625
+63.2s stroke 234,653 281,625
+74.5s still
+75.6s shot e4
+   {"name":"Rowan","words":"Fill every drop. End a bud on every ring. Spare the nests. Now both twigs are yours.","spoken":"0 of 1 drops, a nest is touched","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)","White twig, put it on the pot@45,465 (72x90)"]}
+76.9s tap 45,465
+78.7s still
+80.7s shot e5
+   {"name":"Rowan","words":"Fill every drop. End a bud on every ring. Spare the nests. Now both twigs are yours.","spoken":"The white twig is on the pot","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)","Pink twig, put it on the pot@45,465 (72x90)"]}
+exit 0
