@@ -1,0 +1,17 @@
+date 2027 1 9 9
+open day=2027-01-09
+still
+stroke 195,628 195,579
+still
+wait 500
+shot s3
+tap 48,754
+wait 500
+stroke 240,603 240,552
+still
+wait 500
+shot s4
+open shelf&day=2027-01-09
+still
+wait 900
+shot shelf2
