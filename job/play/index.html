@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Where They Fall</title>
+<meta name="description" content="A tower defense where the land is made of the things you kill.">
+<meta name="theme-color" content="#1c1b15">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23586335'/%3E%3Cpath d='M2 26 11 11l5 6 4-5 10 14z' fill='%23a3512b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="The field, seen from above. Creatures walk from the top to the house at the bottom."></canvas>
+<header id="top" hidden>
+  <div id="wave"></div>
+  <div id="lit" role="img"></div>
+  <div id="keys">
+    <button id="pause" type="button" aria-label="Pause"></button>
+    <button id="speed" type="button" aria-label="Speed"></button>
+    <button id="mute" type="button" aria-label="Sound"></button>
+  </div>
+</header>
+<p id="say" aria-live="polite" hidden></p>
+<i id="lead" hidden></i>
+<p id="bury" class="tag" hidden>Buried</p>
+<p id="risk0" class="tag risk" hidden></p>
+<p id="soft" class="tag" hidden>Shells gone by here</p>
+<p id="miss" class="tag" role="status" hidden></p>
+<p id="digs" class="tag" hidden></p>
+<main id="dock">
+  <div id="hand"></div>
+  <div id="next"></div>
+  <div id="acts"><button id="go" type="button">Start</button><button id="alt" type="button" hidden></button><button id="skip" type="button" hidden>Send without it</button><button id="free" type="button" hidden></button></div>
+</main>
+<section id="cards" hidden aria-label="Pick one"><div id="lines"><p id="why" aria-live="polite"></p><p id="soon"></p><p id="newfoe"></p></div><div id="deal"></div></section>
+<section id="end" hidden role="dialog" aria-modal="false"><h1 id="endh"></h1><p id="endp"></p><div id="enda"></div></section>
+<div id="nogl" hidden><h1>Where They Fall</h1><p>This game draws its land with WebGL2, and this browser doesn't have it switched on. It runs in current Safari, Chrome, Edge and Firefox.</p></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff">Where They Fall needs JavaScript.</p></noscript>
+<script src="engine.js"></script>
+<script src="models.js"></script>
+<script src="view.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
