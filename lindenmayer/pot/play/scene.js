@@ -409,12 +409,12 @@ export function drawPot(card, hide = []) { // the one canvas of the pot, redrawn
   drawTwig(g, u, P, card, hand, hide);
   potMap.needsUpdate = true; poke(now() + 0.03); }
 function goldRim(g) { const p = []; for (let i = 0; i <= 40; i++) p.push([i / 40 * TW, toTex(0, 0)[1] + Math.sin(i * 0.9) * 2]); rnd(12); brush(g, p, POT_H * 0.078 * PX, '#efb21e', ['#a86400', '#fff4b8']); } // solved with the fewest stems
-// What a hint points at, on the pot: a stem or a bud that turns pale and back three times and then stays pale until the drawing changes, or a pale bud where one belongs. 'joint': a brush ring where the next stem starts; 'drop', 'bloom': the same ring on the wall. 'jolt': a painted stem that stays shakes. also: more of these at the same time, [[kind, at]].
+// What a hint points at, on the pot: a stem or a bud that turns pale and back three times and then stays pale until the drawing changes, or a pale bud where one belongs. 'joint': a brush ring where the next stem starts; 'drop', 'bloom', 'nest': the same ring on the wall. 'jolt': a painted stem that stays shakes. also: more of these at the same time, [[kind, at]].
 let flash1 = null, halo = null; const OLD = '#0a1236', PALE = '#b4c0e6', pale = () => flash1 && flash1.n % 2 === 0, atFlash = (kind, x) => flash1 && flash1.all.some(([k, a]) => k === kind && String(a) === String(x)), LIT = '#2f8cff';
 export function flash(kind, at, calm, also = []) { if (!kind) { if (!flash1) return; flash1 = null; circle(); if (!fly) drawPot(lastCard); return; } flash1 = { kind, at, all: [[kind, at], ...also], t: now(), n: calm ? 6 : 0 }; circle(); if (!wig) drawPot(lastCard); poke(flash1.t + (kind === 'jolt' ? 0.5 : calm ? 0.03 : 1.6)); }
 const loop = (g, x, y, r, wd) => { const p = []; for (let i = 0; i <= 30; i++) { const a = -2.2 + i / 30 * 6.7, k = r * (0.96 + 0.09 * i / 30); p.push([x + Math.cos(a) * k, y + Math.sin(a) * k]); } rnd(5); brush(g, p, wd, LIT, ['#1c62d6', '#9cc8ff']); }; // one round stroke whose end passes its start
 function circle() { // the ring around a drop or a bloom ring; it goes with the goals when they are built again or lent away
-  const m = flash1 && flash1.all.find(([k]) => k === 'drop' || k === 'bloom'), g = m && goals.find((x) => x.t === m[0] && x.k === String(m[1])); if (halo && halo.parent !== kit.goals) halo = null;
+  const m = flash1 && flash1.all.find(([k]) => k === 'drop' || k === 'bloom' || k === 'nest'), g = m && goals.find((x) => x.t === m[0] && x.k === String(m[1])); if (halo && halo.parent !== kit.goals) halo = null;
   if (!g || !kit.goals) { if (halo) halo.visible = false; return; }
   if (!halo) { halo = mesh(kit.goals, new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: sheet(256, 256, (c) => loop(c, 128, 128, 96, 13)), transparent: true, depthTest: false, depthWrite: false, toneMapped: false }), false, false); halo.renderOrder = 9; }
   halo.position.set(g.x, g.y, 0); halo.scale.setScalar(big); halo.visible = pale(); }

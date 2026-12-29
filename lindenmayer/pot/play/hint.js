@@ -1,5 +1,6 @@
 // Every Bud: the hint. Pure logic, no DOM, keeps no memory. Browser global `Hint`, or require() in Node. Needs engine.js.
 //   Hint.next(level, drawing, asked) -> one step as data; the drawing is never changed
+//   Hint.open(level, drawing) -> the goals that are still open: what the game rings when there is nothing left to say
 //     drawing: {stems, buds}, or the game's {A: card, B: card} (needed when both twigs are the player's); asked: hints already given at this same drawing
 // First ask, why: a goal that isn't met right now
 //   A tipped nest always comes first, also when the step to come isn't about it.
@@ -146,6 +147,9 @@
     const late = !bud && day === level.days && has(family(Object.assign({}, level, { days: level.days + 1 }), cards), next);
     return { at, far: bud ? 'bud' : late ? 'late' : 'stem', day, way: way.map((y) => ({ id: y.id, c: y.c, i: y.i, day: y.day })) }; }
 
-  const Hint = { next, family };
+  // the goals that are not met right now, drops first: [{goal: 'drop' | 'bloom' | 'nest', at}]
+  function open(level, drawing) { const now = E.check(level, Object.assign({}, level.locked, drawing.stems ? { A: drawing } : drawing)), as = (goal) => (at) => ({ goal, at }); return [...now.missedDrops.map(as('drop')), ...now.missedBlooms.map(as('bloom')), ...now.hitNests.map(as('nest'))]; }
+
+  const Hint = { next, open, family };
   if (typeof module !== 'undefined' && module.exports) module.exports = Hint; else root.Hint = Hint;
 })(typeof self !== 'undefined' ? self : this);

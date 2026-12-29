@@ -78,7 +78,7 @@ function cutStem(k) { // remove the stem that ends at k and all that grew from i
 function toggleBud(k) { const card = cards[tab], c = card.buds[k], next = !c ? 'A' : c === 'A' && cards.B ? 'B' : null; if (next) card.buds[k] = next; else delete card.buds[k]; if (!level.date && !save.tapped[level.id]) { save.tapped[level.id] = 1; store(); } edited(); }
 
 function edited() {
-  const c0 = performance.now(); changed = true; asks = 0; note = ''; S.flash(null); S.endWay(); stopPlay(); if (!day) day = level.days;
+  const c0 = performance.now(); changed = true; asks = more = 0; note = ''; mark = null; S.flash(null); S.endWay(); stopPlay(); if (sent || !day) day = level.days; sent = false; // a day the hint had set goes with its words
   goals = E.check(level, cards); S.hush(); S.setBloom(0, 0.2); paint();
   if (goals.ok) { day = level.days; if (calm.matches) bare(); else S.setFold(1, 0.6); } else { S.setFold(0, 0.15); show(day); } // solved: the plant goes back into the soil, so the answer never shows before its replay
   drawText(); drawTiles(); Pot.edits.push(performance.now() - c0); }
@@ -120,41 +120,52 @@ function swap() { // the tile with the second twig
 const nameCard = () => { if (btn.card) btn.card.setAttribute('aria-label', `${tab === 'A' ? 'White' : 'Pink'} twig` + (locked(spare()) ? ', fixed' : ', put it on the pot')); };
 
 // ---------- the hint, only on the pot of the day ----------
+let sent = false, mark = null, more = 0; // sent: the hint has set the day on screen, because its words name it; mark: what the second press points at, as S.flash takes it; more: presses since the hint has said its last
 let asks = 0, note = ''; // hints given at this same drawing (1 why, 2 where, 3 the step itself); the line that says what the last one did
-const SAY = { way: 'This way leads to the nest.', start: 'It takes another first stem.', ring: 'No bud ends on this ring yet.', out: 'Try it without this stem.', joint: 'The next stem starts here.', off: 'Look at this bud.', on: 'A bud belongs here.', last: 'The last one is yours.', lastSwap: 'The last swap is yours.', lastStem: 'One stem is missing.', lastBud: 'One bud is missing.', lastOff: 'One bud is too many.', myOut: 'Your turn: take this stem away.', myStem: 'Your turn: try a stem yourself.', myBud: 'Your turn: tap the bud.', myOn: 'Your turn: put the bud there.',
+const SAY = { way: 'This way leads to the nest.', start: 'It takes another first stem.', ring: 'No bud ends on this ring yet.', out: 'Tap this stem away.', joint: 'The next stem starts here.', off: 'Look at this bud.', on: 'A bud belongs here.', last: 'The last one is yours.', lastSwap: 'The last swap is yours.', lastStem: 'One stem is missing.', lastBud: 'One bud is missing.', lastOff: 'One bud is too many.', myOut: 'Your turn: tap the pale stem.', myStem: 'Your turn: try a stem yourself.', myBud: 'Your turn: tap the bud.', myOn: 'Your turn: put the bud there.',
   stem: 'The next stem is painted.', swap: 'A new stem in its place.', swap2: 'New stems in its place.', gone: 'That stem is gone.', put: 'The joint has a bud now.', took: 'That bud is gone.', stays: 'This stem stays.' };
+const STILL = { drop: 'This drop is still empty.', bloom: 'This ring still has no bud.', nest: 'A stem still hits this nest.' }; // the presses after the last one, one goal each
 const MANY = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'], room = (w, c) => (!c ? `${MANY[w]} stems are gone.` : w > 2 ? `${MANY[w]} stems went for ${c > 1 ? 'these' : 'this one'}.` : `Two stems made room for ${c > 1 ? 'these' : 'this one'}.`), head = (w, c) => (w > 1 ? MANY[w] + ' went' : c ? 'Painted' : 'Done'), tips = (w, c = 1) => `${head(w, c)}. A nest tips for now.`,
   dry = (n, w, c = 1) => `${head(w, c)}. ${n > 1 ? MANY[n] + ' drops are' : 'A drop is'} empty again.`, both = (n, w, c = 1) => `${head(w, c)}. It costs a nest and ${n > 1 ? MANY[n].toLowerCase() + ' drops' : 'a drop'}.`; // what a step costs
-const TIMES = ['', '', 'twice'], takes = (n) => `This stem, ${TIMES[n] || n + ' times'}, leads to the nest.`, lands = (d) => `Day ${d}: this stem hits the nest.`, leads = (d) => `Day ${d}: this stem leads to the nest.`, fills = (d) => `Buds copy your twig. Aim for day ${d}.`, FAR = { stem: 'A stem is missing.', swap: 'Swap a stem.', bud: 'A bud is missing.', late: 'No days left.' }, upTo = (d, k) => `Day ${d} gets this far. ${FAR[k]}`, APART = 'The nest comes later.';
-const why = (s) => (s.goal === 'nest' ? (s.times > 1 ? takes(s.times) : s.lands ? lands(s.day) : leads(s.day)) : s.goal !== 'drop' ? SAY[s.goal] : s.far === 'start' ? SAY.start : s.far === 'empty' ? fills(s.day) : upTo(s.day, s.far === 'stem' && used() >= level.budget ? 'swap' : s.far)); // every stem is on the pot: none can be added
+const TIMES = ['', '', 'twice'], takes = (n) => `This stem, ${TIMES[n] || n + ' times'}, leads to the nest.`, lands = (d) => `Day ${d}: this stem hits the nest.`, LEADS = 'This stem leads to the nest.', fills = (d) => `Buds copy your twig. Aim for day ${d}.`, FAR = { stem: 'A stem is missing.', swap: 'Swap a stem.', bud: 'A bud is missing.', late: 'No days left.' }, upTo = (d, k) => `Day ${d} gets this far. ${FAR[k]}`, APART = 'The nest comes later.';
+const why = (s) => (s.goal === 'nest' ? (s.times > 1 ? takes(s.times) : s.lands ? lands(s.day) : LEADS) : s.goal !== 'drop' ? SAY[s.goal] : s.far === 'start' ? SAY.start : s.far === 'empty' ? fills(s.day) : upTo(s.day, s.far === 'stem' && used() >= level.budget ? 'swap' : s.far)); // every stem is on the pot: none can be added
+const names = (s) => (s.goal === 'nest' ? s.lands : s.goal === 'drop' && s.far !== 'start' && s.far !== 'empty') && s.day; // the day the words of a first press name: the plant is shown at it. On an empty pot there is no plant and no row of days
 const where = (s) => (s.apart ? APART + ' ' : '') + (s.stem ? SAY.out : s.last ? (s.joint ? SAY.lastStem : s.to ? SAY.lastBud : SAY.lastOff) : s.joint ? SAY.joint : s.to ? SAY.on : SAY.off), mine = (s) => (s.kind === 'swap' ? SAY.myOut : s.kind === 'stem' ? SAY.myStem : s.to ? SAY.myOn : SAY.myBud); // mine: said instead of a step until the player has made a move
 function told(s) { const w = (s.went || []).length, c = s.kind === 'stem' ? 1 : (s.came || []).length; const n = s.dry.length; if (s.tips.length) return n ? both(n, w, c) : tips(w, c); if (n) return dry(n, w, c); // a step that makes something worse says so
   return s.kind === 'stem' ? SAY.stem : s.kind === 'bud' ? (s.to ? SAY.put : SAY.took) : w > 1 ? room(w, c) : c > 1 ? SAY.swap2 : c ? SAY.swap : SAY.gone; }
 const notes = () => { const D = Array.from({ length: level.days }, (_, i) => i + 1), N = (level.nests || []).length, W = [1, 2, 3]; // every line a hint can say, so the words always have their place
-  return [...Object.values(SAY), room(2, 1), room(3, 1), ...D.flatMap((d) => [fills(d), ...Object.keys(FAR).map((k) => upTo(d, k))]), ...[1, 2].flatMap((n) => W.map((w) => dry(n, w))),
-    ...(N ? [...W.map((w) => tips(w)), ...W.flatMap((w) => [both(1, w), both(2, w)]), ...D.flatMap((d) => [lands(d), leads(d)]), takes(2), takes(3), ...[SAY.out, SAY.joint, SAY.on, SAY.off].map((s) => APART + ' ' + s)] : [])]; }
+  return [...Object.values(SAY), ...Object.values(STILL), room(2, 1), room(3, 1), ...D.flatMap((d) => [fills(d), ...Object.keys(FAR).map((k) => upTo(d, k))]), ...[1, 2].flatMap((n) => W.map((w) => dry(n, w))),
+    ...(N ? [...W.map((w) => tips(w)), ...W.flatMap((w) => [both(1, w), both(2, w)]), ...D.map(lands), LEADS, takes(2), takes(3), ...[SAY.out, SAY.joint, SAY.on, SAY.off].map((s) => APART + ' ' + s)] : [])]; }
 function hint() {
   if (state !== 'play') return; const s = Hint.next(level, cards, asks), c = calm.matches, k = kept(); if (!s || s.kind === 'done') return;
-  if (s.cards && k.turn) { note = mine(s); drawText(); $('live').textContent = note; return; } // no second step before a move of the player's own; the mark of the second press stays
+  if (s.cards && k.turn) return still(mine(s)); // no second step before a move of the player's own; the mark of the second press stays
   if (asks < 3 && !earned()) k.hints = hinted() + 1; // the last one said again doesn't count again
-  if (s.cards) { const b = snapshot(); for (const x in s.cards) if (!locked(x)) cards[x] = copy(s.cards[x]); k.turn = 1; edited(); note = told(s); drawText(); settle(b); if (state === 'play') $('live').textContent = `${note} ${$('live').textContent}`; return; }
-  asks++; store(); S.flash(null); S.endWay(); S.unghost(); if (running || day !== level.days) setDay(level.days); // it speaks of the whole plant
+  if (s.cards) { const b = snapshot(); for (const x in s.cards) if (!locked(x)) cards[x] = copy(s.cards[x]); k.turn = 1; day = level.days; edited(); note = told(s); drawText(); settle(b); if (state === 'play') $('live').textContent = `${note} ${$('live').textContent}`; return; }
+  asks++; store(); if (s.kind === 'last') return still(s.stem && s.joint ? SAY.lastSwap : SAY.last); S.flash(null); S.endWay(); S.unghost(); const to = (s.kind === 'why' && names(s)) || level.days; if (running || day !== to) setDay(to); sent = to !== level.days; // it speaks of the whole plant, or of the day it names
   if (s.kind === 'why') { if (s.goal === 'ring' || s.goal === 'drop') { S.flash(s.goal === 'ring' ? 'bloom' : 'drop', s.at, c); if (s.goal === 'drop' && !c) S.shakeDrop(E.key(...s.at)); } if (s.way && s.way.length) S.showWay(s.way, c, true); }
-  else if (s.stem) S.flash('stem', s.stem, c); else if (s.last || s.kind === 'last') { /* the last move is the player's to find: no mark */ } else if (s.bud) { if (!s.to && !c) S.wiggle(s.bud); S.flash(s.to ? 'on' : 'off', s.bud, c || !s.to); } else S.flash('joint', s.joint, c);
-  note = s.kind === 'why' ? why(s) : s.kind === 'last' ? (s.stem && s.joint ? SAY.lastSwap : SAY.last) : where(s); drawText(); $('live').textContent = note; }
-function stays(s) { note = SAY.stays; asks = 0; S.endWay(); S.flash(calm.matches ? null : 'jolt', s); drawText(); $('live').textContent = note; return true; } // a tap on a stem that was painted before
+  else { mark = s.stem ? ['stem', s.stem, c] : s.last ? null /* the last move is the player's to find */ : s.bud ? [s.to ? 'on' : 'off', s.bud, c || !s.to] : ['joint', s.joint, c]; if (mark) S.flash(...mark); if (s.bud && !s.last && !s.to && !c) S.wiggle(s.bud); }
+  note = s.kind === 'why' ? why(s) : where(s); drawText(); $('live').textContent = note; }
+function still(line) { // the hint has said its last: that line, then with every press a goal that is still open, one after the other, and the line again. What the second press marked stays, nothing more is given away
+  const open = Hint.open(level, cards), n = more++ % (open.length + 1), g = open[n - 1], c = calm.matches; if (running || day !== level.days) setDay(level.days); sent = false; S.flash(null); S.endWay(); S.unghost();
+  if (mark) S.flash(...mark, g ? [[g.goal, g.at]] : []); else if (g) S.flash(g.goal, g.at, c); if (g && g.goal === 'drop' && !c) S.shakeDrop(key(...g.at));
+  note = g ? STILL[g.goal] : line; drawText(); $('live').textContent = note; }
+function onPale(p, on) { // a tap that means the stem the hint has turned pale: 20 px to either side, on its bud too, but not where another stem is as near. Its joints keep their own taps
+  const f = S.flashing(), list = cards[tab].stems, s = f && list.find((x) => f.all.includes('stem ' + x)); if (!s) return null; const e = E.stemEnd(s), tip = !list.some((x) => key(x[0], x[1]) === key(...e)); if (tip && on.joint && key(...on.joint) === key(...e)) return s;
+  const off = (x) => { const a = px(x[0], x[1]), b = px(...E.stemEnd(x)), t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / far(a, b) ** 2, u = Math.max(0, Math.min(1, t)); return { t, d: far(p, [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]) }; }, me = off(s);
+  return me.d <= 20 && me.t > 0.25 && (tip || me.t < 0.75) && list.every((x) => x === s || off(x).d > me.d) ? s : null; }
+function stays(s) { note = SAY.stays; asks = more = 0; mark = null; S.endWay(); S.flash(calm.matches ? null : 'jolt', s); drawText(); $('live').textContent = note; return true; } // a tap on a stem that was painted before
 let nudge = 0; function hintTap() { // until a bud was tapped once on this level, the one to tap wiggles by itself
   clearInterval(nudge); const h = level.hint && level.hint.tap; if (!h || save.tapped[level.id]) return;
   nudge = setInterval(() => { if (save.tapped[level.id]) return clearInterval(nudge); if (state === 'play' && !pen && !running && !calm.matches && !document.hidden && !S.gone() && cards[tab].buds[key(...h)]) S.wiggle(h); }, 4000); }
 
 function stopPlay() { if (running) { running = false; S.hush(true); } }
-function playDays() {
+function playDays() { sent = false;
   if (state === 'won') { if (calm.matches) return; return win(); }
   if (state === 'show') return;
   if (calm.matches) return setDay(level.days);
   stopPlay(); running = true; day = 0; show(0); drawTiles(); const step = 0.85;
   for (let d = 1; d <= level.days; d++) S.later(0.45 + (d - 1) * step, () => { day = d; show(d); drawTiles(); if (d === level.days) running = false; }); }
-function setDay(d) { stopPlay(); S.hush(true); day = d; show(d); drawTiles(); }
+function setDay(d) { sent = false; stopPlay(); S.hush(true); day = d; show(d); drawTiles(); }
 
 // ---------- painting on the pot ----------
 const canvas = $('c'), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), px = (q, r) => S.potPoint(q, r);
@@ -202,9 +213,9 @@ function hop(dir, p) {
 function up(e) {
   const q = poked && e.pointerId === poked.id ? poked : null, lifted = e.type === 'pointerup'; if (q) poked = null; rest();
   if (!pen || e.pointerId !== pen.id) { if (q && lifted && !pen && far(q.p, [e.clientX, e.clientY]) < 12) tapPlant(q.p); return; }
-  const p = pen; let said = false;
+  const p = pen; let said = false, out;
   if (lifted && !p.moved && !locked(tab)) { // a cancelled touch keeps the stems that were finished
-    if (blank() && far(p.real, S.soilPoint()) < Math.max(24, S.step() * 0.45)) said = hello(); else if (q) said = tapPlant(q.p);
+    if (blank() && far(p.real, S.soilPoint()) < Math.max(24, S.step() * 0.45)) said = hello(); else if (q) said = tapPlant(q.p); else if ((out = onPale(p.real, p.on))) cutStem(key(...E.stemEnd(out)));
     else if (p.on.stem >= 0) { const s = cards[tab].stems[p.on.stem]; if (given(s)) said = stays(s); else cutStem(key(...E.stemEnd(s))); } else if (p.on.joint) said = tapJoint(p.on.joint); }
   pen = null; S.aimAt(null); S.wetLine(0, 0, null); brushSound(0); if (level.date && changed && flat(p.before) !== flat(cards)) kept().turn = 0; settle(p.before); if (fitLater) resized();
   if (lifted && !said && state === 'play' && blank() && flat(p.before) === flat(cards)) { S.ghostStroke(calm.matches); rest(6); } } // a touch that painted nothing is shown the stroke
@@ -250,7 +261,7 @@ S.listen((what, x) => { if (what === 'knock' || what === 'calm') drawText(); sou
 // ---------- opening ----------
 function dress() { S.build(level, { nth: level.date ? '' : `${num} of ${levels.length}`, hint: !!level.date, play: [FIRST(), goalText(teaches()), ...(level.id === 'arch' ? [goalText(false, SOIL)] : []), ...(level.date ? notes().map((s) => goalText(false, s)) : []), ...(two() && !locked('A') && !locked('B') ? [goalText(false, UNUSED)] : [])], won: [result(level.par, true, 0), result(level.budget, golden(), 0), ...(level.date ? [result(level.par, false, 88)] : [])], two: two() && (locked(spare()) ? 'fixed' : 'free'), next: home() ? 'The shelf' : num < levels.length }); paint(); S.setSound(!save.mute); drawText(); if (state === 'show') S.showLine(0, 0); drawTiles(); place(); }
 function open() {
-  const d = Today.wanted(); if (d) level = d; else { const n = startLevel(); num = Math.max(1, Math.min(levels.length, n)); level = levels[num - 1]; } asks = 0; note = ''; $('name').textContent = level.name;
+  const d = Today.wanted(); if (d) level = d; else { const n = startLevel(); num = Math.max(1, Math.min(levels.length, n)); level = levels[num - 1]; } asks = more = 0; note = ''; mark = null; sent = false; $('name').textContent = level.name;
   const mine = Shelf.drawing(level) || (d ? ((save.days || {})[d.date] || {}).cards : save.cards[level.id]) || {}, pair = (level.solution && level.solution.B) || (level.locked && level.locked.B); cards = {}; pen = null; changed = false; running = false; S.hush(true);
   for (const c of pair ? ['A', 'B'] : ['A']) cards[c] = copy(locked(c) ? level.locked[c] : mine[c] || start(c));
   tab = locked('A') ? 'B' : 'A'; past = []; day = level.days; goals = E.check(level, cards); state = goals.ok ? 'won' : 'play';

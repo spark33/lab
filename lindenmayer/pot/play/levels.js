@@ -35,7 +35,7 @@
     { id: 'spruce', name: 'Spruce', days: 4, budget: 5, par: 4,
       drops: [[-1, 8], [1, 7]], stones: [], nests: [[-1, 7], [1, 6], [-2, 4], [2, 2]], blooms: [],
       solution: { A: { stems: [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 1, 5]], buds: { '0,2': 'A' } } } },
-    { id: 'hawthorn', name: 'Hawthorn', days: 4, budget: 3, par: 3, text: 'Joints can hold buds too.',
+    { id: 'hawthorn', name: 'Hawthorn', days: 4, budget: 3, par: 3, // no line: "Joints can hold buds too." gave it away
       drops: [], stones: [], nests: [], blooms: [[0, 8], [-5, 4]],
       solution: { A: { stems: [[0, 0, 0], [0, 1, 0], [0, 2, 4]], buds: { '0,2': 'A', '-1,2': 'A' } } } },
     { id: 'yew', name: 'Yew', days: 3, budget: 5, par: 4,

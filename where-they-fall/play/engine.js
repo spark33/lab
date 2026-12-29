@@ -17,6 +17,7 @@ const T = {
   joltR: 1.6, joltHit: .3, joltBig: .06, joltStun: .6,   // a body pile that becomes a ridge jolts everyone this near: a shell plate, a share of full health, a stagger
   bury: .5,                                    // a tower whose flag is buried (it stands on a ridge made of bodies) shoots at this share of its pace, until the flag moves to open ground
   mix: .5,                                     // extra damage for each OTHER kind of tower (bow, sling, hook, frost, kiln) that has already touched the creature
+  hold: 5,                                     // how many times slings and hooks can move one creature; after that it keeps its feet and only takes the hit (work/round-end.md)
   most: 5, late: .06,                          // most lamps one wave can put out; whoever gets in after that costs nothing. In return, extra health per wave from wave 7 to 15 (work/round-lamps.md)
   prey: 3, tough: 1.35, toughFrom: 6, ask: 6,     // damage of a tower on the creature it beats (PREY); extra health of those creatures from that wave on; ask: from the cards before that wave on, one card is always a tower that beats something in it (0 = never)
   plate: 9, guard: [1, .3, .08, .02], shellAt: [1, 4, 9],   // steps walked per shell plate lost; share of a hit that gets through 0..3 plates; first wave with 1, 2, 3 plates
@@ -287,13 +288,13 @@ function shoot(s, t, o, mult) {
 function land(s, h) {
   const o = s.cr.find(o => o.id === h.to), t = s.towers.find(t => t.id === h.from) || null, B = TOWERS[h.k]; if (o) { o.pend = Math.max(0, o.pend - h.pd); h.x = o.x; h.y = o.y; }
   if (h.k === 'bow') { if (o && !o.dead) { let b = null, bd = B.splash; for (const q of s.cr) if (q !== o && !q.dead && !q.hid) { const d = Math.hypot(q.x - o.x, q.y - o.y); if (d < bd) { bd = d; b = q; } } hurt(s, o, h.dmg, t); if (b) hurt(s, b, h.dmg * B.rim, t); } return; }   // the arrow goes on into the next one
-  if (h.k === 'hook') { if (o && !o.dead) { if (KINDS[o.kind].big || o.hid || o.age > 75) hurt(s, o, h.dmg, t); else { o.pull = { x: h.mx, y: h.my, sx: o.x, sy: o.y, t: 0, d: h.dmg, by: h.from }; s.ev.push({ k: 'yank', id: o.id, c: h.c }); } } return; }
+  if (h.k === 'hook') { if (o && !o.dead) { if (KINDS[o.kind].big || o.hid || o.age > 75 || (o.held || 0) >= T.hold) hurt(s, o, h.dmg, t); else { o.pull = { x: h.mx, y: h.my, sx: o.x, sy: o.y, t: 0, d: h.dmg, by: h.from }; o.held = (o.held || 0) + 1; s.ev.push({ k: 'yank', id: o.id, c: h.c }); } } return; }
   s.ev.push({ k: 'boom', type: h.k, x: h.x, y: h.y });
   for (const q of s.cr) { if (q.dead || q.hid) continue; const d = Math.hypot(q.x - h.x, q.y - h.y); if (d > B.splash) continue;
     let dm = h.dmg * (q === o ? 1 : B.rim), K = KINDS[q.kind];
-    if (B.push && !K.big && !K.fly && q.age < 75 && q.immune <= 0 && !q.pull && q.c >= 0) {
+    if (B.push && !K.big && !K.fly && q.age < 75 && (q.held || 0) < T.hold && q.immune <= 0 && !q.pull && q.c >= 0) {
       const l = Math.hypot(q.dx, q.dy) || 1, ux = -q.dx / l, uy = -q.dy / l; let hit = 0; for (let i = 0; i < B.push * 10; i++) { const nx = q.x + ux * .1, ny = q.y + uy * .1; if (ny < 0 || nx < 0 || nx > W - 1 || ny > H - 1) break; if (!K.under && blocked(s, nx, ny) && !blocked(s, q.x, q.y)) { hit = 1; break; } q.x = nx; q.y = ny; if (q.sh) q.gone -= .1; }
-      q.stun = .35; q.immune = B.rest; q.c = cellOf(q.x, q.y); q.n = -1; if (hit) { dm *= 1.6; s.ev.push({ k: 'slam', x: q.x, y: q.y }); } }
+      q.stun = .35; q.immune = B.rest; q.held = (q.held || 0) + 1; q.c = cellOf(q.x, q.y); q.n = -1; if (hit) { dm *= 1.6; s.ev.push({ k: 'slam', x: q.x, y: q.y }); } }
     hurt(s, q, dm, t, B.burn); }
 }
 /* nobody in a ring or about to be, and nobody a flag could be moved to: nothing to do but wait, so the page hurries */
