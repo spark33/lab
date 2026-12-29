@@ -1,0 +1,6 @@
+added 2 packages in 2s
+ok 844: all on screen, Hint at least 44 px and free of the others 
+  others that touch 844 b-sound/b-shelf 10.3x44.0, b-day0/b-play 5.0x44.0, b-day1/b-day0 15.7x44.0, b-day2/b-day1 15.7x44.0, b-day3/b-day2 15.7x44.0, b-day4/b-day3 15.7x44.0
+ok 844: words, goals and Hint keep apart
+ok no console errors
+exit 0
