@@ -371,6 +371,7 @@ function cause(s) {
   let b = null; for (const t of s.towers) { const q = L.tw[t.id]; if (q && q[1] * 2 > q[0] && (!b || q[1] > b.n)) b = { k: 'buried', type: t.type, n: q[1] }; } if (b) return b;
   const idle = s.towers.find(t => TOWERS[t.type].dmg && !(L.tw[t.id] || [0])[0]); if (idle) return { k: 'idle', type: idle.type };
   if (L.dug) return { k: 'dug', n: L.dug };
+  const off = risks(s).filter(r => r.k === 'idle').map(r => r.id), gone = s.towers.find(t => off.includes(t.id) && buried(s, t)); if (gone) return { k: 'left', type: gone.type };
   if (L.cold * 2 > n) return { k: 'cold' };
   if (L.shell * 2 > n) return { k: 'shell' };
   return null;

@@ -163,7 +163,7 @@ let hadLit = 0;
 /* one line on why lamps went out, from the engine's count of the wave */
 function whyOut() {
   const w = G.cause(s); if (!w) return ''; const n = w.type && NAME[w.type], own = n && s.towers.filter(t => t.type === w.type).length > 1 ? 'One ' + n : 'Your ' + n;
-  return ' ' + { unbuilt: 'Your ' + n + ' was never built.', moth: 'Most went to moths, which fly over ridges.', mole: 'Most went to moles, which dig under ridges.', buried: own + ' shot at half pace: its flag was buried.', idle: own + ' never fired: nobody walked into its ring.', dug: w.n === 1 ? 'They dug through a ridge.' : 'They dug through ' + w.n + ' ridges.', cold: 'Most of those walked in without a scratch.', shell: 'Most of those still had shell on.' }[w.k];
+  return ' ' + { unbuilt: 'Your ' + n + ' was never built.', moth: 'Most went to moths, which fly over ridges.', mole: 'Most went to moles, which dig under ridges.', buried: own + ' shot at half pace: its flag was buried.', left: own + '\u2019s flag was buried and the road moved away from it.', idle: own + ' never fired: nobody walked into its ring.', dug: w.n === 1 ? 'They dug through a ridge.' : 'They dug through ' + w.n + ' ridges.', cold: 'Most of those walked in without a scratch.', shell: 'Most of those still had shell on.' }[w.k];
 }
 /* a giant's fall: what the land and the road were just before it landed, and which ridges its body made */
 let giants = 0, made = [], before = null, slowFor = 0;
