@@ -1,0 +1,8 @@
+PASS fit: 320x568 fits [-2,-12,48,68,37,38]
+PASS fit: 375x553 fits [-8,-12,48,21,36,38]
+PASS fit: 390x664 fits [-8,-12,48,35,43,40]
+PASS fit: 844x390 fits [-8,-12,48,16,138,56]
+PASS fit: 768x1024 fits [-8,-12,48,63,73,40]
+PASS fit: reduced motion seen
+PASS fit: plain message without WebGL2
+part fit exit 0
