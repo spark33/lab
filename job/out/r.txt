@@ -1,0 +1,10 @@
+PASS mid: a flag moves mid-wave [[5,6],[5,3]]
+PASS mid: the fourth body makes a ridge and one jolt {"seen":[[11,38,5]],"was":[[2,1,5.5],[3,1,5.5],[4,1,5.5],[5,1,5.5],[6,1,5.5]],"now":[[0,3.85,0.6],[0,3.85,0.6],[0,3.85,0.6],[0,3.85,0.6],[0,3.85,0.6]],"level":1}
+PASS mid: the field waits, then goes on by itself [3.5333333333333306,3.5333333333333306,3.9666666666666623]
+FAIL mid: the first buried flag says so beside itself {"t":"Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road.","in":true,"gap":66}
+PASS mid: a ridge that grows taller gives no jolt [0,2]
+PASS mid: dragging seen
+PASS mid: and let go {"ms":1771,"still":false,"fps":1.5}
+PASS mid: normal pace with someone in the ring [false,0]
+PASS mid: hurries when no flag can matter [true,0.9275034179687546]
+part mid exit 1
