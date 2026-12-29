@@ -1,0 +1,16 @@
+added 2 packages in 2s
+ok a short stroke that paints nothing is shown the ghost stroke
+ok a stem that can be painted and is in no answer: 0,0,5
+ok none once a stem of my own is there
+ok nest tapped, then Hint: the second press at once: One stem is missing.
+ok it counts as one hint and paints nothing
+ok the next press paints a step or leaves it to the player: The last one is yours.
+ok and counts as before
+ok without a tap the first press says why: This way leads to the nest.
+ok the same drawing again, by Undo and a stroke
+ok a change after the tap: why again: This way leads to the nest.
+ok a tap on an ordinary stem lights that one
+ok and Hint says why: This way leads to the nest.
+ok the ghost, slowed down for its picture
+ok no console errors
+exit 0
