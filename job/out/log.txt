@@ -1,0 +1,5 @@
+added 2 packages in 2s
+ok 5: how far it gets is lit, the drop has its ring: Day 2 gets this far. A stem is missing.
+ok words in two rows, clear of the goals
+ok no console errors
+exit 0
