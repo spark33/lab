@@ -1,0 +1,9 @@
+added 2 packages in 1s
+ok the last win offers The shelf instead of Next
+ok the ending plays, with every plant there
+ok Fifteen plants from 45 stems. (expected 45)
+ok a still shelf draws no frames in 6 s
+ok after a reload the line stays and the ending does not play again
+ok Reed has its Next again
+ok no console errors
+exit 0
