@@ -1,0 +1,26 @@
+date 2027 1 4 9
+sharp
+size 390 844
+seed 5
+open level=1
+tap 195,300
+still
+shot reed-390
+open day=2027-01-04
+still
+shot mon-390
+open day=2027-01-10
+still
+shot sun-390
+size 360 640
+open day=2027-01-10
+still
+shot sun-360
+size 844 390
+open day=2027-01-10
+still
+shot sun-844
+size 1440 900
+open day=2027-01-10
+still
+shot sun-1440
