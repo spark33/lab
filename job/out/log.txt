@@ -1,0 +1,24 @@
+added 2 packages in 1s
+0.0s date 2027 1 4 9
+0.0s seed 7
+0.0s size 844 390
+0.0s open today
+7.2s still
+7.2s stroke 448,318 448,297 448,273
+18.4s stroke 448,318 426,310
+24.6s still
+32.3s shot w-win
+   {"name":"Mon 4 Jan","words":"3 stems, the fewest possible. A new one tomorrow.","spoken":"Solved","buttons":["Sound@499,25 (44x44)","The shelf@465,25 (44x44)","Play the days@345,366 (44x44)","Again@399,366 (69x44)","The shelf@475,366 (69x44)"]}
+33.7s stroke 448,318 448,297
+34.0s still
+34.0s shot w-after
+   {"name":"Mon 4 Jan","words":"3 stems, the fewest possible. A new one tomorrow.","spoken":"Solved","buttons":["Sound@499,25 (44x44)","The shelf@465,25 (44x44)","Play the days@345,366 (44x44)","Again@399,366 (69x44)","The shelf@475,366 (69x44)"]}
+34.1s date 2027 1 5 9
+34.1s open today
+38.9s still
+38.9s stroke 448,318 448,297
+45.0s stroke 448,297 426,285
+51.3s still
+51.7s shot w-play
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"0 of 2 drops","buttons":["Sound@499,25 (44x44)","The shelf@465,25 (44x44)","Undo@349,253 (46x44)","Clear@349,298 (46x44)","Hint@349,187 (46x44)","Play the days@345,366 (44x44)","Day 0@383,366 (44x44)","Day 1@412,366 (44x44)","Day 2@440,366 (44x44)","Day 3@468,366 (44x44)","Day 4@497,366 (44x44)"]}
+exit 0
