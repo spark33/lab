@@ -13,7 +13,7 @@ const T = {
   high: [0, 1, 1.35, 1.7],                     // damage by ridge height
   walls: [4, 8, 12],                           // rows of the three stone walls
   hp: 1.15, windows: 10, maxUp: 3, grow: 1, first: 1,
-  giantHeft: 5, giantCrush: 60, slickTime: 25, slick: 0.6, gap: 0.6, pace: 0.88, life: 0.5,
+  giantHeft: 5, giantCrush: 60, slickTime: 25, slick: 0.6, gap: 0.6, pace: 0.88, life: 0.5, easy: 0.65,
   joltR: 1.6, joltHit: .3, joltBig: .06, joltStun: .6,   // a body pile that becomes a ridge jolts everyone this near: a shell plate, a share of full health, a stagger
   bury: .5,                                    // a tower whose flag is buried (it stands on a ridge made of bodies) shoots at this share of its pace, until the flag moves to open ground
   mix: .5,                                     // extra damage for each OTHER kind of tower (bow, sling, hook, frost, kiln) that has already touched the creature
@@ -69,7 +69,7 @@ function waveDef(n) {
   base.forEach((b, i) => WAVES[b - 1].forEach(g => out.push([g[0], g[0] === 'giant' ? g[1] : Math.round(g[1] * k * .75), g[2] + i * 7, g[3] * .85])));
   return out;
 }
-const hpAt = (kind, n) => T.life * KINDS[kind].hp * Math.pow(T.hp, n - 1) * (n > 6 ? Math.pow(1 + T.late, Math.min(n, 15) - 6) : 1) * (n > 15 ? Math.pow(1.07, n - 15) : 1) * (PREY[kind] && n >= T.toughFrom ? T.tough : 1);
+const hpAt = (kind, n, easy) => (easy ? T.easy : 1) * T.life * KINDS[kind].hp * Math.pow(T.hp, n - 1) * (n > 6 ? Math.pow(1 + T.late, Math.min(n, 15) - 6) : 1) * (n > 15 ? Math.pow(1.07, n - 15) : 1) * (PREY[kind] && n >= T.toughFrom ? T.tough : 1);
 
 const X = i => i % W, Y = i => (i / W) | 0, at = (x, y) => x < 0 || y < 0 || x >= W || y >= H ? -1 : y * W + x;
 const cellOf = (x, y) => Math.max(0, Math.min(H - 1, Math.round(y))) * W + Math.max(0, Math.min(W - 1, Math.round(x)));
@@ -225,7 +225,7 @@ function start(s) {
 const platesOf = (kind, n) => KINDS[kind].bare ? 0 : T.shellAt.filter(w => n >= w).length;
 const soak = (o, by) => T.guard[Math.max(0, o.sh - (by === 'kiln' ? 2 : 0))];
 function spawn(s, kind) {
-  const K = KINDS[kind], hp = hpAt(kind, s.wave), fly = !!K.fly;
+  const K = KINDS[kind], hp = hpAt(kind, s.wave, s.opt.easy), fly = !!K.fly;
   const o = { id: s.id++, kind, x: fly ? s.mothX : 5, y: -1, hp, max: hp, pend: 0, c: -1, n: GATE, lane: K.big ? 0 : (rnd(s) - .5) * .56, dx: 0, dy: 1, age: 0, stun: 0, immune: 0, pull: null, hid: 0, slow: 1, ver: 0, dig: 0, sh: platesOf(kind, s.wave), gone: 0 };
   o.sh0 = o.sh; if (!fly) o.x += o.lane; s.cr.push(o); s.ev.push({ k: 'spawn', id: o.id, kind });
 }
@@ -356,7 +356,7 @@ function risks(s, high) {
    share = how much of their health the towers can take off while they are in the rings: time in the ring, pace, whole hits per creature. Under .6 about nine waves in ten let three or more in, from .6 on about one in fifty (work/round-moth-warning.md). Puts every flag back */
 function fliers(s) {
   const L = waveDef(s.wave + 1).filter(g => KINDS[g[0]].fly), n = L.reduce((a, g) => a + g[1], 0); if (n < 4) return null;
-  const kind = L[0][0], K = KINDS[kind], hp = hpAt(kind, s.wave + 1), dx = 5 - s.mothX, dy = 15.2, len = Math.hypot(dx, dy);
+  const kind = L[0][0], K = KINDS[kind], hp = hpAt(kind, s.wave + 1, s.opt.easy), dx = 5 - s.mothX, dy = 15.2, len = Math.hypot(dx, dy);
   const share = t => { const B = TOWERS[t.type]; if (!B.dmg) return 0; const r = radiusOf(t), off = Math.abs((t.mx - s.mothX) * dy - (t.my + .6) * dx) / len; if (off >= r) return 0; const P = power(t), hits = Math.ceil(hp / (B.dmg * P.dmg * (T.high[level(s, t.c)] || 1) * preyOf({ kind }, t.type)) - 1e-6);
     return ((n - 1) * L[0][3] * T.gap + 2 * Math.sqrt(r * r - off * off) / (K.v * T.pace)) * t.beat * (buried(s, t) ? T.bury : 1) / (B.cd * P.cd) / hits / n; };
   const now = s.towers.map(share); if (now.reduce((a, b) => a + b, 0) >= .6) return null;

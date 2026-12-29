@@ -28,7 +28,7 @@ const family = () => Hint.family(level, cards); // every stem of the plant, with
 function tapPlant(p) { // only shows, never edits: a tipped nest, or the stem in it, lights the way from the soil; any other stem lights the painted stem it copies; an empty drop shakes its head
   if (state !== 'play') return false; const hit = S.pick(...p); if (!hit) return false; if (hit.t === 'drop') { if (!calm.matches) S.shakeDrop(hit.k); return !calm.matches; }
   const all = family(), list = [], one = hit.t === 'stem' && !hit.nest; for (let s = hit.id ? all.get(hit.id) : [...all.values()].find((x) => x.k === hit.k); s; s = one ? null : s.up) list.unshift(s);
-  if (list.length) { S.showWay(list, calm.matches); if (one && !save.asked) { save.asked = 1; store(); drawText(); } $('live').textContent = one ? `It copies stem ${list[0].i + 1} of the ${list[0].c === 'B' ? 'white' : two() ? 'pink' : 'painted'} twig` : 'The way to the nest is lit'; } return list.length > 0; }
+  if (list.length) { S.showWay(list, calm.matches); if (one ? !save.asked : !save.nested) { save[one ? 'asked' : 'nested'] = 1; store(); drawText(); } $('live').textContent = one ? `It copies stem ${list[0].i + 1} of the ${list[0].c === 'B' ? 'white' : two() ? 'pink' : 'painted'} twig` : 'The way to the nest is lit'; } return list.length > 0; }
 const grow = (plant, mode, t0, step) => { const end = S.setPlant(plant, mode, t0, step); S.setRings(plant, mode); return end; };
 const show = (d, mode, t0, step) => grow(plantOn(d), calm.matches ? 'now' : mode, t0, step);
 const bare = () => grow(Object.assign({ days: level.days }, NONE), calm.matches ? 'now' : 'live');
@@ -40,7 +40,7 @@ const FIRST = () => ['Paint a stem on the pot.', (level.drops || []).length ? 'F
 const earned = () => { const w = kept().won; return !!w && !hinted() && Object.values(w).reduce((n, c) => n + c.stems.length, 0) <= level.par; }; // won before in the fewest stems without a hint: that stays, whatever is tried afterwards
 const hinted = () => (level.date && ((save.days || {})[level.date] || {}).hints) || 0; // presses on Hint, counted for the whole day: Clear and Again don't take them away
 const golden = () => !level.date && (save.gold || []).includes(level.id); // the first three levels won with the fewest stems say what the gold rim is
-const WHY = 'Tap the nest to see why.', teaches = () => level.id === 'arches', UNUSED = 'No white bud uses this twig yet.', SOIL = 'It grew into the soil.', ASK = 'Tap a branch to see its stem.', GIFT = 'Dotted stems stay.';
+const WHY = 'Tap the nest to see why.', teaches = () => level.id === 'arches' || (!!level.date && !save.nested), /* on a daily pot until a nest has been tapped once */ UNUSED = 'No white bud uses this twig yet.', SOIL = 'It grew into the soil.', ASK = 'Tap a branch to see its stem.', GIFT = 'Dotted stems stay.';
 const gift = () => !!level.date && (level.given || []).length > 0 && state === 'play' && used() === level.given.length; // a daily pot that comes with painted stems says so until the first own one
 const asking = () => level.id === 'fork' && !save.asked && state === 'play' && used() > 0; // said on Elder, which has no line of its own, until a branch has been tapped once
 // both twigs are the player's, the white one has stems, and no bud of the pink one is white: nothing the player paints on it can show
@@ -49,7 +49,7 @@ function goalText(why, say) { const has = (k) => (level[k] || []).length, own = 
   return [[has('drops') && 'Fill every drop.', has('blooms') && 'End a bud on every ring.', has('nests') && `Spare the nest${has('nests') > 1 ? 's' : ''}.`].filter(Boolean).join(' '), own, why && WHY].filter(Boolean); }
 const SHORT = () => [(level.drops || []).length && 'Fill drops', (level.blooms || []).length && 'end on rings', (level.nests || []).length && 'spare nests'].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) + '.';
 function drawText() {
-  const n = used(), won = state === 'won', tip = note || (gift() ? GIFT : ''); let rows = won ? result(n) : !n && !save.painted && !note ? FIRST() : goalText(teaches() && S.nests().some((g) => g.on), tip || (unused() && UNUSED) || (asking() && ASK)); const most = innerHeight < 700 ? 2 : 3; if (tip && rows.length > 1 && S.rowsFor(rows) > most) { rows[0] = SHORT(); if (S.rowsFor(rows) > most) rows = note ? [note] : goalText(false); } // the goals in fewer words; where that is still too long, a hint stands by itself
+  const n = used(), won = state === 'won', tip = note || (gift() ? GIFT : ''), why = teaches() && !(level.date && tip) && S.nests().some((g) => g.on); let rows = won ? result(n) : !n && !save.painted && !note ? FIRST() : goalText(why, tip || (unused() && UNUSED) || (asking() && ASK)); const most = innerHeight < 700 ? 2 : 3; if ((tip || (why && level.date)) && rows.length > 1 && S.rowsFor(rows) > most) { rows[0] = SHORT(); if (S.rowsFor(rows) > most) rows = note ? [note] : why ? [WHY] : goalText(false); } // the goals in fewer words; where that is still too long, a hint stands by itself
   S.setLine(rows, won, S.nests().some((g) => g.on)); $('goal').textContent = rows.join(' ');
   S.setCount(n, level.budget); }
 function drawTiles() {
@@ -211,6 +211,7 @@ function hop(dir, p) {
   const fk = key(...from), i = incoming(card, fk), tip = i >= 0 && !card.stems.some((s) => key(s[0], s[1]) === fk);
   if (tip && pen.hot === fk && key(card.stems[i][0], card.stems[i][1]) === tk) { // drawing back over the last stem takes it away, 70% of the way
     const a = px(...from), b = px(...to); if (((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / far(a, b) ** 2 < 0.7) return false; cutStem(fk); }
+  const old = card.stems.find((s) => { const a = key(s[0], s[1]), b = key(...E.stemEnd(s)); return (a === fk && b === tk) || (a === tk && b === fk); }); if (old && given(old)) pen.over = old; // a painted stem the stroke went along
   pen.cur = to; pen.no = false; warm(p);
   return true; }
 function up(e) {
@@ -221,6 +222,7 @@ function up(e) {
     if (blank() && far(p.real, S.soilPoint()) < Math.max(24, S.step() * 0.45)) said = hello(); else if (q) said = tapPlant(q.p); else if ((out = onPale(p.real, p.on))) cutStem(key(...E.stemEnd(out)));
     else if (p.on.stem >= 0) { const s = cards[tab].stems[p.on.stem]; if (given(s)) said = stays(s); else cutStem(key(...E.stemEnd(s))); } else if (p.on.joint) said = tapJoint(p.on.joint); }
   pen = null; S.aimAt(null); S.wetLine(0, 0, null); brushSound(0); if (level.date && changed && flat(p.before) !== flat(cards)) kept().turn = 0; settle(p.before); if (fitLater) resized();
+  if (lifted && !said && p.over && !p.no && state === 'play' && flat(p.before) === flat(cards)) said = stays(p.over); // a stroke along a painted stem that changed nothing gets the same answer as a tap on it
   if (lifted && !said && state === 'play' && blank() && flat(p.before) === flat(cards)) { S.ghostStroke(calm.matches); rest(6); } } // a touch that painted nothing is shown the stroke
 function tapJoint(j) { // buds can be taken off from Horsetail (level 8) on, where the game teaches it
   const k = key(...j), card = cards[tab]; if (k === '0,0') return !card.stems.length && hello();

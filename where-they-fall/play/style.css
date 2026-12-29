@@ -9,6 +9,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #top>*{pointer-events:auto}
 #wave{font-size:19px;font-weight:700;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
 #wave small{font-weight:400;font-size:15px}
+#acts.wrap{flex-wrap:wrap;justify-content:center}#acts.wrap button{white-space:nowrap}
+#wave em{display:block;font-style:normal;font-weight:400;font-size:13px;line-height:1.1}
+#end p.note,p.note{font-size:15px;margin:8px auto 0;text-align:center;text-shadow:0 1px 3px #000c,0 0 14px #000a}
+#endn:empty{display:none}
 #lit{display:grid;grid-template-columns:repeat(5,9px);gap:3px;padding:4px;background:#1c1b15cc;border-radius:3px}
 #lit i{width:9px;height:9px;background:#4a4a45;transition:background .4s}
 #lit i.on{background:var(--gold)}
@@ -23,9 +27,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #say{position:fixed;left:0;right:0;top:calc(56px + env(safe-area-inset-top));margin:auto;padding:0 10px;font-size:16px;line-height:1.25;text-align:center;max-width:44ch;text-wrap:balance;text-shadow:0 1px 3px #000c,0 0 14px #000a;pointer-events:none;min-height:0}
 #say:empty{display:none}
 #dock{flex-flow:row wrap;justify-content:center}#next{flex:0 0 100%}#acts{display:flex;gap:10px}
-#go,#free,#alt,#enda button{min-height:48px;padding:0 24px;border-radius:8px;background:var(--chalk);color:var(--peat);font-weight:700;font-size:18px;box-shadow:0 3px 0 #8d8672,0 6px 16px #0007;transition:transform .08s,box-shadow .08s}
-#go:active,#free:active,#alt:active,#enda button:active{transform:translateY(3px);box-shadow:0 0 0 #8d8672}
-#alt,#enda button+button{background:var(--moss);color:var(--chalk);box-shadow:0 3px 0 #15150f,0 6px 16px #0007}
+#go,#free,#alt,#easy,#enda button{min-height:48px;padding:0 24px;border-radius:8px;background:var(--chalk);color:var(--peat);font-weight:700;font-size:18px;box-shadow:0 3px 0 #8d8672,0 6px 16px #0007;transition:transform .08s,box-shadow .08s}
+#go:active,#free:active,#alt:active,#easy:active,#enda button:active{transform:translateY(3px);box-shadow:0 0 0 #8d8672}
+#alt,#easy,#enda button+button{background:var(--moss);color:var(--chalk);box-shadow:0 3px 0 #15150f,0 6px 16px #0007}
 #free{padding:0 18px;background:var(--gold);box-shadow:0 3px 0 #8a5f14,0 6px 16px #0007;white-space:nowrap}#free:active{box-shadow:0 0 0 #8a5f14}
 #skip{min-height:48px;padding:0 6px;font-size:15px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-shadow:0 1px 3px #000c,0 0 14px #000a}#go{white-space:nowrap}
 #next{display:flex;gap:14px;align-items:flex-end;justify-content:center;text-shadow:0 1px 3px #000c}
