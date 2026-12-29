@@ -1,0 +1,29 @@
+added 2 packages in 2s
+0.0s seed 14
+0.0s open level=15
+5.5s stroke 239,694 239,653
+15.9s stroke 239,653 286,625
+24.8s stroke 286,625 286,571
+33.7s still
+34.2s shot g1
+   {"name":"Seed Pod","words":"Fill every drop. Spare the nests.","spoken":"0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+34.9s stroke 239,653 192,625
+41.4s stroke 192,625 192,571
+53.4s wait 2500
+55.9s shot g2
+   {"name":"Seed Pod","words":"Fill every drop. Spare the nests.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Play the days@38,794 (50x52)","Skip@299,794 (150x58)"]}
+57.6s still
+63.7s shot g3
+   {"name":"Seed Pod","words":"5 stems, the fewest possible.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Play the days@38,794 (50x52)","Again@147,794 (142x58)","The shelf@303,794 (142x58)"]}
+64.9s tap 303,797
+64.9s wait 1500
+66.4s shot g4
+   {"name":"The shelf","words":"Fifteen plants from 45 stems.","spoken":"Solved","buttons":["Reed, solved in 1 stem, the fewest@70,160 (125x134)","Bent Grass, solved in 2 stems, the fewest@195,160 (125x134)","Clover, solved in 2 stems, the fewest@320,160 (125x134)","Elder, solved in 3 stems, the fewest@70,299 (125x134)","Bamboo, solved in 3 stems, the fewest@195,299 (125x134)","Bramble, solved in 3 stems, the fewest@320,299 (125x134)","Larch, solved in 3 stems, the fewest@70,437 (125x134)","Horsetail, solved in 2 stems, the fewest@195,437 (125x134)","Spruce, solved in 4 stems, the fewest@320,437 (125x134)","Hawthorn, solved in 3 stems, the fewest@70,576 (125x134)","Yew, solved in 4 stems, the fewest@195,576 (125x134)","Dogwood, solved in 1 stem, the fewest@320,576 (125x134)","Thistle, solved in 4 stems, the fewest@70,715 (125x134)","Rowan, solved in 5 stems, the fewest@195,715 (125x134)","Seed Pod, solved in 5 stems, the fewest@320,715 (125x134)"]}
+67.9s still
+72.5s shot g5
+   {"name":"The shelf","words":"Fifteen plants from 45 stems.","spoken":"Solved","buttons":["Reed, solved in 1 stem, the fewest@70,160 (125x134)","Bent Grass, solved in 2 stems, the fewest@195,160 (125x134)","Clover, solved in 2 stems, the fewest@320,160 (125x134)","Elder, solved in 3 stems, the fewest@70,299 (125x134)","Bamboo, solved in 3 stems, the fewest@195,299 (125x134)","Bramble, solved in 3 stems, the fewest@320,299 (125x134)","Larch, solved in 3 stems, the fewest@70,437 (125x134)","Horsetail, solved in 2 stems, the fewest@195,437 (125x134)","Spruce, solved in 4 stems, the fewest@320,437 (125x134)","Hawthorn, solved in 3 stems, the fewest@70,576 (125x134)","Yew, solved in 4 stems, the fewest@195,576 (125x134)","Dogwood, solved in 1 stem, the fewest@320,576 (125x134)","Thistle, solved in 4 stems, the fewest@70,715 (125x134)","Rowan, solved in 5 stems, the fewest@195,715 (125x134)","Seed Pod, solved in 5 stems, the fewest@320,715 (125x134)"]}
+73.5s open shelf
+76.8s still
+78.3s shot g6
+   {"name":"The shelf","words":"Fifteen plants from 45 stems.","spoken":"","buttons":["Reed, solved in 1 stem, the fewest@70,160 (125x134)","Bent Grass, solved in 2 stems, the fewest@195,160 (125x134)","Clover, solved in 2 stems, the fewest@320,160 (125x134)","Elder, solved in 3 stems, the fewest@70,299 (125x134)","Bamboo, solved in 3 stems, the fewest@195,299 (125x134)","Bramble, solved in 3 stems, the fewest@320,299 (125x134)","Larch, solved in 3 stems, the fewest@70,437 (125x134)","Horsetail, solved in 2 stems, the fewest@195,437 (125x134)","Spruce, solved in 4 stems, the fewest@320,437 (125x134)","Hawthorn, solved in 3 stems, the fewest@70,576 (125x134)","Yew, solved in 4 stems, the fewest@195,576 (125x134)","Dogwood, solved in 1 stem, the fewest@320,576 (125x134)","Thistle, solved in 4 stems, the fewest@70,715 (125x134)","Rowan, solved in 5 stems, the fewest@195,715 (125x134)","Seed Pod, solved in 5 stems, the fewest@320,715 (125x134)"]}
+exit 0
