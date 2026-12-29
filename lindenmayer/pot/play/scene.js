@@ -375,21 +375,21 @@ export function wiggle(...list) { // the buds painted at these nodes shake their
   if (fly) land(); const card = lastCard, n = E.nodes(card); list = list.filter(([q, r]) => (key(q, r) === '0,0' ? !card.stems.length : card.buds[key(q, r)])); if (!list.length) return; drawPot(card, list.map((p) => key(...p)));
   wig = { t: now(), k: key(...list[0]), all: list.map(([q, r], i) => { const k = key(q, r), start = k === '0,0', [x, y] = spot(q, r), p = budPs[i] || (budPs[i] = patch(1.5, 192, 0.03)); p.draw((c, u) => budShape(c, u, 0, 0, 0, start ? hand === 'B' : card.buds[k] === 'B')); return { p, x, y: y + (start ? 0.06 * U : 0), turn: n[k] * Math.PI / 3 }; }) }; poke(wig.t + 0.7); }
 let nodAt = -99; export function nod() { nodAt = now(); poke(nodAt + 0.7); } // the bud in the soil shakes its head like the painted one
-export function ghostStroke(calm) { ghost = { t: now() - (calm ? 0.5 : 0), n: -1 }; poke(ghost.t + 1.9); }
+export function ghostStroke(calm, s = [0, 0, 0]) { ghost = { t: now() - (calm ? 0.5 : 0), n: -1, s }; poke(ghost.t + 1.9); }
 export function unghost() { if (ghost) { ghost = null; ghostP.m.visible = false; poke(now() + 0.02); } }
 export function aimAt(d, calm) { // the dot the finger is heading for swells
   if ((d && key(...d)) === (aim && key(...aim))) return; aim = d; if (!d) { dotP.m.visible = false; poke(now() + 0.02); return; } aimed.a = aimed.b = 1; aimed.t = 0; go(aimed, 1.8, now(), calm ? 0 : 0.14); }
-export const hint = () => ({ dot: aim && aim.slice(), size: aim ? val(aimed, now()) : 1, wiggle: wig && wig.k, ghost: !!ghost, soil: now() - nodAt < 0.65, card: !!cardWig });
+export const hint = () => ({ dot: aim && aim.slice(), size: aim ? val(aimed, now()) : 1, wiggle: wig && wig.k, ghost: !!ghost, stroke: ghost && ghost.s, soil: now() - nodAt < 0.65, card: !!cardWig });
 function poseHand(t) {
   { const d = t - nodAt; uni.uNod.value = d >= 0 && d < 0.65 ? 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8) : 0; }
   if (fly) { const x = Math.min(1, (t - fly.t) / 0.25), e = ease(x); if (x >= 1) land(); else fly.way.forEach(([a, b], i) => { const m = flyers[i], Z = 2, k = (D - Z) / D / S0, u = a[2] + (b[2] - a[2]) * e; m.position.copy(at(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + (i ? 24 : -24) * Math.sin(x * 3.1416), Z)); m.scale.setScalar(u * k); m.visible = true; }); }
   if (wig) { const d = t - wig.t; if (d > 0.65) drawPot(lastCard); else for (const w of wig.all) w.p.put(w.x, w.y, w.turn + 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8), 1 + 0.14 * Math.sin(Math.min(1, d / 0.4) * 3.14)); }
   if (cardWig && !fly) { const d = t - cardWig.t; if (d > 0.65) { cardWig = null; drawCard(); } else if (d >= 0) drawCard(other, false, 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8)); }
   if (aim) dotP.put(...spot(...aim), 0, val(aimed, t)); poseFlash(t);
-  if (ghost) { const d = t - ghost.t, f = Math.min(1, d / 0.5), e = 1 - (1 - f) ** 2; if (d > 1.8) return unghost();
-    if (ghost.n !== f) { ghost.n = f; ghostP.draw((c, u) => { const y0 = u * 0.75, pts = []; for (let i = 0; i <= 12; i++) { const k = i / 12 * e; pts.push([Math.sin(k * 3.14) * 0.05 * u, y0 - k * u]); } rnd(3); brush(c, pts, u * 0.24, COBALT); budShape(c, u, 0, y0 - e * u, 0, hand === 'B'); c.globalCompositeOperation = 'destination-out'; budShape(c, u, 0, y0 - u * 0.06, 0, false); c.globalCompositeOperation = 'source-over'; }); // behind the real bud
+  if (ghost) { const d = t - ghost.t, f = Math.min(1, d / 0.5), e = 1 - (1 - f) ** 2; if (d > 1.8) return unghost(); const [q, r, dir] = ghost.s, k0 = key(q, r), root = k0 === '0,0', a = dir * Math.PI / 3; // s: the stem it shows, straight up from the soil unless told otherwise
+    if (ghost.n !== f) { ghost.n = f; ghostP.draw((c, u) => { const y0 = u * 0.75, pts = []; for (let i = 0; i <= 12; i++) { const k = i / 12 * e; pts.push([Math.sin(k * 3.14) * 0.05 * u, y0 - k * u]); } rnd(3); brush(c, pts, u * 0.24, COBALT); budShape(c, u, 0, y0 - e * u, 0, hand === 'B'); c.globalCompositeOperation = 'destination-out'; if (root ? !lastCard.stems.length : lastCard.buds[k0]) budShape(c, u, 0, y0 - (root ? u * 0.06 : 0), E.nodes(lastCard)[k0] - dir, false); c.globalCompositeOperation = 'source-over'; }); // behind the real bud
     }
-    ghostP.m.material.opacity = 0.55 * (1 - Math.min(1, Math.max(0, (d - 1.0) / 0.8))); const [x, y] = spot(0, 0); ghostP.put(x, y + 0.75 * U, 0, 1); } }
+    ghostP.m.material.opacity = 0.55 * (1 - Math.min(1, Math.max(0, (d - 1.0) / 0.8))); const [x, y] = spot(q, r); ghostP.put(x + 0.75 * U * Math.sin(a), y + 0.75 * U * Math.cos(a), a, 1); } }
 export function wetLine(q, r, p) { // the wet stroke from a joint to the finger (pot coordinates), laid on the curve of the pot
   if (!p) { if (wet.visible) { wet.visible = false; poke(now() + 0.02); } return; }
   const [a, b] = toXY(q, r), x0 = a * U, y0 = ROOT + b * U, L = Math.hypot(p[0] - x0, p[1] - y0) || 0.01, dx = (p[0] - x0) / L, dy = (p[1] - y0) / L, hw = U * 0.115; let o = 0;
