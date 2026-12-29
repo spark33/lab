@@ -1,0 +1,24 @@
+seed 8
+open level=9
+stroke 240,694 240,653
+stroke 240,653 240,600
+still
+shot f1
+stroke 240,653 193,625
+stroke 240,653 287,625
+still
+shot f2
+tap 193,625
+tap 287,625
+still
+shot f3
+seed 10
+open level=11
+stroke 229,694 229,653
+stroke 229,653 182,678
+stroke 229,653 276,678
+still
+shot f4
+stroke 229,653 229,600
+still
+shot f5
