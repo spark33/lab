@@ -1,0 +1,21 @@
+seed 14
+open level=15
+stroke 239,694 239,653
+stroke 239,653 286,625
+stroke 286,625 286,571
+still
+shot g1
+stroke 239,653 192,625
+stroke 192,625 192,571
+wait 2500
+shot g2
+still
+shot g3
+tap 303,797
+wait 1500
+shot g4
+still
+shot g5
+open shelf
+still
+shot g6
