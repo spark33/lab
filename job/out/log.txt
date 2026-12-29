@@ -1,0 +1,17 @@
+added 2 packages in 1s
+ok 1 painted stem at the start, nothing to clear
+ok it says that the painted stems stay: Fill every drop. Spare the nest. Dotted stems stay.
+ok a tap on it takes nothing away
+ok it shakes
+ok and says so
+ok a stroke back over it takes nothing away
+ok and leaves nothing to undo
+ok a stem of my own on it
+ok the line goes with my first stem
+ok a stroke back takes only my own
+ok Clear brings the start back, with its bud
+ok Undo brings my stem back
+ok won by strokes
+ok Again brings the start back
+ok no console errors
+exit 0
