@@ -1,0 +1,16 @@
+size 390 844
+date 2027 1 4 9
+date 2027 1 5 9
+open
+still
+tap 195,711
+still
+tap 122,754
+wait 500
+stroke 173,665 173,650 173,630
+wait 500
+stroke 173,680 195,666 217,653
+wait 500
+stroke 173,680 150,666 129,653
+still
+shot a1
