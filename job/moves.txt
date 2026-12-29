@@ -1,0 +1,20 @@
+open
+stroke 240,694 240,653
+still
+shot h1
+tap 303,797
+still
+shot h2
+seed 5
+open level=6
+stroke 228,694 228,653
+stroke 228,653 228,600
+stroke 228,600 275,571
+still
+shot h3
+tap 306,52
+still
+shot h4
+tap 80,250
+still
+shot h5
