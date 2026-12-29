@@ -1,0 +1,1 @@
+{"shard":0,"solo":18167,"pinkDone":18167,"pinkAll":195222,"tried":261756,"cut":91998,"sec":38.024,"note":"pink twigs using the whole budget alone not included","answers":[]}
