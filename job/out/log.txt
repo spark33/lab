@@ -1,0 +1,19 @@
+added 2 packages in 3s
+0.0s size 390 844
+0.0s date 2027 1 4 9
+0.0s date 2027 1 5 9
+0.0s open
+7.2s still
+7.2s tap 195,711
+9.5s still
+12.8s tap 122,754
+14.5s wait 500
+15.1s stroke 173,665 173,650 173,630
+33.0s wait 500
+33.5s stroke 173,680 195,666 217,653
+48.9s wait 500
+49.4s stroke 173,680 150,666 129,653
+63.6s still
+63.6s shot a1
+   {"name":"Tue 5 Jan","words":"Fill every drop.","spoken":"1 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@48,754 (70x46)","Clear@122,754 (70x46)","Hint@196,754 (70x46)","Play the days@36,804 (46x52)","Day 0@174,804 (50x52)","Day 1@232,804 (50x52)","Day 2@290,804 (50x52)","Day 3@348,804 (50x52)"]}
+exit 0
