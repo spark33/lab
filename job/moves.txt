@@ -1,0 +1,22 @@
+seed 6
+open level=7
+stroke 239,694 239,653
+stroke 239,653 192,625
+still
+shot e1
+tap 45,350
+still
+shot e2
+stroke 239,653 239,600
+still
+shot e3
+seed 13
+open level=14
+stroke 234,694 234,653
+stroke 234,653 187,625
+stroke 234,653 281,625
+still
+shot e4
+tap 45,465
+still
+shot e5
