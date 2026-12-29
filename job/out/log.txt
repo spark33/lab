@@ -1,0 +1,17 @@
+added 2 packages in 1s
+   day 5 strokes 0,0,0 1,0,0 1,0,1
+ok the way to the nest is lit, nothing painted
+ok its copies stand out, one stem on the pot: Fill every drop. Spare the nest. This stem, twice, leads to the nest.
+ok the light stays and nothing is drawn while it stands
+ok the wrong stem is only shown
+ok Fill every drop. Spare the nest. Try it without this stem.
+ok the third time one step is painted: Fill every drop. Spare the nest. A new stem in its place.
+ok an empty pot: a ring around an empty drop
+ok Fill every drop. Buds copy your twig. Day 3 can get here.
+ok then the joint: Fill every drop. The next stem starts here.
+ok then one stem: Fill every drop. The next stem is painted.
+ok no second step before a move of my own: Fill every drop. Your turn: try a stem yourself.
+ok a change takes the mark and the words away
+ok and the next press starts at the first again
+ok no console errors
+exit 0
