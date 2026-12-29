@@ -1,0 +1,5 @@
+added 2 packages in 2s
+ok 390: all on screen, Hint at least 44 px and free of the others 
+ok 390: words, goals and Hint keep apart
+ok no console errors
+exit 0
