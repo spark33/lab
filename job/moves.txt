@@ -1,0 +1,175 @@
+tap 488 1544
+wait 1
+drag 390 714 332 805
+wait 1
+tap 390 1616
+wait 8
+tap 390 1616
+wait 31
+tap 390 1040
+wait 2
+tap 630 750
+wait 1
+tap 270 1616
+wait 1
+tap 556 1616
+wait 1
+tap 260 1616
+wait 1
+tap 390 1616
+wait 7
+tap 390 1616
+wait 1
+wait 6
+tap 390 1616
+wait 30
+tap 390 1060
+wait 1
+tap 505 650
+wait 1
+tap 270 1616
+wait 1
+tap 556 1616
+wait 1
+tap 260 1616
+wait 6
+tap 390 1616
+wait 6
+tap 390 1616
+wait 6
+tap 390 1616
+wait 2
+tap 635 715
+wait 1
+drag 450 592 390 740
+wait 1
+tap 390 1616
+wait 7
+tap 390 1616
+wait 6
+tap 390 1616
+wait 50
+tap 390 1040
+wait 1
+tap 330 720
+wait 1
+tap 270 1616
+wait 1
+drag 390 868 392 700
+wait 1
+tap 570 1616
+wait 1
+tap 570 1616
+wait 1
+tap 300 1616
+wait 8
+tap 390 1616
+wait 7
+tap 390 1616
+wait 45
+tap 390 1500
+wait 1
+tap 330 900
+wait 1
+tap 270 1616
+wait 1
+drag 567 712 440 850
+wait 1
+tap 300 1616
+wait 1
+tap 390 1616
+wait 5
+wait 6
+wait 45
+tap 390 1280
+wait 1
+tap 450 680
+wait 1
+tap 270 1616
+wait 1
+shot w7ready
+tap 570 1616
+wait 1
+tap 570 1616
+wait 1
+shot w7set
+tap 300 1616
+wait 9
+shot w7mid
+tap 390 1616
+wait 7
+tap 390 1616
+wait 7
+shot w7late
+tap 390 1616
+wait 60
+shot w7end
+tap 390 1000
+wait 1
+tap 335 520
+wait 1
+tap 270 1616
+wait 1
+shot w8ready
+tap 570 1616
+wait 1
+tap 570 1616
+wait 1
+shot w8set
+tap 300 1616
+wait 9
+shot w8mid
+tap 390 1616
+wait 7
+tap 390 1616
+wait 7
+shot w8late
+tap 390 1616
+wait 60
+shot w8end
+tap 390 1000
+wait 1
+tap 510 830
+wait 1
+tap 270 1616
+wait 1
+shot w9ready
+tap 570 1616
+wait 1
+tap 570 1616
+wait 1
+shot w9set
+tap 300 1616
+wait 9
+shot w9mid
+tap 390 1616
+wait 7
+tap 390 1616
+wait 7
+shot w9late
+tap 390 1616
+wait 60
+shot w9end
+tap 390 1000
+wait 1
+tap 390 690
+wait 1
+tap 270 1616
+wait 1
+shot w10ready
+tap 570 1616
+wait 1
+tap 570 1616
+wait 1
+shot w10set
+tap 300 1616
+wait 9
+shot w10mid
+tap 390 1616
+wait 7
+tap 390 1616
+wait 7
+shot w10late
+tap 390 1616
+wait 60
+shot w10end
