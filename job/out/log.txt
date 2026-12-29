@@ -1,0 +1,21 @@
+added 2 packages in 3s
+0.0s date 2027 1 4 9
+0.0s seed 7
+0.0s size 360 640
+0.0s open today
+6.0s still
+6.0s stroke 237,512 237,474 237,430
+17.7s stroke 237,512 197,497
+24.8s still
+32.4s shot s-win
+   {"name":"Mon 4 Jan","words":"3 stems, the fewest possible. A new one tomorrow.","spoken":"Solved","buttons":["Sound@325,37 (44x44)","The shelf@281,37 (44x44)","Play the days@35,594 (46x48)","Again@136,594 (131x54)","The shelf@280,594 (131x54)"]}
+33.9s wait 3000
+36.9s still
+36.9s shot s-win2
+   {"name":"Mon 4 Jan","words":"3 stems, the fewest possible. A new one tomorrow.","spoken":"Solved","buttons":["Sound@325,37 (44x44)","The shelf@281,37 (44x44)","Play the days@35,594 (46x48)","Again@136,594 (131x54)","The shelf@280,594 (131x54)"]}
+36.9s open shelf
+39.3s still
+39.3s wait 3000
+42.3s shot s-shelf2
+   {"name":"The shelf","words":"","spoken":"","buttons":["Reed, solved in 1 stem, the fewest@65,100 (115x84)","Bent Grass, solved in 2 stems, the fewest@180,100 (115x84)","Clover, solved in 2 stems, the fewest@295,100 (115x84)","Elder, solved in 3 stems, the fewest@65,188 (115x84)","Bamboo, solved in 3 stems, the fewest@180,188 (115x84)","Bramble, solved in 3 stems, the fewest@295,188 (115x84)","Larch, solved in 3 stems, the fewest@65,276 (115x84)","Horsetail, open@180,276 (115x84)","Spruce, not open yet@295,276 (115x84)","Hawthorn, not open yet@65,364 (115x84)","Yew, not open yet@180,364 (115x84)","Dogwood, not open yet@295,364 (115x84)","Thistle, not open yet@65,452 (115x84)","Rowan, not open yet@180,452 (115x84)","Seed Pod, not open yet@295,452 (115x84)","Today, Mon 4 Jan, solved in 3 stems, the fewest@180,569 (212x138)"]}
+exit 0
