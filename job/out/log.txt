@@ -1,0 +1,7 @@
+added 2 packages in 1s
+ok 22 January is the last day: solved, no tag for tomorrow
+ok the day before still has a tomorrow
+ok 23 January: That was the last twig. You can still play these seven.
+ok the first week, all solved
+ok no console errors
+exit 0
