@@ -1,0 +1,15 @@
+added 2 packages in 1s
+ok 04 e01: starts with 3 painted, 2 to add, 2 days
+ok 04: larch, not the plant of the day before
+ok 04: 5 stems, the fewest possible. A new one tomorrow.
+ok 05 e07: starts with 2 painted, 2 to add, 3 days
+ok 05: thistle, not the plant of the day before
+ok 05: 4 stems, the fewest possible. A new one tomorrow.
+ok 06 e06: starts with 0 painted, 3 to add, 3 days
+ok 06: arms, not the plant of the day before
+ok 06: 3 stems, the fewest possible. A new one tomorrow.
+ok 07 e09: starts with 1 painted, 3 to add, 3 days
+ok 07: dogwood, not the plant of the day before
+ok 07: 4 stems, the fewest possible. A new one tomorrow.
+ok no console errors
+exit 0
