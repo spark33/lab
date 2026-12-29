@@ -1,0 +1,16 @@
+PASS labels: 390: the first ridge is named {"n":1,"id":"bury","t":"Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road.","box":[87,303,107,205],"towers":0,"flags":0,"ridges":0,"lead":138,"inside":true}
+PASS labels: 390: in its own words "Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road."
+PASS labels: 390: crowded, wave 2 {"n":1,"id":"soft","t":"Shells gone by here","box":[27,145,400,418],"towers":0,"flags":0,"ridges":0,"lead":26,"inside":true}
+PASS labels: 390: crowded, wave 4 {"n":1,"id":"risk0","t":"Nothing passes here","box":[6,160,382,406],"towers":0,"flags":0,"ridges":0,"lead":24,"inside":true}
+PASS labels: 390: crowded, wave 6 {"n":1,"id":"risk0","t":"Nothing passes here","box":[6,160,288,312],"towers":0,"flags":0,"ridges":0,"lead":39,"inside":true}
+PASS labels: 320: the first ridge is named {"n":1,"id":"bury","t":"Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road.","box":[52,268,395,493],"towers":0,"flags":0,"ridges":0,"lead":190,"inside":true}
+PASS labels: 320: in its own words "Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road."
+PASS labels: 320: crowded, wave 2 {"n":1,"id":"soft","t":"Shells gone by here","box":[6,124,248,266],"towers":0,"flags":0,"ridges":0,"lead":20,"inside":true}
+PASS labels: 320: crowded, wave 4 {"n":1,"id":"risk0","t":"Nothing passes here","box":[6,160,297,321],"towers":0,"flags":0,"ridges":0,"lead":29,"inside":true}
+PASS labels: 320: crowded, wave 6 {"n":1,"id":"risk0","t":"Nothing passes here","box":[6,160,293,317],"towers":0,"flags":0,"ridges":0,"lead":82,"inside":true}
+PASS labels: 1440: the first ridge is named {"n":1,"id":"bury","t":"Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road.","box":[476,692,155,253],"towers":0,"flags":0,"ridges":0,"lead":46,"inside":true}
+PASS labels: 1440: in its own words "Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road."
+PASS labels: 1440: crowded, wave 2 {"n":1,"id":"soft","t":"Shells gone by here","box":[532,650,368,386],"towers":0,"flags":0,"ridges":0,"lead":34,"inside":true}
+PASS labels: 1440: crowded, wave 4 {"n":1,"id":"risk0","t":"Nothing passes here","box":[495,649,388,412],"towers":0,"flags":0,"ridges":0,"lead":34,"inside":true}
+PASS labels: 1440: crowded, wave 6 {"n":1,"id":"risk0","t":"Nothing passes here","box":[374,528,281,305],"towers":0,"flags":0,"ridges":0,"lead":34,"inside":true}
+part labels exit 0
