@@ -1,0 +1,22 @@
+added 2 packages in 2s
+0.0s date 2027 1 9 9
+0.0s open day=2027-01-09
+6.6s still
+6.6s stroke 195,628 195,579
+18.7s still
+22.2s wait 500
+22.7s shot s3
+   {"name":"Sat 9 Jan","words":"Fill every drop. Spare the nests.","spoken":"2 of 3 drops, a nest is touched","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@48,754 (70x46)","Clear@122,754 (70x46)","Hint@196,754 (70x46)","Play the days@38,804 (50x52)","Day 0@174,804 (50x52)","Day 1@232,804 (50x52)","Day 2@290,804 (50x52)","Day 3@348,804 (50x52)"]}
+24.8s tap 48,754
+26.5s wait 500
+27.0s stroke 240,603 240,552
+38.9s still
+40.3s wait 500
+40.8s shot s4
+   {"name":"Sat 9 Jan","words":"Fill every drop. Spare the nests.","spoken":"1 of 3 drops, a nest is touched","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@48,754 (70x46)","Clear@122,754 (70x46)","Hint@196,754 (70x46)","Play the days@38,804 (50x52)","Day 0@174,804 (50x52)","Day 1@232,804 (50x52)","Day 2@290,804 (50x52)","Day 3@348,804 (50x52)"]}
+42.4s open shelf&day=2027-01-09
+45.9s still
+45.9s wait 900
+46.8s shot shelf2
+   {"name":"The shelf","words":"","spoken":"","buttons":["Reed, solved in 1 stem, the fewest@70,145 (125x104)","Bent Grass, solved in 2 stems, the fewest@195,145 (125x104)","Clover, solved in 2 stems, the fewest@320,145 (125x104)","Elder, solved in 3 stems, the fewest@70,255 (125x104)","Bamboo, solved in 3 stems, the fewest@195,255 (125x104)","Bramble, open@320,255 (125x104)","Larch, not open yet@70,364 (125x104)","Seed Pod, not open yet@195,364 (125x104)","Horsetail, not open yet@320,364 (125x104)","Spruce, not open yet@70,473 (125x104)","Hawthorn, not open yet@195,473 (125x104)","Yew, not open yet@320,473 (125x104)","Dogwood, not open yet@70,583 (125x104)","Thistle, not open yet@195,583 (125x104)","Rowan, not open yet@320,583 (125x104)","Today, Sat 9 Jan, open@226,711 (216x140)","Yesterday, Fri 8 Jan, solved in 4 stems@62,711 (108x140)","Monday 4 January, not solved@65,815 (52x56)","Tuesday 5 January, not solved@117,815 (52x56)","Wednesday 6 January, solved@169,815 (52x56)","Thursday 7 January, not solved@221,815 (52x56)","Friday 8 January, solved@273,815 (52x56)","Today, Saturday 9 January, not solved@325,815 (52x56)"]}
+exit 0
