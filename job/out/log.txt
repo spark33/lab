@@ -1,0 +1,17 @@
+added 2 packages in 2s
+ok wed starts empty
+ok wed: days 0,1,2,3 and play are there, it grows 3
+ok the row stands
+ok day 1 can be chosen
+ok the first stem still shows the last day, not 3
+ok with a stem on the pot a chosen day stays
+ok after Clear the days stay
+ok a stem during play on an empty pot shows the last day
+ok sat starts empty
+ok sat: days 0,1,2,3 and play are there, it grows 3
+ok the row stands
+ok sun starts empty
+ok sun: days 0,1,2,3,4 and play are there, it grows 4
+ok the row stands
+ok no console errors
+exit 0
