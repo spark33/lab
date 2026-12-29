@@ -1,0 +1,20 @@
+added 2 packages in 2s
+ok the pot on the counter opens the day
+ok the name is the day
+ok there is a Hint
+ok one stem
+ok reload keeps the drawing
+ok the answer is found
+ok 5 stems, the fewest possible. A new one tomorrow.
+ok Again and The shelf
+ok Today, Mon 4 Jan, solved in 5 stems, the fewest
+ok the save of the fifteen levels is unchanged
+ok the day is saved under its date
+ok solved, it opens in its end view
+ok Again gives the pot as it started
+ok after Again the counter still has the solved plant
+ok Reed still has its Next
+ok the pictures come back from storage
+ok still unchanged
+ok no console errors
+exit 0
