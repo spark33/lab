@@ -1,0 +1,23 @@
+date 2027 1 4 9
+size 390 844
+seed 5
+open day=2027-01-04
+still
+shot g4-390
+size 360 640
+open day=2027-01-04
+still
+shot g4-360
+open day=2027-01-05
+still
+shot g5-360
+open day=2027-01-07
+still
+shot g7-360
+open day=2027-01-08
+still
+shot g8-360
+size 844 390
+open day=2027-01-05
+still
+shot g5-844
