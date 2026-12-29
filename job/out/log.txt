@@ -1,0 +1,41 @@
+added 2 packages in 1s
+0.0s date 2027 1 6 9
+0.0s seed 7
+0.0s size 390 844
+0.0s open today
+4.5s still
+4.5s stroke 228,693 181,678
+11.9s stroke 228,693 275,678 321,647
+27.0s still
+28.0s shot w6
+   {"name":"Wed 6 Jan","words":"Fill every drop. Spare the nest.","spoken":"2 of 2 drops, a nest is touched","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+28.7s tap 45,481
+30.8s still
+33.6s shot w7hint
+   {"name":"Wed 6 Jan","words":"Fill every drop. Spare the nest. This stem is in the way.","spoken":"This stem is in the way.","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+34.7s tap 45,481
+34.8s still
+36.9s shot w8hint
+   {"name":"Wed 6 Jan","words":"Fill every drop. Spare the nest. A new stem in its place.","spoken":"A new stem in its place. 1 of 2 drops, a nest is touched","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+38.0s tap 45,481
+38.1s still
+40.3s shot w9hint
+   {"name":"Wed 6 Jan","words":"Fill every drop. Spare the nest. This stem is in the way.","spoken":"This stem is in the way.","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+42.0s date 2027 1 9 9
+42.0s open today
+45.5s still
+45.5s stroke 228,693 228,647 228,600 228,544
+67.6s stroke 228,647 181,625
+77.2s stroke 228,693 275,678
+93.3s still
+96.2s shot x5
+   {"name":"Sat 9 Jan","words":"Fill every drop. Spare the nests.","spoken":"3 of 3 drops, a nest is touched","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@174,794 (50x52)","Day 1@232,794 (50x52)","Day 2@290,794 (50x52)","Day 3@348,794 (50x52)"]}
+99.2s tap 45,481
+101.2s still
+103.0s shot x6hint
+   {"name":"Sat 9 Jan","words":"Fill every drop. Spare the nests. This stem is in the way.","spoken":"This stem is in the way.","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@174,794 (50x52)","Day 1@232,794 (50x52)","Day 2@290,794 (50x52)","Day 3@348,794 (50x52)"]}
+105.3s tap 45,481
+107.3s still
+110.8s shot x7hint
+   {"name":"Sat 9 Jan","words":"Fill every drop. Spare the nests. A new stem in its place.","spoken":"A new stem in its place. 3 of 3 drops, a nest is touched","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@174,794 (50x52)","Day 1@232,794 (50x52)","Day 2@290,794 (50x52)","Day 3@348,794 (50x52)"]}
+exit 0
