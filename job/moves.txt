@@ -1,0 +1,16 @@
+date 2027 1 4 9
+seed 7
+size 360 640
+open today
+still
+stroke 237,512 237,474 237,430
+stroke 237,512 197,497
+still
+shot s-win
+wait 3000
+still
+shot s-win2
+open shelf
+still
+wait 3000
+shot s-shelf2
