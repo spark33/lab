@@ -54,7 +54,7 @@ function drawText() {
 function drawTiles() {
   for (let d = 0; d <= level.days; d++) { S.mark('day' + d, d === day); if (btn['day' + d]) btn['day' + d].setAttribute('aria-pressed', d === day); }
   const c = Object.keys(cards).every((k) => locked(k) || asStart(k)); S.mark('undo', false, !past.length); S.mark('clear', false, c); btn.undo.disabled = !past.length; btn.clear.disabled = c;
-  const won = state !== 'play', none = !won && !used(); S.setRow(none ? 0 : 1, calm.matches ? 0 : 0.3); // the days say nothing before there is a stem
+  const won = state !== 'play', none = !won && !used() && !level.date; S.setRow(none ? 0 : 1, calm.matches ? 0 : 0.3); // the days say nothing before there is a stem; on a daily pot they say how many days it grows
   for (const k in btn) btn[k].hidden = k === 'again' || k === 'next' ? state !== 'won' : k === 'skip' ? !(state === 'show' && canSkip) : k === 'sound' || k === 'shelf' ? false : k === 'play' ? none : /^day/.test(k) ? won || none : won; }
 
 // ---------- editing: the same rules as the flat game ----------
@@ -160,13 +160,13 @@ let nudge = 0; function hintTap() { // until a bud was tapped once on this level
   nudge = setInterval(() => { if (save.tapped[level.id]) return clearInterval(nudge); if (state === 'play' && !pen && !running && !calm.matches && !document.hidden && !S.gone() && cards[tab].buds[key(...h)]) S.wiggle(h); }, 4000); }
 
 function stopPlay() { if (running) { running = false; S.hush(true); } }
-function playDays() { sent = false;
+function playDays() { sent = !used(); // a day chosen on an empty pot doesn't stay for the first stem
   if (state === 'won') { if (calm.matches) return; return win(); }
   if (state === 'show') return;
   if (calm.matches) return setDay(level.days);
   stopPlay(); running = true; day = 0; show(0); drawTiles(); const step = 0.85;
   for (let d = 1; d <= level.days; d++) S.later(0.45 + (d - 1) * step, () => { day = d; show(d); drawTiles(); if (d === level.days) running = false; }); }
-function setDay(d) { sent = false; stopPlay(); S.hush(true); day = d; show(d); drawTiles(); }
+function setDay(d) { sent = !used(); stopPlay(); S.hush(true); day = d; show(d); drawTiles(); }
 
 // ---------- painting on the pot ----------
 const canvas = $('c'), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), px = (q, r) => S.potPoint(q, r);
