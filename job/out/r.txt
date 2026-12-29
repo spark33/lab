@@ -1,0 +1,19 @@
+PASS pair: 390 bury: the warning is shown {"ids":["bury","soft"],"boxes":[[116,175,296,320],[180,384,379,439]],"over":false,"solid":[],"inside":true,"soft":[4,8],"dig":null,"leads":[34,21]}
+PASS pair: 390 bury: nothing overlaps
+PASS pair: 390 bury: the blue label too
+PASS pair: 390 digs: the warning is shown {"ids":["soft","digs"],"boxes":[[6,210,479,539],[37,145,334,358]],"over":false,"solid":[],"inside":true,"soft":[4,7.585786437626904],"dig":[4,7,0.3117166914045811],"leads":[35,84]}
+PASS pair: 390 digs: nothing overlaps
+PASS pair: 390 digs: the blue label too
+PASS pair: 390 risk0: the warning is shown {"ids":["risk0","soft"],"boxes":[[230,384,235,259],[180,384,369,429]],"over":false,"solid":[],"inside":true,"soft":[4,7.585786437626904],"dig":null,"leads":[22,21]}
+PASS pair: 390 risk0: nothing overlaps
+PASS pair: 390 risk0: the blue label too
+PASS pair: 320 bury: the warning is shown {"ids":["bury","soft"],"boxes":[[86,145,168,192],[36,240,285,345]],"over":false,"solid":[],"inside":true,"soft":[4,8],"dig":null,"leads":[27,30]}
+PASS pair: 320 bury: nothing overlaps
+NOTE 320 bury: blue label shown
+PASS pair: 320 digs: the warning is shown {"ids":["soft","digs"],"boxes":[[36,240,290,350],[15,123,191,215]],"over":false,"solid":[],"inside":true,"soft":[4,7.585786437626904],"dig":[4,7,0.6758454859256744],"leads":[27,44]}
+PASS pair: 320 digs: nothing overlaps
+NOTE 320 digs: blue label shown
+PASS pair: 320 risk0: the warning is shown {"ids":["risk0","soft"],"boxes":[[125,279,95,119],[36,240,292,352]],"over":false,"solid":[],"inside":true,"soft":[4,7.585786437626904],"dig":null,"leads":[44,45]}
+PASS pair: 320 risk0: nothing overlaps
+NOTE 320 risk0: blue label shown
+part pair exit 0
