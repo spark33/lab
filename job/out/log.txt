@@ -1,0 +1,10 @@
+added 2 packages in 2s
+6 25.9827535607965 227.4 undefined
+2 37.056160072143115 227.4 undefined
+4 30.546880318090395 227.4 undefined
+9 45.53507795100223 238 undefined
+FAIL lookold crashed cdpSession.send: Target page, context or browser has been closed
+    at touch (/home/runner/work/lab/lab/job/test.js:16:39)
+    at stroke (/home/runner/work/lab/lab/job/test.js:18:231)
+    at async /home/runner/work/lab/lab/job/test.js:37:300
+exit 124
