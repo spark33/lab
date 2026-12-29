@@ -1,0 +1,25 @@
+NOTE press: two frames after the ridge took 340 ms
+PASS press: 390 seed 5 at 8 s: two or more flags under one ridge, one button [[5,4,3,29,"wave"],"Unbury 3 flags",[[1,5,9],[2,4,7],[3,4,7]]]
+FAIL press: 390 seed 5 at 8 s: one press never puts two flags on one cell while another is free [{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,7],"shared":true,"others":5,"met":true,"could":true},{"to":[4,7],"shared":true,"others":0,"met":true,"could":false}]
+PASS press: 390 seed 5 at 8 s: each goes where living creatures are still to walk [{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,7],"shared":true,"others":5,"met":true,"could":true},{"to":[4,7],"shared":true,"others":0,"met":true,"could":false}]
+NOTE press: two frames after the press took 2133 ms
+PASS press: 390 seed 5 at 8 s: the flags stand where the pale ones stood [[[1,5,9],[2,4,7],[3,4,7]],[[1,5,9],[2,4,7],[3,4,7]]]
+NOTE press: two frames after the ridge took 1971 ms
+PASS press: 390 seed 5 at 14 s: two or more flags under one ridge, one button [[5,4,3,42,"wave"],"Unbury 3 flags",[[1,5,9],[2,4,7],[3,4,7]]]
+FAIL press: 390 seed 5 at 14 s: one press never puts two flags on one cell while another is free [{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,7],"shared":true,"others":5,"met":true,"could":true},{"to":[4,7],"shared":true,"others":0,"met":true,"could":false}]
+PASS press: 390 seed 5 at 14 s: each goes where living creatures are still to walk [{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,7],"shared":true,"others":5,"met":true,"could":true},{"to":[4,7],"shared":true,"others":0,"met":true,"could":false}]
+NOTE press: two frames after the press took 729 ms
+PASS press: 390 seed 5 at 14 s: the flags stand where the pale ones stood [[[1,5,9],[2,4,7],[3,4,7]],[[1,5,9],[2,4,7],[3,4,7]]]
+NOTE press: two frames after the ridge took 958 ms
+PASS press: 320 seed 52 at 11 s: two or more flags under one ridge, one button [[5,4,3,40,"wave"],"Unbury 3 flags",[[1,5,9],[2,4,7],[3,4,7]]]
+FAIL press: 320 seed 52 at 11 s: one press never puts two flags on one cell while another is free [{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,7],"shared":true,"others":5,"met":true,"could":true},{"to":[4,7],"shared":true,"others":0,"met":true,"could":false}]
+PASS press: 320 seed 52 at 11 s: each goes where living creatures are still to walk [{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,7],"shared":true,"others":5,"met":true,"could":true},{"to":[4,7],"shared":true,"others":0,"met":true,"could":false}]
+NOTE press: two frames after the press took 1107 ms
+PASS press: 320 seed 52 at 11 s: the flags stand where the pale ones stood [[[1,5,9],[2,4,7],[3,4,7]],[[1,5,9],[2,4,7],[3,4,7]]]
+NOTE press: two frames after the ridge took 57 ms
+PASS press: 1440 seed 52 at 18 s: two or more flags under one ridge, one button [[5,4,3,42,"wave"],"Unbury 3 flags",[[1,5,9],[2,4,9],[3,4,7]]]
+PASS press: 1440 seed 52 at 18 s: one press never puts two flags on one cell while another is free [{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,9],"shared":false,"others":5,"met":true,"could":true},{"to":[4,7],"shared":false,"others":1,"met":true,"could":true}]
+PASS press: 1440 seed 52 at 18 s: each goes where living creatures are still to walk [{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,9],"shared":false,"others":5,"met":true,"could":true},{"to":[4,7],"shared":false,"others":1,"met":true,"could":true}]
+NOTE press: two frames after the press took 798 ms
+PASS press: 1440 seed 52 at 18 s: the flags stand where the pale ones stood [[[1,5,9],[2,4,9],[3,4,7]],[[1,5,9],[2,4,9],[3,4,7]]]
+part press exit 1
