@@ -6,7 +6,7 @@ import { SPECIES, stemGeo, leafGeo, flowerGeo } from './species.js';
 const E = window.Engine, { key, unkey, toXY } = E;
 const V = (x, y, z) => new T.Vector3(x, y, z);
 const COBALT = '#1b3a9c', PINK = '#d92f6b', WHITE = '#f3f2ea';
-const S0 = 45, D = 42, CAM = 9, WALL = -2.15, FRONT = 2.3, RX = 238; // px per world unit; the root stands at RX
+const S0 = 45, D = 42, CAM = 9, WALL = -2.15, FRONT = 2.3, RX = 238; // px per world unit; the world's middle is at RX, and so is the root unless a level moves it (F.rx)
 const POT_R = 3.12, POT_H = 4.95, POT_D = 0.6, U = 1.16, ROOT = -4.18; // pot; twig step on it; where the twig starts
 const NEEDLES = 40;
 let seed = 7; const rnd = (s) => { if (s !== undefined) seed = s >>> 0; seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -45,16 +45,17 @@ function merge(parts) { // [geometry, matrix, colour] -> one geometry
   const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); o.setAttribute('color', new T.Float32BufferAttribute(C, 3)); o.setIndex(I); return o; }
 
 // ---------- the plant's shaders ----------
-const uni = { uT: { value: 0 }, uR: { value: 1 }, uB: { value: 0 }, uYoung: { value: new T.Color('#8fae3a') }, uOld: { value: new T.Color('#7a4f33') }, uPal: { value: ['#1f7a3c', '#2f9440', '#4fac3c', '#7cc53a', '#a9da44'].map((c) => new T.Color(c)) }, uRing: { value: new T.Color() }, uCore: { value: new T.Color() }, uTh: { value: new T.Vector4() }, uFl: { value: new T.Vector4() }, uTip: { value: 0 }, uWay: { value: 0 }, uAll: { value: 0 } };
+const uni = { uT: { value: 0 }, uR: { value: 1 }, uB: { value: 0 }, uYoung: { value: new T.Color('#8fae3a') }, uOld: { value: new T.Color('#7a4f33') }, uPal: { value: ['#1f7a3c', '#2f9440', '#4fac3c', '#7cc53a', '#a9da44'].map((c) => new T.Color(c)) }, uRing: { value: new T.Color() }, uCore: { value: new T.Color() }, uTh: { value: new T.Vector4() }, uFl: { value: new T.Vector4() }, uTip: { value: 0 }, uWay: { value: 0 }, uAll: { value: 0 }, uNod: { value: 0 } };
 const HEAD = `uniform float uT,uR,uB; uniform vec3 uYoung,uOld,uPal[5]; varying vec3 vCol; attribute vec4 aG;
 float kf(vec4 a){float x=clamp((uT-a.z)/a.w,0.,1.);x=1.-(1.-x)*(1.-x)*(1.-x);return mix(a.x,a.y,x);}\n`;
-const STEM = HEAD + `uniform vec3 uRing; uniform float uWay; attribute vec2 aH; attribute vec3 aA,aB,aM,aE; attribute vec4 aRad,aAge,aX,aU,aW;
+const STEM = HEAD + `uniform vec3 uRing; uniform float uWay,uNod; attribute vec2 aH; attribute vec3 aA,aB,aM,aE; attribute vec4 aRad,aAge,aX,aU,aW;
 float bw(float y){return .2*pow(max(0.,sin(3.1416*pow(clamp(y,0.,1.),.62))),.85);}
 void shape(out vec3 P,out vec3 N){ bool bud=position.y>1.5; float g=kf(aG),t=bud?g:position.y*g,L=length(aB-aA),t2=t*t,t3=t2*t; vec3 m0=aM*L,m1=aE*L;
  vec3 c=(2.*t3-3.*t2+1.)*aA+(t3-2.*t2+t)*m0+(3.*t2-2.*t3)*aB+(t3-t2)*m1;
  vec3 d=normalize((6.*t2-6.*t)*aA+(3.*t2-4.*t+1.)*m0+(6.*t-6.*t2)*aB+(3.*t2-2.*t)*m1),s=normalize(cross(d,vec3(0.,0.,1.))),u=cross(s,d),o=s*position.x+u*position.z;
  if(bud){ float y=position.y-2.,sw=smoothstep(0.,1.,(uT-aW.z)/aW.w),z=step(.002,g)*kf(aU)*(1.-smoothstep(0.,1.,(uT-aW.x)/aW.y))*(1.+.4*sw),lobe=abs(cos(1.5*atan(position.z,position.x)+y*1.3)),R=bw(y)*(.86+.2*lobe)*(1.+.15*sw);
-  P=c+(d*(y-.07)*.62+o*R)*z; N=normalize(o*.62-d*(bw(y+.04)-bw(y-.04))*12.5+d*.001);
+  vec3 q=(d*(y-.07)*.62+o*R)*z; N=normalize(o*.62-d*(bw(y+.04)-bw(y-.04))*12.5+d*.001);
+  if(aA.y<-.2){ float cn=cos(uNod),sn=sin(uNod); q=vec3(q.x*cn-q.y*sn,q.x*sn+q.y*cn,q.z)*(1.+.5*abs(uNod)); N=vec3(N.x*cn-N.y*sn,N.x*sn+N.y*cn,N.z); } P=c+q; // only the bud in the soil starts below it: it can shake its head
   vec3 pk=mix(vec3(.3,.006,.06),mix(vec3(.72,.03,.16),vec3(.9,.12,.3),y),smoothstep(.12,.66,lobe)),wh=mix(vec3(.45,.5,.72),vec3(.92,.9,.82),smoothstep(.12,.66,lobe));
   vCol=mix(uYoung*.8,aX.x>1.5?wh:pk,smoothstep(.16,.26,y+.08*lobe)); return; }
  vec2 x=clamp((uR-aX.zw)/(1.-aX.zw),0.,1.),rr=mix(aRad.xy,aRad.zw,x); float r=mix(rr.x,rr.y,t),e=min(t,1.-t);
@@ -125,10 +126,23 @@ const seed0 = { s: { q: 0, r: 0, dir: 0, day: 0 }, A: V(0, -0.4, 0), B: V(0, 0.0
 export const grown = () => { const t = now(); let n = 0; for (const l of limbs.values()) if (!l.bump && gv(l.g, t) > 0.9) n++; return n; };
 export const standing = () => { let n = 0; for (const l of limbs.values()) if (!l.bump && l.g.b) n++; return n; };
 
+const A0 = (l) => Math.max(0, l.A.y);
+// ---------- crumbs: a stem that is pushed into the soil throws a few ----------
+const CR = 6, PUFFS = 8, LIFE = 1.05, crumbs = new T.InstancedMesh(new T.IcosahedronGeometry(1, 0), std('#5d3822', { roughness: 1 }), CR * PUFFS), cM = new T.Object3D(); crumbs.count = 0; crumbs.frustumCulled = false; crumbs.castShadow = true; plant.add(crumbs);
+let puffing = [];
+function puffs(dug) { // dug: [limb, when]. Only where there is soil, the ones nearest the root first, and never more than a handful
+  if (!dug.length) return; const k = S0 * F.pot / F.S, reach = POT_R * 0.8 * k, t = now(); puffing = puffing.filter((p) => t < p.t + LIFE);
+  for (const [l, at] of dug) fire(at, 'thud', { x: l.A.x });
+  for (const [l, at] of dug.filter(([l]) => Math.abs(l.A.x) < reach).sort((a, b) => Math.abs(a[0].A.x) - Math.abs(b[0].A.x)).slice(0, PUFFS - puffing.length)) { const a = l.A.y > 0.01 ? l.A.y / (l.A.y - l.B.y) : 0, c = curve(l, a); rnd(hash(l.s.q, l.s.r, l.s.dir));
+    puffing.push({ t: at, x: c.x, z: c.z + 0.1 * k, k, bits: Array.from({ length: CR }, () => [(rnd() - 0.5) * 1.7, 2.8 + rnd() * 1.4, rnd() * 0.7, 0.05 + rnd() * 0.05, rnd() * 6]) }); poke(at + LIFE + 0.05); } }
+function posePuffs(t) { if (!puffing.length && !crumbs.count) return; let n = 0; puffing = puffing.filter((p) => t < p.t + LIFE);
+  for (const p of puffing) { const a = t - p.t; if (a < 0) continue; for (const [vx, vy, vz, r, spin] of p.bits) { cM.position.set(p.x + vx * a * p.k, Math.max(-0.04, vy * a - 4 * a * a) * p.k, p.z + vz * a * p.k); cM.rotation.set(spin + a * 9, spin * 2, 0); cM.scale.setScalar(r * p.k * Math.min(1, a * 30, (LIFE - a) * 5)); cM.updateMatrix(); crumbs.setMatrixAt(n++, cM.matrix); } }
+  crumbs.count = n; crumbs.instanceMatrix.needsUpdate = true; }
+export const dust = () => ({ puffs: puffing.length, crumbs: crumbs.count, stubs: [...limbs.values()].filter((l) => l.soil && l.g.b).length });
 function curve(l, t) { const L = l.A.distanceTo(l.B), t2 = t * t, t3 = t2 * t; return V(0, 0, 0).addScaledVector(l.A, 2 * t3 - 3 * t2 + 1).addScaledVector(l.M, (t3 - 2 * t2 + t) * L).addScaledVector(l.B, 3 * t2 - 2 * t3).addScaledVector(l.E, (t3 - t2) * L); }
 function limb(s, parentDir, bump, per) {
   const e = E.stemEnd([s.q, s.r, s.dir]), A = pos(s.q, s.r), B = pos(...e), own = B.clone().sub(A).normalize(), sway = (hash(s.q, s.r, s.dir) % 2 ? 1 : -1) * 0.16;
-  const M = dirOf(parentDir).multiplyScalar(0.62).add(own.clone().multiplyScalar(0.55)).add(V(own.y * sway, -own.x * sway, 0)).normalize(), l = { s, A, B, M, E: own.clone().add(V(-own.y * sway, own.x * sway, 0)).normalize(), g: tw(0), bump, tufts: [], u: tw(0), w: [NEVER, 1, NEVER, 1], s0: 0, s1: 0 };
+  const M = dirOf(parentDir).multiplyScalar(0.62).add(own.clone().multiplyScalar(0.55)).add(V(own.y * sway, -own.x * sway, 0)).normalize(), l = { s, A, B, M, E: own.clone().add(V(-own.y * sway, own.x * sway, 0)).normalize(), g: tw(0), bump, soil: !!s.soil, tufts: [], u: tw(0), w: [NEVER, 1, NEVER, 1], s0: 0, s1: 0 };
   rnd(hash(s.q, s.r, s.dir)); const root = !s.q && !s.r && s.dir === 0;
   if (!bump && SP.leaf) { if (!SP.sparse || root || hash(s.q, s.r, s.dir) % 5 < SP.sparse) leaves(l, root); }
   else if (!bump) for (let i = 0; i < per; i++) { const t = (i + 0.55) / per * 0.98; if (root && t < 0.72) continue; const c = curve(l, t), d = curve(l, t + 0.01).sub(c).normalize(), sd = d.clone().cross(V(0, 0, 1)).normalize(), u = sd.clone().cross(d), an = i * 2.5 + rnd() * 0.9 + (i % 2) * 0.6;
@@ -164,7 +178,7 @@ export function setPlant({ segs, buds, blocked = [], days, waits = {} }, mode = 
   const ds = [...new Set(fresh.map((f) => f[1].day))].sort((a, b) => a - b), showing = mode === 'show', deep = Math.max(1, ...segs.map((s) => s.step + 1));
   // a day is a beat (the buds stop and swell) and then a run (they split and the twig's stems push out)
   const slot = showing ? step + 0.3 : Math.min(0.42, 1.16 / (ds.length || 1)), pause = showing ? 0.3 : slot * 0.4, run = (slot - pause) / deep, base = showing ? t0 + 0.3 : t + (went && mode === 'live' ? 0.1 : 0);
-  let last = base; const landed = {}, splits = {}, born = {};
+  let last = base; const landed = {}, splits = {}, born = {}, dug = [];
   for (const [id, l] of limbs) if (l.g.b && !l.bump && want.has(id) && first[id] && t < l.g.t + l.g.d) landed[first[id]] = l.g.t + l.g.d * 0.77; // still on its way from the change before
   fresh.sort((a, b) => a[1].day - b[1].day || a[1].step - b[1].step);
   for (const [id, s] of fresh) {
@@ -173,9 +187,10 @@ export function setPlant({ segs, buds, blocked = [], days, waits = {} }, mode = 
     let st = base + (showing ? s.day - 1 : ds.indexOf(s.day)) * slot + pause + s.step * run, d = run * 1.3;
     if (a in landed) st = Math.max(st, landed[a] + (s.step ? 0 : pause)); if (mode === 'now') { st = t; d = 0.12; }
     if (g0 > 0.02 && !showing) st = t;
-    l.s = s; go(l.g, s.bump ? 0.44 : 1, st, d); born[id] = st; if (first[id]) landed[first[id]] = st + d * 0.77; last = Math.max(last, st + d); splits[a] = Math.min(splits[a] || NEVER, st);
+    l.s = s; go(l.g, s.soil ? Math.min(0.7, (A0(l) + 0.13) / (A0(l) - l.B.y)) : s.bump ? 0.44 : 1, st, d); /* into the soil: the tip ends a little under it */ born[id] = st; if (first[id]) landed[first[id]] = st + d * 0.77; last = Math.max(last, st + d); splits[a] = Math.min(splits[a] || NEVER, st);
     for (const f of l.tufts) go(f.g, 1, mode === 'now' ? t : st + d * (0.5 + f.t * 0.7), mode === 'now' ? 0.18 : showing ? 0.5 : 0.3);
-    if (!s.bump) fire(st, 'creak', s); }
+    if (!s.bump) fire(st, 'creak', s); else if (s.soil && mode !== 'now' && g0 < 0.02) dug.push([l, st + d * 0.75]); }
+  puffs(dug);
   // the buds: one rides every tip; where the twig is copied again it waits, swells and splits; those left on the last day open
   const ends = new Map(buds.map((b) => [key(b.q, b.r), b])), gone = mode === 'now' ? 0.1 : showing ? 0.16 : 0.07, opens = {}, rides = (l, k, start, d, small) => {
     const kept = ends.get(k), at = Math.max(landed[k] || t, t), split = splits[k] || 0; l.white = (kept ? kept.c : waits[k]) === 'B';
@@ -192,7 +207,7 @@ export function setPlant({ segs, buds, blocked = [], days, waits = {} }, mode = 
   const D = mode === 'now' ? 0.2 : Math.max(0.35, last - t), from = (x) => Math.min(0.97, ease((x - t) / D)); // the part of the way at which a joint is born and starts to thicken
   const age = (k) => (today - (day[k] || 0)) / days, mix = (p, s) => p[0] + (p[1] - p[0]) * Math.min(1, Math.max(0, (oldR - s) / (1 - s)));
   for (const [id, l] of limbs) { const s = want.get(id); l.r0 = [mix(l.rr || [0.045, 0.045], l.s0), mix(l.rs || [0.045, 0.045], l.s1)]; l.a0 = [mix(l.ar || [0, 0], l.s0), mix(l.as || [0, 0], l.s1)]; let r0, r1, a0, a1;
-    if (s) { const a = key(s.q, s.r), b = key(...E.stemEnd([s.q, s.r, s.dir])), heavy = Math.max(0, ...(kids[a] || []).map((k) => W[k])); r1 = wide(first[id] ? W[b] : 1); r0 = wide(W[a]); if (a !== '0,0' && !(first[id] && W[b] === heavy)) r0 = Math.min(r0, r1 * 1.25); a0 = age(a); a1 = s.bump ? age(a) : (today - s.day) / days; if (s.bump) { r0 = r1 = 0.09; } }
+    if (s) { const a = key(s.q, s.r), b = key(...E.stemEnd([s.q, s.r, s.dir])), heavy = Math.max(0, ...(kids[a] || []).map((k) => W[k])); r1 = wide(first[id] ? W[b] : 1); r0 = wide(W[a]); if (a !== '0,0' && !(first[id] && W[b] === heavy)) r0 = Math.min(r0, r1 * 1.25); a0 = age(a); a1 = s.bump ? age(a) : (today - s.day) / days; if (s.bump) { r0 = r1 = 0.09; } if (s.soil) { r0 = 0.062; r1 = 0.05; } }
     else { r0 = l.rr[1]; r1 = l.rs[1]; a0 = l.ar[1]; a1 = l.as[1]; }
     l.s0 = id in born ? from(born[id]) : 0; l.s1 = id in born ? from(born[id] + l.g.d * 0.77) : 0; l.bare = 1 - l.s.day / days > 0.6; l.rr = [l.r0[0], r0]; l.rs = [l.r0[1], r1]; l.ar = [l.a0[0], a0]; l.as = [l.a0[1], a1]; }
   thick = tw(0); go(thick, 1, t, D, true);
@@ -206,17 +221,23 @@ export function setPlant({ segs, buds, blocked = [], days, waits = {} }, mode = 
     const st = hit ? landed[g.k] || t : t + 0.1; go(g.v, hit ? 1 : 0, st, mode === 'now' ? 0.2 : g.t === 'nest' ? 0.7 : 0.55, false); if (showing) g.v.a = 0; g.hitAt = hit && mode !== 'now' ? st : -99; if (hit) { poke(st + 2.2); if (g.t === 'drop') fire(st + 0.12, 'glass', g); } }
   write(); return Math.max(last, ...[...blooms.values()].map((f) => f.g.t + f.g.d)) + 0.02; }
 
-const dropAt = (k) => goals.some((g) => g.t === 'drop' && g.k === k);
+const dropAt = (k) => goals.some((g) => g.t === 'drop' && g.k === k), NEAR = 0.8, HEAD_UP = 0.42, NEST_Z = 0.3; // NEAR: how close a flower's head may come to the middle of a nest, in steps; HEAD_UP: how far the head is from its node; nests stand a little forward
+export const shy = () => { const all = [...blooms.values()].filter((f) => f.g.b && f.gap !== undefined); return { turned: all.filter((f) => f.shy).length, small: all.filter((f) => f.small < 1).length, nearest: Math.min(9, ...all.filter((f) => f.small === 1).map((f) => f.gap)), was: Math.min(9, ...all.map((f) => f.was)) }; }; // how the flowers keep off the nests: nearest head to a nest's middle now, and where it would have been
 function write() { // fill the instance buffers from the data; this is the whole cost of an edit
   const many = limbs.size > 90, crowd = blooms.size > 40; let all = 0, k = 0; for (const l of limbs.values()) all += l.tufts.length;
   const left = TRIS - (limbs.size + 1) * stems.tris(many) - blooms.size * flowers.tris(crowd), keep = Math.min(1, Math.max(0.12, left / (all * tufts.tris() || 1))); // too much for a phone: fewer leaves, evenly
   stems.start(limbs.size + 1, many); tufts.start(all); flowers.start(blooms.size, crowd);
   for (const l of [seed0, ...limbs.values()]) { const s = l.s, root = l !== seed0 && !s.q && !s.r;
-    stems.put({ aA: l.A.toArray(), aB: l.B.toArray(), aM: l.M.toArray(), aE: l.E.toArray(), aRad: [l.rr[0], l.rs[0], l.rr[1], l.rs[1]], aAge: [l.ar[0], l.as[0], l.ar[1], l.as[1]], aX: [(root ? 1 : 0) + (l.white ? 2 : 0), l.bump ? 1 : 0, l.s0, l.s1], aU: arr(l.u), aW: l.w, aG: arr(l.g), aH: l.way || DARK });
+    stems.put({ aA: l.A.toArray(), aB: l.B.toArray(), aM: l.M.toArray(), aE: l.E.toArray(), aRad: [l.rr[0], l.rs[0], l.rr[1], l.rs[1]], aAge: [l.ar[0], l.as[0], l.ar[1], l.as[1]], aX: [(root ? 1 : 0) + (l.white ? 2 : 0), l.bump && !l.soil ? 1 : 0, l.s0, l.s1], aU: arr(l.u), aW: l.w, aG: arr(l.g), aH: l.way || DARK });
     for (const f of l.tufts) { const m = (p, q) => p + (q - p) * f.t, a = m(l.ar[1], l.as[1]); if (f.old && l.bare) continue; k += keep; if (k < 1) continue; k -= 1;
       tufts.put({ aC: f.c.toArray(), aN: f.n.toArray(), aS: [(SP.leaf ? SP.size * (0.86 + 0.18 * Math.min(1, a * 1.6)) : 0.31 + 0.1 * Math.min(1, a * 1.6)) * f.k, f.spin, f.z, m(l.s0, l.s1)], aQ: [m(l.rr[0], l.rs[0]), m(l.rr[1], l.rs[1]), m(l.ar[0], l.as[0]), a], aG: arr(f.g) }); } }
+  const nestAt = goals.filter((g) => g.t === 'nest').map((g) => [g.x, g.y + 0.08]);
   for (const f of blooms.values()) { const turn = SP.hang ? 0 : -f.b.h * Math.PI / 3 * 0.8, wet = !SP.hang && dropAt(key(f.b.q, f.b.r)), x = f.b.h > 3 ? f.b.h - 6 : f.b.h, side = x ? Math.sign(x) : f.p.x < -0.1 ? -1 : 1, lie = wet ? -side * Math.max(SP.nod, Math.abs(x) * 0.84) : 0, off = wet ? SP.aside : 0; // beside a drop the flower turns outward and a little down
-    const t2 = wet && x ? -x * Math.PI / 3 * 0.8 : turn; flowers.put({ aP: [f.p.x + side * off, f.p.y + (f.b.q || f.b.r ? 0 : 0.05) - off * 0.6, f.p.z + (wet ? 0.05 : 0), t2], aF: [f.z, f.b.c === 'B' ? 1 : 0, SP.hang && (f.b.h > 3 || (!(f.b.h % 3) && f.z < 0.5)) ? -SP.bloom : SP.bloom, wet ? lie - t2 : 0], aG: arr(f.g) }); }
+    let t2 = wet && x ? -x * Math.PI / 3 * 0.8 : turn, small = 1, back = 0;
+    if (nestAt.length && !wet) { // a flower's head never lies on a nest: it turns away, and where two nests leave no room it stays small, behind them
+      const gap = (th) => { const hx = SP.hang ? f.p.x : f.p.x - Math.sin(th) * HEAD_UP, hy = SP.hang ? f.p.y - HEAD_UP : f.p.y + Math.cos(th) * HEAD_UP; let d = 9, n = null; for (const p of nestAt) { const e = Math.hypot(hx - p[0], hy - p[1]); if (e < d) { d = e; n = p; } } return [d, n]; }, [d0, n] = gap(t2);
+      if (d0 < NEAR) { back = 1; f.shy = true; if (!SP.hang) { const away = Math.atan2(n[0] - f.p.x, f.p.y - n[1]), d = Math.atan2(Math.sin(away - t2), Math.cos(away - t2)); for (const k of [0.3, 0.55, 0.8]) { const th = t2 + Math.max(-1.75, Math.min(1.75, d)) * k; if (gap(th)[0] >= NEAR || k === 0.8) { t2 = th; break; } } } if (gap(t2)[0] < NEAR) small = 0.66; } else f.shy = false; f.gap = gap(t2)[0]; f.was = d0; f.small = small; }
+    flowers.put({ aP: [f.p.x + side * off, f.p.y + (f.b.q || f.b.r ? 0 : 0.05) - off * 0.6, back ? Math.min(f.p.z, -0.3) : f.p.z + (wet ? 0.05 : 0), t2], aF: [f.z, f.b.c === 'B' ? 1 : 0, (SP.hang && (f.b.h > 3 || (!(f.b.h % 3) && f.z < 0.5)) ? -SP.bloom : SP.bloom) * small, wet ? lie - t2 : 0], aG: arr(f.g) }); }
   stems.end(); tufts.end(); flowers.end(); }
 
 // ---------- layout: design pixels, 390 wide ----------
@@ -232,20 +253,38 @@ function measure() {
   const pts = []; for (const k of ['drops', 'stones', 'nests', 'blooms']) for (const p of level[k] || []) pts.push([...toXY(...p), k === 'drops' ? 1.48 : 0.6]);
   const g = E.grow(level, level.solution); for (const s of g.segs) pts.push([...toXY(...E.stemEnd([s.q, s.r, s.dir])), 0.7]);
   const x0 = Math.min(-0.4, ...pts.map((p) => p[0])), x1 = Math.max(0.4, ...pts.map((p) => p[0])), top = Math.max(3, ...pts.map((p) => p[1] + p[2])), head = F.top + 77;
-  F.S = Math.min(48, (F.ry - head) / top, (RX - 14) / (-x0 + 0.6), (390 - 12 - RX) / (x1 + 0.6));
-  F.ls = small < 0.5 ? 18 : 19; F.lh = F.ls + 2; F.line = F.top + (small < 0.5 ? 74 : 81); { const z = level.name.length > 8 ? 42 : F.ls < 19 ? 47 : 53; pen2.font = `${z}px Paint`; F.line = Math.max(F.line, F.top + 26 + (F.ls < 19 ? 47 : 54) + pen2.measureText(level.name).actualBoundingBoxDescent + 5 - 21 + F.ls * 0.8); } // a g or a p keeps its tail clear of the words [F.S, F.lw] = room4(words.play, F.S, (S) => [RX, F.ry, S]);
-  F.card = F.shelf - 252; if (words.two) while (F.S > 16 && pts.some(([x, y]) => RX + (x - 0.55) * F.S < 82 && F.ry - (y - 0.55) * F.S > F.card - 44)) F.S *= 0.98; // nothing of the level under the second twig's tile
-  F.wpot = F.pot * 0.52; const wy = F.shelf - POT_H * F.wpot * S0; F.wy = wy; F.wS = Math.min(60, (wy - head - 18) / top, 372 / (x1 - x0 + 1.5)); const wx = (S) => Math.max(90, Math.min(292, 195 - S * (x0 + x1) / 2)); [F.wS, F.wlw] = room4(words.won, F.wS, (S) => [wx(S), wy, S]); F.wx = wx(F.wS); }
+  F.ls = small < 0.5 ? 18 : 19; F.lh = F.ls + 2; F.line = F.top + (small < 0.5 ? 74 : 81); { const z = level.name.length > 7 ? 42 : F.ls < 19 ? 47 : 53; pen2.font = `${z}px Paint`; F.line = Math.max(F.line, F.top + 26 + (F.ls < 19 ? 47 : 54) + pen2.measureText(level.name).actualBoundingBoxDescent + 5 - 21 + F.ls * 0.8); // a g or a p keeps its tail clear of the words
+    const x = 20 + pen2.measureText(level.name).width + 11, y = F.top + 26 + (F.ls < 19 ? 47 : 54) - 8, n = words.nth || ''; let q = F.ls + 1; pen2.font = `${q}px Paint`; while (q > 13 && x + pen2.measureText(n).width > 288) pen2.font = `${--q}px Paint`;
+    F.nth = n ? [x, y, q, [x - 2, y - q * 0.85, x + pen2.measureText(n).width + 2, y + 3]] : null; } // which level of how many: small, beside the name, a little above its foot so that a drop's pin passes under it
+  F.card = F.shelf - 252; F.gap = words.hint ? Math.max(54, 45 / K) : 54; F.bw = words.hint ? Math.max(66, 44 / K) : 66; F.bt = words.hint ? Math.max(44, 38 / K) : 44; F.hint = F.shelf - 160 - F.gap - F.bt / 2; // gap: from Undo to Clear; with a Hint above them the three keep a finger's width on a small window
+  // The root stands where the level has the most room: a plant that leans right moves the pot left, as far as the tiles let it. A wide window gives the wall beside the phone's column as well.
+  const half = POT_R * S0 * F.pot, lo = Math.min(RX, 79 + 8 + half), hi = Math.max(RX, 390 - 6 - half), xl = 14 - ox, xr = 378 + ox, ty = words.hint ? F.hint : F.card, th = words.hint ? F.bt / 2 + 2 : 42, tile = [[words.hint ? 45 - F.bw / 2 : 11, ty - th, words.hint ? 46 + F.bw / 2 : 79, ty + th]];
+  const under = (rx, S) => meet(tile, blocks([rx, F.ry, S])) || pts.some(([x, y]) => rx + (x + 0.55) * S > 8 && rx + (x - 0.55) * S < (words.hint ? 49 + F.bw / 2 : 82) && F.ry - (y - 0.55) * S > ty - th - 2);
+  const sizeAt = (rx) => { let S = Math.min(48, (F.ry - head) / top, (rx - xl) / (-x0 + 0.6), (xr - rx) / (x1 + 0.6)), lw; // the words keep clear of the goals, and nothing of the level lies under the second twig's tile
+    for (let i = 0; i < 5; i++) { [S, lw] = room4(words.play, S, (k) => [rx, F.ry, k]); if (!(words.two || words.hint) || !under(rx, S)) break; while (S > 16 && under(rx, S)) S *= 0.98; } return [S, lw, rx]; };
+  const mid = Math.max(lo, Math.min(hi, (xl * (x1 + 0.6) + xr * (-x0 + 0.6)) / (x1 - x0 + 1.2))), home = sizeAt(RX), tries = [mid, (mid + RX) / 2, lo, hi].filter((x) => Math.abs(x - RX) > 1).map(sizeAt), most = Math.max(...tries.map((t) => t[0]), 0);
+  [F.S, F.lw, F.rx] = most > home[0] * 1.03 ? tries.find((t) => t[0] > most * 0.995) : home; F.was = home[0]; // a move for less than 3% is not worth it
+  F.wpot = F.pot * 0.52; F.wy = F.shelf - POT_H * F.wpot * S0; winView(); }
+// The end picture fits the plant that won, with its goals: its top stays under the words, its sides inside the window. Worked out once per win and once per window size.
+let mine = null; const WMIN = 14, TIP = 1, SIDE = 0.75; // mine: { segs, rows }, the player's plant on the last day and its words; WMIN: the smallest step; TIP, SIDE: a flower or a leaf beyond the end of a stem
+export function frameWin(segs, rows, go) { mine = segs ? { segs, rows } : null; if (go) winView(); }
+function winView() {
+  const P = (mine ? mine.segs : E.grow(level, level.solution).segs).map((s) => toXY(...E.stemEnd([s.q, s.r, s.dir]))), G = ['drops', 'stones', 'nests', 'blooms'].flatMap((k) => (level[k] || []).map((p) => { const [x, y] = toXY(...p); return [x, y, k === 'drops' ? 1.48 : 0.6]; })), xs = [...P, ...G].map((p) => p[0]), wy = F.wy;
+  const x0 = Math.min(-0.4, ...xs), x1 = Math.max(0.4, ...xs), tall = Math.max(...P.map((p) => p[1])) + TIP, top = Math.max(3, ...G.map((p) => p[1] + p[2])), wx = (S) => Math.max(90, Math.min(292, 195 - S * (x0 + x1) / 2));
+  const ways = [300, 262, 228, 200, 172, 146].map((w) => { const rows = (mine ? [mine.rows] : words.won).map((p) => rowsOf(p, w)); return { w, sets: rows.map((r) => rowBoxes(r).map(([a, b, c, d]) => [a, b, c, d + 8])), foot: F.line + 21 + (Math.max(...rows.map((r) => r.length)) - 1) * F.lh + F.ls * 0.3 + 5 }; });
+  let S = Math.min(60, (wy - F.top - 95) / top, 372 / (x1 - x0 + 2 * SIDE)), hit; const inside = () => wx(S) + S * (x0 - SIDE) >= 4 - ox && wx(S) + S * (x1 + SIDE) <= 386 + ox;
+  for (; S > WMIN; S *= 0.98) { if (!inside()) continue; const b = blocks([wx(S), wy, S]); if ((hit = ways.find((o) => wy - S * tall >= o.foot && !o.sets.some((r) => meet(r, b))))) break; }
+  F.wS = Math.max(WMIN, S); F.wlw = (hit || ways[0]).w; F.wx = wx(F.wS); F.wtop = wy - F.wS * tall; }
 // The words under the name keep clear of the goals: wrap them narrower first, then make the plant's space a little smaller.
 let words = { play: [], won: [] }; const pen2 = document.createElement('canvas').getContext('2d');
 const long = (s, size = F.ls) => { pen2.font = `${size}px Paint`; return pen2.measureText(s).width; };
 function rowsOf(parts, w) { // each part starts a row; a part that doesn't fit breaks between its sentences, then between words
   const out = []; for (const p of parts) for (const s of long(p) <= w ? [p] : p.match(/[^.]+\.?/g).map((x) => x.trim())) { let row = ''; for (const x of s.split(' ')) { if (row && long(row + ' ' + x) > w) { out.push(row); row = x; } else row = row ? row + ' ' + x : x; } if (row) out.push(row); } return out; }
 const blocks = ([x0, y0, S]) => ['drops', 'nests', 'stones', 'blooms'].flatMap((k) => (level[k] || []).map((p) => { const [x, y] = toXY(...p), w = (k === 'drops' ? 0.36 : 0.58) * S + 6, up = k === 'drops' ? 1.48 * S + 9 : 0.5 * S; return [x0 + x * S - w, y0 - y * S - up, x0 + x * S + w, y0 - y * S + 0.5 * S]; }));
-const rowBoxes = (rows) => rows.map((r, i) => [23, F.line + 21 + i * F.lh - F.ls * 0.8, 23 + long(r), F.line + 21 + i * F.lh + F.ls * 0.3]);
+const rowBoxes = (rows) => rows.map((r, i) => [23, F.line + 21 + i * F.lh - F.ls * 0.8, 23 + long(r), F.line + 21 + i * F.lh + F.ls * 0.3]).concat(F.nth ? [F.nth[3]] : []); // the words under the name, and the small count beside it
 const meet = (a, b) => a.some((p) => b.some((q) => p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1]));
 function room4(sets, S, view) { for (let i = 0; i <= 14; i++) { const k = S * (1 - i * 0.02), b = blocks(view(k)); for (const w of [300, 262, 228, 200, 172, 146]) if (!sets.some((p) => meet(rowBoxes(rowsOf(p, w)), b))) return [k, w]; } return [S * 0.86, 200]; }
-let shown = []; export const lineClash = (won) => meet(words.two && !won ? [...rowBoxes(shown), [11, F.card - 42, 79, F.card + 42]] : rowBoxes(shown), blocks(won ? [F.wx, F.wy, F.wS] : [RX, F.ry, F.S]));
+let shown = []; export const lineClash = (won) => meet(words.two && !won ? [...rowBoxes(shown), [11, F.card - 42, 79, F.card + 42]] : words.hint && !won ? [...rowBoxes(shown), [45 - F.bw / 2, F.hint - F.bt / 2, 45 + F.bw / 2, F.hint + F.bt / 2]] : rowBoxes(shown), blocks(won ? [F.wx, F.wy, F.wS] : [F.rx, F.ry, F.S]));
 
 // ---------- room ----------
 const texts = {}, tiles = {}; let gobBase = 0, shelf;
@@ -260,6 +299,7 @@ function tile(id, px, py, w, h, face, draw, Z, out) {
   const f = mesh(m, new T.PlaneGeometry(w * k, h * k), new T.MeshStandardMaterial({ map, color: COBALT, transparent: true, roughness: 0.4 }), false); f.position.z = 0.155;
   m.receiveShadow = f.receiveShadow = false; // the window frame's shadow made a tile look switched off
   tiles[id] = { m, f, px, py, w, h, Z, out, sink: tiles[id] ? tiles[id].sink : tw(0), lit: tiles[id] && tiles[id].lit, dim: tiles[id] && tiles[id].dim }; }
+const shelfSign = (g) => { g.lineWidth = 2.6; g.lineCap = 'round'; for (const y of [17, 31]) { g.beginPath(); g.moveTo(3, y); g.lineTo(29, y); g.stroke(); } for (const [x, y] of [[10, 17], [22, 31]]) { g.beginPath(); g.moveTo(x - 4.5, y - 9); g.lineTo(x + 4.5, y - 9); g.lineTo(x + 3.2, y - 1); g.lineTo(x - 3.2, y - 1); g.closePath(); g.fill(); } }; // the way to the shelf: two boards, two pots
 const say = (s, size) => (g, w, h) => { g.font = `${size}px Paint`; g.fillText(s, w / 2, h / 2 + size * 0.34); };
 const tri = (g, w, h) => { g.beginPath(); g.moveTo(w / 2 - 6, h / 2 - 10); g.lineTo(w / 2 + 11, h / 2); g.lineTo(w / 2 - 6, h / 2 + 10); g.closePath(); g.fill(); };
 let wallMap, wallBump;
@@ -277,12 +317,13 @@ function buildRoom() {
     const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2; box(a.x - B / 2, cy, B, 60); box(b.x + B / 2, cy, B, 60); box(cx, a.y + B / 2, 60, B);
     for (let x = 188 - 4 * 178; x < r - 40; x += 178) if (x > l + 40 && (side || x === 188)) box(at(x, 0, WALL).x, cy, 0.26, b.x - a.x + 40); }
   const t = F.top;
-  decal('name', 14, t + 26, 230, 84).draw(ink(level.name, level.name.length > 8 ? 42 : F.ls < 19 ? 47 : 53, 6, F.ls < 19 ? 47 : 54)); decal('line', 14, F.line, 330, 150); decal('count', 8, F.shelf - 206, 96, 54); decal('sound', 332, t + 34, 40, 36);
-  tile('undo', 45, F.shelf - 119, 66, 44, WHITE, say('Undo', 22), WALL + 0.1, [-110, 0]); tile('clear', 45, F.shelf - 65, 66, 44, WHITE, say('Clear', 22), WALL + 0.1, [-110, 0]);
+  decal('name', 14, t + 26, 316, 84).draw((g) => { const y = F.ls < 19 ? 47 : 54; g.font = `${level.name.length > 7 ? 42 : F.ls < 19 ? 47 : 53}px Paint`; g.fillText(level.name, 6, y); if (F.nth) { g.font = `${F.nth[2]}px Paint`; g.fillText(words.nth, F.nth[0] - 14, F.nth[1] - t - 26); } }); /* which level of how many, small, on the name's line */ decal('line', 14, F.line, 330, 150); decal('count', 8, F.shelf - 152 - F.gap, 96, 54); decal('sound', 332, t + 34, 40, 36); decal('shelf', 292, t + 34, 32, 36, WALL + 0.016).draw(shelfSign);
+  const { bw, bt } = F, bz = words.hint ? Math.max(22, 15 / K) : 22; // on the pot of the day, on a window that is not high, the three are larger
+  tile('undo', 45, F.shelf - 65 - F.gap, bw, bt, WHITE, say('Undo', bz), WALL + 0.1, [-110, 0]); tile('clear', 45, F.shelf - 65, bw, bt, WHITE, say('Clear', bz), WALL + 0.1, [-110, 0]); if (words.hint) tile('hint', 45, F.hint, bw, bt, WHITE, say('Hint', bz), WALL + 0.1, [-110, 0]);
   tile('play', 38, F.tiles, 46, 46, WHITE, tri, FRONT, null);
   const n = level.days, st = Math.min(58, 252 / n); for (let d = 0; d <= n; d++) tile('day' + d, 348 - (n - d) * st, F.tiles, Math.min(46, st - 5), 46, WHITE, say(String(d), 25), FRONT, [0, 130]);
   if (words.two) { tile('card', 45, F.card, 68, 84, WHITE, () => {}, WALL + 0.1, [-110, 0]); tiles.card.f.material.color.set('#fff'); drawCard(); if (words.two === 'fixed') for (const x of [-1, 1]) for (const y of [-1, 1]) { const k = (D - WALL) / D / S0, p = mesh(tiles.card.m, new T.SphereGeometry(3.1 * k, 14, 10), std('#c8902f', { metalness: 0.7, roughness: 0.3 })); p.scale.z = 0.7; p.position.set(x * 27.5 * k, y * 35.5 * k, 0.16); } }
-  tile('again', words.next ? 147 : 299, F.tiles, words.next ? 138 : 146, 52, WHITE, say('Again', 27), FRONT, 'won'); if (words.next) { tile('next', 303, F.tiles, 138, 52, PINK, say('Next', 27), FRONT, 'won'); tiles.next.f.material.color.set('#fff'); } tile('skip', 299, F.tiles, 146, 52, WHITE, say('Skip', 27), FRONT, 'skip'); }
+  tile('again', words.next ? 147 : 299, F.tiles, words.next ? 138 : 146, 52, WHITE, say('Again', 27), FRONT, 'won'); if (words.next) { tile('next', 303, F.tiles, 138, 52, PINK, say(words.next === true ? 'Next' : words.next, 27), FRONT, 'won'); tiles.next.f.material.color.set('#fff'); } tile('skip', 299, F.tiles, 146, 52, WHITE, say('Skip', 27), FRONT, 'skip'); }
 
 // ---------- pot ----------
 let prof = [], potCanvas, potBase, potMap, wet, wetP, wetN;
@@ -290,9 +331,9 @@ const radius = (y) => { let r = POT_R; for (let i = 1; i < prof.length; i++) if 
 const bulge = (x, y) => { const r = radius(y); return POT_D * Math.sqrt(Math.max(0.01, r * r - x * x)); };
 const TW = 1024, bw = 2.1 * POT_R, bh = 1.08 * POT_H, PX = TW / bw, TH = Math.round(bh * PX);
 const toTex = (x, y) => [(x / bw + 0.5) * TW, (1 - (y + POT_H) / bh) * TH];
-function brush(g, pts, wd, col) { // a loaded brush: many hairs, denser at the edges
+function brush(g, pts, wd, col, hairs = ['#0c1f66', '#7f9cf0']) { // a loaded brush: many hairs, denser at the edges
   g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = wd; const line = (off) => { g.beginPath(); pts.forEach(([x, y], i) => { const n = pts[Math.min(i + 1, pts.length - 1)], m = pts[Math.max(i - 1, 0)], L = Math.hypot(n[0] - m[0], n[1] - m[1]) || 1, a = x - (n[1] - m[1]) / L * off, b = y + (n[0] - m[0]) / L * off; i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.stroke(); };
-  line(0); g.globalAlpha = 0.2; for (let i = 0; i < 9; i++) { g.strokeStyle = i % 3 ? '#0c1f66' : '#7f9cf0'; g.lineWidth = wd * (0.03 + rnd() * 0.07); line((rnd() - 0.5) * wd * 0.85); } g.globalAlpha = 1; }
+  line(0); g.globalAlpha = 0.2; for (let i = 0; i < 9; i++) { g.strokeStyle = hairs[i % 3 ? 0 : 1]; g.lineWidth = wd * (0.03 + rnd() * 0.07); line((rnd() - 0.5) * wd * 0.85); } g.globalAlpha = 1; }
 function buildPot() {
   const r = POT_R, h = POT_H, pr = [[0.7, -h], [0.735, -h * 0.985], [0.78, -h * 0.93], [0.9, -h * 0.75], [0.985, -h * 0.5], [1.0, -h * 0.34], [0.965, -h * 0.16], [0.915, -h * 0.07], [0.9, -h * 0.045], [0.95, -h * 0.03], [0.975, -h * 0.005], [0.965, h * 0.018], [0.93, h * 0.025], [0.89, h * 0.01], [0.87, -h * 0.05], [0.86, -h * 0.2]];
   const sp = new T.SplineCurve(pr.map(([x, y]) => new T.Vector2(x * r, y))).getPoints(72); prof = sp.slice(0, sp.findIndex((p, i) => i > 4 && p.y > -h * 0.06)); sp.unshift(new T.Vector2(0, -h));
@@ -326,15 +367,18 @@ const spot = (q, r) => { const [x, y] = toXY(q, r); return [x * U, ROOT + y * U]
 export function wiggle(...list) { // the buds painted at these nodes shake their heads
   if (fly) land(); const card = lastCard, n = E.nodes(card); list = list.filter(([q, r]) => (key(q, r) === '0,0' ? !card.stems.length : card.buds[key(q, r)])); if (!list.length) return; drawPot(card, list.map((p) => key(...p)));
   wig = { t: now(), k: key(...list[0]), all: list.map(([q, r], i) => { const k = key(q, r), start = k === '0,0', [x, y] = spot(q, r), p = budPs[i] || (budPs[i] = patch(1.5, 192, 0.03)); p.draw((c, u) => budShape(c, u, 0, 0, 0, start ? hand === 'B' : card.buds[k] === 'B')); return { p, x, y: y + (start ? 0.06 * U : 0), turn: n[k] * Math.PI / 3 }; }) }; poke(wig.t + 0.7); }
+let nodAt = -99; export function nod() { nodAt = now(); poke(nodAt + 0.7); } // the bud in the soil shakes its head like the painted one
 export function ghostStroke(calm) { ghost = { t: now() - (calm ? 0.5 : 0), n: -1 }; poke(ghost.t + 1.9); }
 export function unghost() { if (ghost) { ghost = null; ghostP.m.visible = false; poke(now() + 0.02); } }
 export function aimAt(d, calm) { // the dot the finger is heading for swells
   if ((d && key(...d)) === (aim && key(...aim))) return; aim = d; if (!d) { dotP.m.visible = false; poke(now() + 0.02); return; } aimed.a = aimed.b = 1; aimed.t = 0; go(aimed, 1.8, now(), calm ? 0 : 0.14); }
-export const hint = () => ({ dot: aim && aim.slice(), size: aim ? val(aimed, now()) : 1, wiggle: wig && wig.k, ghost: !!ghost });
+export const hint = () => ({ dot: aim && aim.slice(), size: aim ? val(aimed, now()) : 1, wiggle: wig && wig.k, ghost: !!ghost, soil: now() - nodAt < 0.65, card: !!cardWig });
 function poseHand(t) {
+  { const d = t - nodAt; uni.uNod.value = d >= 0 && d < 0.65 ? 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8) : 0; }
   if (fly) { const x = Math.min(1, (t - fly.t) / 0.25), e = ease(x); if (x >= 1) land(); else fly.way.forEach(([a, b], i) => { const m = flyers[i], Z = 2, k = (D - Z) / D / S0, u = a[2] + (b[2] - a[2]) * e; m.position.copy(at(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + (i ? 24 : -24) * Math.sin(x * 3.1416), Z)); m.scale.setScalar(u * k); m.visible = true; }); }
   if (wig) { const d = t - wig.t; if (d > 0.65) drawPot(lastCard); else for (const w of wig.all) w.p.put(w.x, w.y, w.turn + 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8), 1 + 0.14 * Math.sin(Math.min(1, d / 0.4) * 3.14)); }
-  if (aim) dotP.put(...spot(...aim), 0, val(aimed, t));
+  if (cardWig && !fly) { const d = t - cardWig.t; if (d > 0.65) { cardWig = null; drawCard(); } else if (d >= 0) drawCard(other, false, 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8)); }
+  if (aim) dotP.put(...spot(...aim), 0, val(aimed, t)); poseFlash(t);
   if (ghost) { const d = t - ghost.t, f = Math.min(1, d / 0.5), e = 1 - (1 - f) ** 2; if (d > 1.8) return unghost();
     if (ghost.n !== f) { ghost.n = f; ghostP.draw((c, u) => { const y0 = u * 0.75, pts = []; for (let i = 0; i <= 12; i++) { const k = i / 12 * e; pts.push([Math.sin(k * 3.14) * 0.05 * u, y0 - k * u]); } rnd(3); brush(c, pts, u * 0.24, COBALT); budShape(c, u, 0, y0 - e * u, 0, hand === 'B'); c.globalCompositeOperation = 'destination-out'; budShape(c, u, 0, y0 - u * 0.06, 0, false); c.globalCompositeOperation = 'source-over'; }); // behind the real bud
     }
@@ -347,49 +391,59 @@ export function wetLine(q, r, p) { // the wet stroke from a joint to the finger 
   wet.geometry.attributes.position.needsUpdate = wet.geometry.attributes.normal.needsUpdate = true; wet.visible = true; poke(now() + 0.02); }
 export const dots = (() => { const d = []; for (let q = -2; q <= 2; q++) for (let r = -4; r <= 6; r++) { const y = r + q / 2; if (y >= 0 && y <= 3) d.push([q, r]); } return d; })();
 export const step = () => U * S0 * F.pot * K;
-export function potPoint(q, r) { const [a, b] = toXY(q, r), x = a * U, y = ROOT + b * U; return toScreen(V(x, y + 0.02, bulge(x, y)).multiplyScalar(F.pot)); }
-export function toPot(sx, sy) { let z = 1.5; const p = [0, 0]; for (let i = 0; i < 7; i++) { const v = at(sx / K - ox, sy / K, z * F.pot).multiplyScalar(1 / F.pot); p[0] = v.x; p[1] = v.y; z = bulge(Math.max(-3, Math.min(3, v.x)), Math.max(-4.9, Math.min(-0.4, v.y))); } return p; }
+const potX = () => (F.rx - RX) / S0; // where the pot stands in the world while it is played
+export function potPoint(q, r) { const [a, b] = toXY(q, r), x = a * U, y = ROOT + b * U, v = V(x, y + 0.02, bulge(x, y)).multiplyScalar(F.pot); v.x += potX(); return toScreen(v); }
+export function toPot(sx, sy) { let z = 1.5; const p = [0, 0]; for (let i = 0; i < 7; i++) { const v = at(sx / K - ox, sy / K, z * F.pot); v.x -= potX(); v.multiplyScalar(1 / F.pot); p[0] = v.x; p[1] = v.y; z = bulge(Math.max(-3, Math.min(3, v.x)), Math.max(-4.9, Math.min(-0.4, v.y))); } return p; }
 export function onPot(sx, sy) { const p = toPot(sx, sy); return Math.abs(p[0]) < 3.15 && p[1] < 0.15 && p[1] > -5.2; }
 const budShape = (g, u, x, y, dir, white, line = 0.03) => { g.save(); g.translate(x, y); g.rotate(dir * Math.PI / 3); g.fillStyle = white ? '#fffdf5' : PINK; g.beginPath(); g.moveTo(0, -u * 0.52); g.bezierCurveTo(u * 0.1, -u * 0.36, u * 0.27, -u * 0.2, u * 0.22, 0); g.bezierCurveTo(u * 0.16, u * 0.2, -u * 0.16, u * 0.2, -u * 0.22, 0); g.bezierCurveTo(-u * 0.27, -u * 0.2, -u * 0.1, -u * 0.36, 0, -u * 0.52); g.fill(); g.strokeStyle = white ? COBALT : '#8f1242'; g.lineWidth = u * line; if (white) g.stroke(); g.lineCap = 'round'; for (const a of [-1, 0, 1]) { g.beginPath(); g.moveTo(a * u * 0.09, u * 0.06); g.quadraticCurveTo(a * u * 0.13, -u * 0.12, a * u * 0.03, -u * 0.32); g.stroke(); } g.restore(); };
 export function drawPot(card, hide = []) { // the one canvas of the pot, redrawn when the twig changes
   if (fly) { fly = null; flyers.forEach((m) => { m.visible = false; }); drawCard(); }
-  const g = potCanvas.getContext('2d'), u = U * PX, n = E.nodes(card), P = (q, r) => { const [x, y] = toXY(q, r); return toTex(x * U, ROOT + y * U); }; g.drawImage(potBase, 0, 0);
+  const g = potCanvas.getContext('2d'), u = U * PX, n = E.nodes(card), P = (q, r) => { const [x, y] = toXY(q, r); return toTex(x * U, ROOT + y * U); }; g.drawImage(potBase, 0, 0); if (kit.gold) goldRim(g);
   g.fillStyle = '#7d95d6'; for (const [q, r] of dots) if (!(key(q, r) in n)) { const [x, y] = P(q, r); g.beginPath(); g.ellipse(x, y, u * 0.075, u * 0.068, 0.4, 0, 7); g.fill(); }
   lastCard = card; wig = null; for (const p of budPs) p.m.visible = false; // hide: the buds that are wiggling just now
   drawTwig(g, u, P, card, hand, hide);
   potMap.needsUpdate = true; poke(now() + 0.03); }
-function drawTwig(g, u, P, card, who, hide = [], fat = 1) { const lit = litOn(who || 'A'); // who: the colour of the bud this twig belongs to, '' where there is only one
+function goldRim(g) { const p = []; for (let i = 0; i <= 40; i++) p.push([i / 40 * TW, toTex(0, 0)[1] + Math.sin(i * 0.9) * 2]); rnd(12); brush(g, p, POT_H * 0.078 * PX, '#efb21e', ['#a86400', '#fff4b8']); } // solved with the fewest stems
+// What a hint points at, on the pot: a stem or a bud that turns pale and back three times and then stays pale until the drawing changes, or a pale bud where one belongs. 'jolt': a painted stem that stays shakes.
+let flash1 = null; const OLD = '#0a1236', PALE = '#b4c0e6', pale = () => flash1 && flash1.n % 2 === 0, atFlash = (kind, x) => flash1 && flash1.kind === kind && String(flash1.at) === String(x);
+export function flash(kind, at, calm) { if (!kind) { if (!flash1) return; flash1 = null; if (!fly) drawPot(lastCard); return; } flash1 = { kind, at, t: now(), n: calm ? 6 : 0 }; if (!wig) drawPot(lastCard); poke(flash1.t + (kind === 'jolt' ? 0.5 : calm ? 0.03 : 1.6)); }
+export const flashing = () => flash1 && { kind: flash1.kind, at: String(flash1.at) };
+function poseFlash(t) { if (!flash1 || fly) return; const d = t - flash1.t; if (flash1.kind === 'jolt') { if (d > 0.42) flash1 = null; return drawPot(lastCard); }
+  const n = flash1.n === 6 ? 6 : Math.min(6, Math.floor(d / 0.25)); if (n !== flash1.n) { flash1.n = n; drawPot(lastCard); } }
+function drawTwig(g, u, P, card, who, hide = [], fat = 1, turn = 0) { const lit = litOn(who || 'A'); // who: the colour of the bud this twig belongs to, '' where there is only one
   const n = E.nodes(card), bu = u * fat, ln = fat > 1 ? 0.05 : 0.03;
-  for (const [si, s] of card.stems.entries()) { const on = lit.includes(si), [x, y] = P(s[0], s[1]), [ex, ey] = P(...E.stemEnd(s)), pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12, b = Math.sin(t * 3.14) * 0.05; pts.push([x + (ex - x) * t - (ey - y) * b, y + (ey - y) * t + (ex - x) * b]); } rnd(hash(...s)); brush(g, pts, bu * (0.24 - 0.02 * toXY(s[0], s[1])[1]) * (on ? 1.45 : 1), on ? '#2f8cff' : COBALT); }
+  for (const [si, s] of card.stems.entries()) { const on = lit.includes(si), old = (level.given || []).some((v) => String(v) === String(s)), out = pale() && atFlash('stem', s), jolt = atFlash('jolt', s) ? Math.sin((now() - flash1.t) * 46) * u * 0.07 * Math.max(0, 1 - (now() - flash1.t) / 0.42) : 0, [x, y] = P(s[0], s[1]).map((v, i) => (i ? v : v + jolt)), [ex, ey] = P(...E.stemEnd(s)).map((v, i) => (i ? v : v + jolt)), pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12, b = Math.sin(t * 3.14) * 0.05; pts.push([x + (ex - x) * t - (ey - y) * b, y + (ey - y) * t + (ex - x) * b]); } rnd(hash(...s)); brush(g, pts, bu * (0.24 - 0.02 * toXY(s[0], s[1])[1]) * (on ? 1.45 : 1), on ? '#2f8cff' : out ? PALE : old ? OLD : COBALT, out ? ['#93a4d8', '#dfe5f7'] : undefined); if (old && fat === 1) { const [px, py] = pts[6]; g.fillStyle = '#d9a23a'; g.strokeStyle = '#6b4310'; g.lineWidth = u * 0.022; g.beginPath(); g.arc(px, py, u * 0.062, 0, 7); g.fill(); g.stroke(); } } // a brass pin holds it, as on the tile of a fixed twig
   const [rx, ry] = P(0, 0); g.fillStyle = COBALT; g.beginPath(); g.ellipse(rx, ry, bu * 0.19, bu * 0.13, 0, 0, 7); g.fill();
   if (!hide.includes('0,0')) { if (!card.stems.length) budShape(g, bu, rx, ry - u * 0.06, 0, who === 'B', ln); else if (who) budShape(g, bu * 0.8, rx, ry - u * 0.04, 0, who === 'B', ln); }
-  for (const k in n) if (k !== '0,0' && !hide.includes(k)) { const [x, y] = P(...unkey(k)); if (card.buds[k]) budShape(g, bu, x, y, n[k], card.buds[k] === 'B', ln); else { g.fillStyle = '#f2f1ea'; g.strokeStyle = COBALT; g.lineWidth = bu * 0.055; g.beginPath(); g.arc(x, y, bu * 0.11, 0, 7); g.fill(); g.stroke(); } } }
+  for (const k in n) if (k !== '0,0' && !hide.includes(k)) { const [x, y] = P(...unkey(k)); if (card.buds[k]) { g.globalAlpha = pale() && atFlash('off', k) ? 0.35 : 1; budShape(g, bu, x, y, n[k] + turn * 3 / Math.PI, card.buds[k] === 'B', ln); g.globalAlpha = 1; } else { g.fillStyle = '#f2f1ea'; g.strokeStyle = COBALT; g.lineWidth = bu * 0.055; g.beginPath(); g.arc(x, y, bu * 0.11, 0, 7); g.fill(); g.stroke(); if (pale() && atFlash('on', k)) { g.globalAlpha = 0.45; budShape(g, bu, x, y, n[k], false, ln); g.globalAlpha = 1; } } } }
 // the second twig, on its tile
 const BARE = { stems: [], buds: {} }, MID = 1.6, WIDE = 5; // a flying twig's picture: 5 steps square around the point 1.6 steps above its start
-function fit(card) { const p = Object.keys(E.nodes(card)).map((k) => toXY(...unkey(k))), xs = p.map((a) => a[0]), ys = p.map((a) => a[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  return { u: Math.min(50 / (x1 - x0 + 0.9), 64 / (y1 - y0 + 1.1), card.stems.length ? 27 : 38), x: (x0 + x1) / 2, y: (y0 + y1) / 2 + 0.16 }; } // px per step, and the middle of the twig
+function fit(card) { const p = Object.keys(E.nodes(card)).map((k) => toXY(...unkey(k))), xs = p.map((a) => a[0]), ys = p.map((a) => a[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), free = words.two === 'free'; // a tile that can be swapped keeps its foot for the two arrows
+  return { u: Math.min(50 / (x1 - x0 + 0.9), (free ? 53 : 64) / (y1 - y0 + 1.1), card.stems.length ? 27 : free ? 33 : 38), x: (x0 + x1) / 2, y: (y0 + y1) / 2 + 0.16, cy: free ? 36 : 42 }; } // px per step, the middle of the twig, and where on the tile that lies
+function swapMark(g) { g.save(); g.strokeStyle = COBALT; g.lineWidth = 2.1; g.lineCap = g.lineJoin = 'round'; for (const [y, d] of [[70, 1], [76.5, -1]]) { g.beginPath(); g.moveTo(34 - 9 * d, y); g.quadraticCurveTo(34, y - 1.2 * d, 34 + 9 * d, y); g.moveTo(34 + 5 * d, y - 3.2); g.lineTo(34 + 9 * d, y); g.lineTo(34 + 5 * d, y + 3.2); g.stroke(); } g.restore(); }
 export const setHand = (who) => { hand = who; }; // before drawPot
-export function drawCard(card = other, blank) { other = card; const t = tiles.card; if (!t || !card) return;
-  const map = t.f.material.map, g = map.image.getContext('2d'), f = fit(card); g.setTransform(4, 0, 0, 4, 0, 0); g.clearRect(0, 0, 68, 84);
-  if (!blank) drawTwig(g, f.u, (q, r) => { const [x, y] = toXY(q, r); return [34 + (x - f.x) * f.u, 42 - (y - f.y) * f.u]; }, card, hand === 'B' ? 'A' : 'B', [], 1.2);
+export function drawCard(card = other, blank, turn = 0) { other = card; const t = tiles.card; if (!t || !card) return;
+  const map = t.f.material.map, g = map.image.getContext('2d'), f = fit(card); g.setTransform(4, 0, 0, 4, 0, 0); g.clearRect(0, 0, 68, 84); if (words.two === 'free') swapMark(g);
+  if (!blank) drawTwig(g, f.u, (q, r) => { const [x, y] = toXY(q, r); return [34 + (x - f.x) * f.u, f.cy - (y - f.y) * f.u]; }, card, hand === 'B' ? 'A' : 'B', [], 1.2, turn);
   map.needsUpdate = true; poke(now() + 0.03); }
 export function swapTwigs(mine, tile, who, calm) { // the tile's twig goes onto the pot and the pot's onto the tile
   endWay();
   if (fly) land(); if (calm) { hand = who; drawCard(tile); return drawPot(mine); }
   if (!flyers) flyers = [0, 1].map(() => { const m = mesh(scene, new T.PlaneGeometry(WIDE, WIDE), new T.MeshStandardMaterial({ map: sheet(560, 560, () => {}), transparent: true, depthTest: false, roughness: 0.4 }), false, false); m.renderOrder = 9; m.visible = false; return m; });
-  const [sx, sy] = potPoint(0, MID), onPotAt = [sx / K - ox, sy / K, U * S0 * F.pot], onTile = (c) => { const f = fit(c); return [45 - f.x * f.u, F.card - (MID - f.y) * f.u, f.u]; };
+  const [sx, sy] = potPoint(0, MID), onPotAt = [sx / K - ox, sy / K, U * S0 * F.pot], onTile = (c) => { const f = fit(c); return [45 - f.x * f.u, F.card - 42 + f.cy - (MID - f.y) * f.u, f.u]; };
   [[mine, who], [tile, who === 'B' ? 'A' : 'B']].forEach(([card, w], i) => { const map = flyers[i].material.map, g = map.image.getContext('2d'), u = 560 / WIDE; g.clearRect(0, 0, 560, 560); drawTwig(g, u, (q, r) => { const [x, y] = toXY(q, r); return [280 + x * u, 280 - (y - MID) * u]; }, card, w); map.needsUpdate = true; });
   hand = who; drawPot(BARE, ['0,0']); drawCard(tile, true); fly = { t: now(), mine, way: [[onTile(mine), onPotAt], [onPotAt, onTile(tile)]] }; poke(fly.t + 0.3); }
 function land() { drawPot(fly.mine); }
+let cardWig = null; export function wiggleCard() { if (!tiles.card || !other || !Object.keys(other.buds).length) return; cardWig = { t: now() }; poke(cardWig.t + 0.7); } // the buds of the twig on the tile shake their heads
 export const shakeCard = () => { if (tiles.card) { tiles.card.shake = now(); poke(now() + 0.7); } };
 
 // ---------- goals ----------
 let big = 1; // on a level that is drawn small the goals are drawn larger, as far as they have room; where they sit doesn't change
 function bigger() { const p = ['drops', 'nests', 'stones', 'blooms'].flatMap((k) => (level[k] || []).map((x) => toXY(...x))); let d = 9; p.forEach((a, i) => p.slice(0, i).forEach((b) => { d = Math.min(d, Math.hypot(a[0] - b[0], a[1] - b[1])); })); return Math.max(1, Math.min(1.25, 33 / F.S, d / 1.35)); }
 function buildGoals() {
-  const old = Object.fromEntries(goals.map((g) => [g.t + g.k, g])), wood = std('#8d5330', { roughness: 0.7 }), brass = std('#b9822c', { metalness: 0.8, roughness: 0.35 }), deep = -WALL / Math.min(F.S, F.wS) * S0 + 0.05; goals = [];
+  const old = Object.fromEntries(goals.map((g) => [g.t + g.k, g])), wood = std('#8d5330', { roughness: 0.7 }), brass = std('#b9822c', { metalness: 0.8, roughness: 0.35 }), deep = -WALL / WMIN * S0 + 0.05; goals = [];
   const G = (t, q, r, o) => { const [x, y] = toXY(q, r), k = key(q, r), was = old[t + k]; const g = Object.assign({ t, k, x, y, v: tw(0), hitAt: -99, tip: 0 }, was ? { v: was.v, tip: was.tip, hitAt: was.hitAt, on: was.on, s: was.s, full: was.full, from: was.from, shine: was.shine, lift: was.lift } : {}, o); goals.push(g); return g; };
-  const ledge = (x, y, w) => mesh(plant, new RoundedBoxGeometry(w, 0.09, deep + 0.42, 3, 0.04), wood).position.set(x, y, (0.42 - deep) / 2);
+  const ledge = (x, y, w, out = 0) => mesh(plant, new RoundedBoxGeometry(w, 0.09, deep + 0.42 + out, 3, 0.04), wood).position.set(x, y, (0.42 + out - deep) / 2);
   const pr = []; for (let i = 0; i <= 28; i++) { const t = i / 28 * Math.PI; pr.push(new T.Vector2(Math.sin(t) * Math.pow(Math.sin(t / 2), 1.35) * 0.36, Math.cos(t) * 0.46)); }
   const dg = new T.LatheGeometry(pr.reverse(), 28), th = new T.CylinderGeometry(0.014, 0.014, 1, 6), shell = new T.MeshPhysicalMaterial({ color: '#0f56d8', roughness: 0.1, side: T.BackSide });
   for (const [q, r] of level.drops || []) { const g = G('drop', q, r), p = new T.Group(); g.lift = g.lift || tw(0); p.position.set(g.x, g.y + 1.48, 0); plant.add(p);
@@ -403,7 +457,7 @@ function buildGoals() {
   for (const [q, r] of level.nests || []) { const g = G('nest', q, r), N = g.p = new T.Group(); N.position.set(g.x, g.y, 0); N.scale.setScalar(0.92 * big); plant.add(N); rnd(hash(q, r)); const parts = [];
     for (let i = 0; i < 46; i++) { const t = i / 46; O.position.set(0, -0.26 + t * 0.34, 0); O.rotation.set(Math.PI / 2 + (rnd() - 0.5) * 0.32, (rnd() - 0.5) * 0.32, rnd() * 6.28); O.updateMatrix(); parts.push([new T.TorusGeometry(0.22 + 0.24 * Math.sqrt(t) + (rnd() - 0.5) * 0.05, 0.018 + rnd() * 0.012, 4, 18, 2.4 + rnd() * 2.6), O.matrix.clone(), straw[i % 4]]); }
     mesh(N, merge(parts), std('#fff', { vertexColors: true, roughness: 0.9 })); parts.forEach((p) => p[0].dispose());
-    g.eggs = [0, 1, 2].map(() => mesh(plant, egg, shellM)); g.eggs.forEach((e) => e.scale.setScalar(big)); ledge(g.x, g.y - 0.34 * big, big); }
+    g.eggs = [0, 1, 2].map(() => mesh(plant, egg, shellM)); g.eggs.forEach((e) => e.scale.setScalar(big)); ledge(g.x, g.y - 0.34 * big, big, NEST_Z); }
   for (const [q, r] of level.blooms || []) { const g = G('bloom', q, r), z = pos(q, r).z, p = g.p = new T.Group(), far = deep + z; g.shine = g.shine || tw(0); p.position.set(g.x, g.y + 0.5 * big, z); p.scale.set(big, big, 1); plant.add(p); // hangs from its pin, so it can swing
     g.m = std('#fff', { metalness: 0.55 }); mesh(p, new T.TorusGeometry(0.48, 0.062, 10, 36), std('#5e3c1a', { roughness: 0.6 })).position.y = -0.48; mesh(p, new T.TorusGeometry(0.48, 0.042, 10, 36), g.m).position.set(0, -0.48, 0.045); // a bright ring in a dark one, so it reads on the yellow wall
     const pin = mesh(plant, new T.CylinderGeometry(0.05, 0.05, far + 0.08, 8), brass); pin.rotation.x = Math.PI / 2; pin.position.set(g.x, g.y + 0.5 * big, z + 0.04 - far / 2); } }
@@ -427,12 +481,12 @@ function poseNest(g, t) { // g.s: seconds into the accident. A knock, the nest r
   const tilt = 0.62 * over + (g.on && lively && dt < 2.2 ? 0.36 * Math.sin(dt * 15) * Math.exp(-dt * 3) : 0) + (g.on && lively && g.s >= 2 && again < ROCK ? 0.1 * Math.sin(again / ROCK * 12.566) * Math.sin(again / ROCK * 3.1416) : 0);
   if (g.on && lively && g.s >= 2 && again >= ROCK && !rockTimer) rockTimer = setTimeout(() => { rockTimer = 0; if (goals.some((x) => x.on)) { rockAt = now(); poke(rockAt + ROCK + 0.05); } }, 1300 * slow); // a small slow rock now and then, with still time between, so the phone can rest
   const cs = Math.cos(tilt), sn = Math.sin(tilt), nx = g.x - 0.08 * over, ny = g.y + 0.1 * over, px = S0 * F.pot / F.S, inPot = g.x > -POT_R * 0.85 * px, floor = inPot ? 0.14 : -POT_H * px + 0.16, land = inPot ? Math.max(g.x - 0.77, -1.9 * px) : g.x - 0.77;
-  g.p.rotation.z = tilt; g.p.position.x = nx; g.p.position.y = ny; g.tilt = tilt;
+  g.p.rotation.z = tilt; g.p.position.set(nx, ny, NEST_Z); g.tilt = tilt;
   g.eggs.forEach((e, i) => { const [hx, hy, hz] = EGGS[i].map((v) => v * big), roll = soft(part(g.s, 0.55 + i * 0.3, 0.8 + i * 0.3)), fall = part(g.s, 0.76 + i * 0.3, 1.2 + i * 0.3), ax = hx + (-0.62 - hx) * roll, ay = hy + 0.12 * Math.sin(roll * 3.14) + 0.06 * roll;
-    const x = nx + ax * cs - ay * sn, y = ny + ax * sn + ay * cs, z = hz + (0.75 - hz) * roll; e.position.set(x + (land + LAND[i] - x) * fall, y + (floor - y) * fall * fall, z + LAND[i] * 0.3 * fall); e.rotation.z = tilt - hx + 1.4 * roll + 3.1416 * fall; }); }
+    const x = nx + ax * cs - ay * sn, y = ny + ax * sn + ay * cs, z = hz + (0.75 - hz) * roll; e.position.set(x + (land + LAND[i] - x) * fall, y + (floor - y) * fall * fall, z + LAND[i] * 0.3 * fall + NEST_Z * (1 - fall)); e.rotation.z = tilt - hx + 1.4 * roll + 3.1416 * fall; }); }
 export const nests = () => goals.filter((g) => g.t === 'nest').map((g) => ({ k: g.k, on: !!g.on, s: g.s || 0, tilt: g.tilt || 0 }));
 
-// ---------- why: the way from the soil to a nest ----------
+// ---------- why: the way from the soil to a nest, or the one painted stem a stem of the plant copies ----------
 let way = null; // { list: [{ id: the plant's stem, c: whose twig, i: which stem of it }], t, step, end, n: how far the light is }
 const litOn = (c) => { if (!way || way.n < 0) return []; const all = way.calm || way.n >= way.list.length; return way.list.filter((w, j) => w.c === c && (all || j === way.n)).map((w) => w.i); };
 export function showWay(list, calm) {
@@ -443,11 +497,13 @@ function poseWay(t) { if (!way || fly) return; if (way.n < 0 && !way.calm && t >
   if (t >= way.end) return endWay(); const n = way.calm ? 0 : Math.min(way.list.length, Math.floor((t - way.t) / way.step)); if (n !== way.n) { way.n = n; drawPot(lastCard); drawCard(); } }
 export const wayNow = () => way && { ids: way.list.map((w) => w.id), stems: way.list.map((w) => w.c + w.i), n: way.n, lit: [...litOn('A').map((i) => 'A' + i), ...litOn('B').map((i) => 'B' + i)] };
 const onScreen = (x, y, z = 0) => toScreen(V(x, y, z).multiplyScalar(plant.scale.x).add(plant.position));
+export const soilPoint = () => onScreen(0, 0.3, 0); // the middle of the bud in the soil
 export const goalPoint = (k) => { const g = goals.find((x) => x.k === k); return g && onScreen(g.x, g.y); }, stemPoint = (id, t = 0.5) => { const l = limbs.get(id); return l && onScreen(...curve(l, t).toArray()); };
 export function pick(sx, sy) { // what of the plant a tap means: a tipped nest, a stem that ends in one, or an empty drop
   let best = null, d = 1e9; const see = (p, r, o) => { const e = Math.hypot(p[0] - sx, p[1] - sy); if (e < r && e < d) { d = e; best = o; } }, on = new Set(goals.filter((g) => g.t === 'nest' && g.on).map((g) => g.k)), r = Math.max(24, 0.6 * plant.scale.x * S0 * K);
   for (const g of goals) if (g.t === 'nest' ? g.on : g.t === 'drop' && !g.v.b) see(onScreen(g.x, g.y), r, { t: g.t, k: g.k });
-  for (const [id, l] of limbs) if (!l.bump && l.g.b && on.has(key(...E.stemEnd([l.s.q, l.s.r, l.s.dir])))) for (const t of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]) see(stemPoint(id, t), 22, { t: 'stem', id });
+  if (best) return best; // a goal first, then any stem: nest says whether it ends in a tipped one
+  for (const [id, l] of limbs) if (!l.bump && l.g.b) { const a = toScreen(V().copy(l.A).multiplyScalar(plant.scale.x).add(plant.position)); if (Math.hypot(a[0] - sx, a[1] - sy) > 30 + 1.2 * plant.scale.x * S0 * K) continue; const nest = on.has(key(...E.stemEnd([l.s.q, l.s.r, l.s.dir]))); for (const t of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]) see(stemPoint(id, t), 22, { t: 'stem', id, nest }); }
   return best; }
 export const shakeDrop = (k) => { const g = goals.find((x) => x.t === 'drop' && x.k === k); if (g) { g.shake = now(); poke(g.shake + 0.7); } };
 export const shaking = () => goals.filter((g) => g.shake && now() - g.shake < 0.7).map((g) => g.k);
@@ -464,29 +520,31 @@ export const zoomed = () => val(zoom, now());
 const done = tw(0); // 1 once the replay is over: only then does Again come up
 export const setDone = (v, d = 0.35, wait = 0) => go(done, v, now() + wait, d);
 export const againUp = () => val(done, now()) > 0.95;
+const row = tw(0); export const setRow = (v, d) => { if (row.b !== v || !d) go(row, v, now(), d, true); }, rowUp = () => val(row, now()); // the play tile and the days: up once there is a stem
 const skip = tw(0), fold = tw(0); export const setSkip = (v, d = 0.3) => go(skip, v, now(), d);
 export const setFold = (v, d) => { if (fold.b !== v || !d) go(fold, v, now(), d, true); }; // the whole plant sinks into the soil in one move
 export const showLine = (v, d) => go(texts.line.fade, v, now(), d);
 export const press = (id, v) => tiles[id] && go(tiles[id].sink, v, now(), v ? 0.05 : 0.16);
 export const mark = (id, lit, dim) => { const t = tiles[id]; if (!t) return; t.lit = lit; t.dim = dim; t.m.material.color.set(lit ? PINK : WHITE); t.f.material.color.set(lit ? '#fff' : dim ? '#8b98c4' : COBALT); poke(now() + 0.03); };
 export const setLine = (parts, won, hot) => { shown = rowsOf(parts, won ? F.wlw : F.lw); texts.line.draw((g) => shown.forEach((s, i) => { let x = 9; g.font = `${F.ls}px Paint`; for (const w of s.split(/(nests?)/)) { g.fillStyle = hot && /^nests?$/.test(w) ? '#c4134f' : COBALT; g.fillText(w, x, 21 + i * F.lh); x += long(w); } })); };
-export const setCount = (n, of) => texts.count.draw((g) => { ink(`${n} of ${of}`, 22, 6, 23)(g); ink('stems', 19, 6, 44)(g); });
+export const setCount = (n, of) => texts.count.draw((g) => { ink(`${n} of ${of}`, 22, 6, 23)(g); ink(of === 1 ? 'stem' : 'stems', 19, 6, 44)(g); });
 export const shakeCount = () => { texts.count.shake = now(); poke(now() + 0.45); };
 export const setSound = (on) => texts.sound.draw((g) => { g.beginPath(); g.moveTo(5, 14); g.lineTo(11, 14); g.lineTo(19, 7); g.lineTo(18, 29); g.lineTo(11, 22); g.lineTo(5, 22); g.closePath(); g.fill(); g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); if (on) { g.arc(18, 18, 8, -0.8, 0.8); g.moveTo(18 + 14 * Math.cos(-0.8), 18 + 14 * Math.sin(-0.8)); g.arc(18, 18, 14, -0.8, 0.8); } else { g.moveTo(25, 13); g.lineTo(35, 23); g.moveTo(35, 13); g.lineTo(25, 23); } g.stroke(); });
-export function rects() { const o = {}, r = (x, y, w, h) => ({ x: (x - w / 2 + ox) * K, y: (y - h / 2) * K, w: w * K, h: h * K }); const m = 44 / K; for (const k in tiles) { const t = tiles[k]; o[k] = r(t.px, t.py, Math.max(m, t.w + 4), Math.max(m, t.h + 6)); } o.sound = r(352, F.top + 52, Math.max(m, 48), Math.max(m, 48)); return o; }
+export function rects() { const o = {}, r = (x, y, w, h) => ({ x: (x - w / 2 + ox) * K, y: (y - h / 2) * K, w: w * K, h: h * K }); const m = 44 / K; for (const k in tiles) { const t = tiles[k]; o[k] = r(t.px, t.py, Math.max(m, t.w + 4), Math.max(m, t.h + 6)); } o.sound = r(352, F.top + 52, Math.max(m, 48), Math.max(m, 48)); { const w = Math.max(m, 44); o.shelf = r(328 - w / 2, F.top + 52, w, Math.max(m, 48)); } return o; }
 
 function pose(t) {
   uni.uT.value = t; uni.uR.value = val(thick, t); uni.uB.value = val(bloom, t);
-  const z = val(zoom, t), m = (a, b) => a + (b - a) * z, root = at(m(RX, F.wx), m(F.ry, F.wy), 0), p = m(F.pot, F.wpot);
+  const z = val(zoom, t), m = (a, b) => a + (b - a) * z, root = at(m(F.rx, F.wx), m(F.ry, F.wy), 0), p = m(F.pot, F.wpot);
   pot.position.copy(root); pot.position.y = -POT_H * F.pot + POT_H * p; pot.scale.setScalar(p); plant.position.copy(pot.position); plant.scale.setScalar(m(F.S, F.wS) / S0);
   gobo.position.x = val(light, t) * 6.5;
-  for (const k in tiles) { const q = tiles[k], s = val(q.sink, t), away = q.out === 'won' ? 1 - val(done, t) : q.out === 'skip' ? 1 - val(skip, t) : q.out ? Math.min(1, z * 2) : 0, d = q.out === 'won' || q.out === 'skip' ? [0, 130] : q.out || [0, 0]; q.m.visible = away < 0.99; q.m.position.copy(at(q.px + d[0] * away, q.py + d[1] * away, q.Z)); q.m.position.z += 0.04 - s * 0.16; if (k === 'card') { const e = t - (q.shake || -99); q.m.rotation.z = e < 0.65 ? 0.13 * Math.sin(e * 24) * Math.exp(-e * 4.5) : 0; } }
+  const down = 1 - val(row, t); for (const k in tiles) { const q = tiles[k], s = val(q.sink, t), low = k === 'play' || k.startsWith('day'), away = Math.max(low ? down : 0, q.out === 'won' ? 1 - val(done, t) : q.out === 'skip' ? 1 - val(skip, t) : q.out ? Math.min(1, z * 2) : 0), d = low || q.out === 'won' || q.out === 'skip' ? [0, 130] : q.out || [0, 0]; q.m.visible = away < 0.99; q.m.position.copy(at(q.px + d[0] * away, q.py + d[1] * away, q.Z)); q.m.position.z += 0.04 - s * 0.16; if (k === 'card') { const e = t - (q.shake || -99); q.m.rotation.z = e < 0.65 ? 0.13 * Math.sin(e * 24) * Math.exp(-e * 4.5) : 0; } }
   texts.count.m.material.opacity = 1 - Math.min(1, z * 2); texts.count.m.visible = z < 0.5; const sh = t - texts.count.shake; texts.count.m.position.x = texts.count.home.x + (sh < 0.4 ? Math.sin(sh * 48) * 0.12 * (1 - sh / 0.4) : 0);
   { const f = val(fold, t); for (const x of [stems, tufts, flowers]) { x.m.visible = f < 0.995; x.m.scale.set(1 - 0.6 * f, Math.max(0.01, 1 - f), 1); } } texts.line.m.material.opacity = val(texts.line.fade, t);
-  poseWay(t); poseHand(t); poseGoals(t); }
+  poseWay(t); poseHand(t); poseGoals(t); posePuffs(t); if (kit.pose) kit.pose(t); }
 
 // ---------- frames, only while something moves ----------
 let until = 0, raf = 0, lastT = 0, stepQ = 0, bad = 0, good = 0, fN = 0; const lock = opts.has('q'), LADDER = [[2, 40, 1], [1.5, 40, 1], [1, 40, 1], [1, 24, 1], [1, 14, 1], [1, 14, 3]];
+export const fitNow = () => ({ win: { S: F.wS, top: F.wtop * K, foot: (F.line + 21 + (shown.length - 1) * F.lh + F.ls * 0.3) * K, pot: F.wy * K }, S: F.S, was: F.was, rx: F.rx, lw: F.lw, K, ox, potLeft: (F.rx - POT_R * S0 * F.pot + ox) * K, potRight: (F.rx + POT_R * S0 * F.pot + ox) * K });
 export const stats = { frames: [], scripts: [], calls: 0, tris: 0, draws: 0, first: 0, get step() { return stepQ; }, textures: () => ({ pot: [TW, TH], wall: [1024, 1024], bump: [512, 512], shadow: sun.shadow.mapSize.toArray(), count: R.info.memory.textures }), get px() { return R.getPixelRatio(); } };
 function quality() { const [p, n] = LADDER[stepQ]; R.setPixelRatio(Math.min(p, devicePixelRatio || 1)); lod(n / NEEDLES); size(); }
 let away = 0, lost = false; // away: when the page went to the back or the graphics card was lost
@@ -510,8 +568,8 @@ function shift(d) { // everything that has a time moves on by the time away, so 
   const w = (o) => { o.t += d; };
   for (const l of [seed0, ...limbs.values()]) { w(l.g); w(l.u); l.w = [l.w[0] + d, l.w[1], l.w[2] + d, l.w[3]]; if (l.way) l.way = [l.way[0] + d, l.way[1]]; l.tufts.forEach((f) => w(f.g)); }
   if (way) { way.t += d; way.end += d; uni.uWay.value = way.end; }
-  for (const f of blooms.values()) w(f.g); for (const g of goals) { if (g.lift) w(g.lift); if (g.shake) g.shake += d; if (g.v) w(g.v); if (g.shine) w(g.shine); if (g.hitAt > 0) g.hitAt += d; }
-  [thick, zoom, light, bloom, done, skip, fold, aimed, ...cues].forEach(w); for (const o of [wig, ghost, fly]) if (o) w(o); for (const k in texts) { w(texts[k].fade); texts[k].shake += d; } for (const k in tiles) { w(tiles[k].sink); if (tiles[k].shake) tiles[k].shake += d; } until += d; write(); }
+  for (const p of puffing) p.t += d; for (const f of blooms.values()) w(f.g); for (const g of goals) { if (g.lift) w(g.lift); if (g.shake) g.shake += d; if (g.v) w(g.v); if (g.shine) w(g.shine); if (g.hitAt > 0) g.hitAt += d; }
+  [thick, zoom, light, bloom, done, skip, fold, row, aimed, ...kit.tws, ...cues].forEach(w); nodAt += d; for (const o of [wig, ghost, fly, cardWig, flash1]) if (o) w(o); for (const k in texts) { w(texts[k].fade); texts[k].shake += d; } for (const k in tiles) { w(tiles[k].sink); if (tiles[k].shake) tiles[k].shake += d; } until += d; write(); }
 const leave = () => { if (!away) away = now(); };
 function back() { if (lost || document.hidden) return; if (away) { const d = now() - away; away = 0; shift(d); lastT = 0; } poke(now() + 0.05); }
 document.addEventListener('visibilitychange', () => (document.hidden ? leave() : back()));
@@ -524,13 +582,18 @@ export function refit() { // only the height changed a little (a phone's address
   for (const k in texts) { const t = texts[k]; t.box[1] += k === 'count' ? F.shelf - a : k === 'line' ? F.line - l : F.top - tp; t.home.copy(at(...t.box)); t.m.position.copy(t.home); }
   shelf.position.set(F.cx, -POT_H * F.pot - 4, shelf.position.z); size(); poke(now() + 0.05); return true; }
 let seen = [0, 0, 0]; // window width and height at the last build, height at the last refit
+function fresh(lv) { way = null; level = lv; limbs = new Map(); blooms = new Map(); goals = []; puffing = []; thick = tw(1); other = null; cardWig = null; flash1 = null; unghost(); if (fly) land(); species(lv.species || lv.id); keepOff = [...(lv.drops || []).map((p) => [...toXY(...p), 0.45, 0.44]), ...(lv.nests || []).map((p) => [...toXY(...p), 0.05, 0.62]), ...(lv.blooms || []).map((p) => [...toXY(...p), 0, 0.5])].map(([x, y, h, far]) => [x, y + h, far]); }
 export function build(lv, say) { // everything that depends on the level or the window
-  const same = level === lv; if (!same) way = null; level = lv; words = say; if (!same) { limbs = new Map(); blooms = new Map(); goals = []; thick = tw(1); other = null; unghost(); if (fly) land(); species(lv.id); keepOff = [...(lv.drops || []).map((p) => [...toXY(...p), 0.45, 0.44]), ...(lv.nests || []).map((p) => [...toXY(...p), 0.05, 0.62]), ...(lv.blooms || []).map((p) => [...toXY(...p), 0, 0.5])].map(([x, y, h, far]) => [x, y + h, far]); }
+  const same = level === lv && !kit.lent; kit.lent = false; words = say; if (same) level = lv; else fresh(lv);
   seen = [innerWidth, innerHeight, innerHeight]; measure(); const drop = (g, keep = []) => [...g.children].forEach((c) => { if (!keep.includes(c)) { g.remove(c); c.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && o.material.map !== wallMap) o.material.map.dispose(); o.material.dispose(); } }); } });
-  drop(room); drop(gobo); drop(plant, [stems.m, tufts.m, flowers.m]); for (const k in tiles) if (!same) delete tiles[k];
-  view(); big = bigger(); if (!pot.children.length) buildPot(); buildRoom(); buildGoals(); quality(); poke(now() + 0.05); }
+  drop(room); drop(gobo); drop(plant, [stems.m, tufts.m, flowers.m, crumbs]); for (const k in tiles) if (!same) delete tiles[k];
+  view(); big = bigger(); if (!pot.children.length) buildPot(); buildRoom(); buildGoals(); kit.goals = new T.Group(); kit.goals.add(...plant.children.filter((c) => ![stems.m, tufts.m, flowers.m, crumbs].includes(c))); plant.add(kit.goals); quality(); poke(now() + 0.05); }
 function view() { // the camera and the sun's shadow fit the window
   const X0 = (-ox - RX) / S0, X1 = X0 + dw / S0, Y1 = F.ry / S0, Y0 = Y1 - dh / S0, near = 10; cam.position.set(F.cx, CAM, D);
   cam.projectionMatrix.makePerspective((X0 - F.cx) * near / D, (X1 - F.cx) * near / D, (Y1 - CAM) * near / D, (Y0 - CAM) * near / D, near, 80); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); cam.updateMatrixWorld();
   const mid = V((X0 + X1) / 2, (Y0 + Y1) / 2, 0); sun.position.copy(mid).addScaledVector(sunDir, 30); sun.target.position.copy(mid); sun.updateMatrixWorld(); sun.target.updateMatrixWorld();
   { const look = new T.Matrix4().lookAt(sun.position, mid, V(0, 1, 0)).setPosition(sun.position).invert(), b = new T.Box3(), wide2 = Math.min(ox, 420); for (const x of [-wide2, 390 + wide2]) for (const y of [0, dh]) for (const z of [WALL, FRONT]) b.expandByPoint(at(x, y, z).applyMatrix4(look)); const c = sun.shadow.camera; c.left = b.min.x - 0.2; c.right = b.max.x + 0.2; c.bottom = b.min.y - 0.2; c.top = b.max.y + 0.2; c.near = 1; c.far = 62; c.updateProjectionMatrix(); } }
+
+// ---------- for the shelf (shelf.js) ----------
+export function lend(lv) { fresh(lv); goals = []; kit.goals.visible = false; kit.lent = true; } // the live pot stands in for another level's pot; build() takes it back
+export const kit = { T, R, cam, scene, canvas, room, pot, plant, gobo, sun, uni, texts, tiles, at, toScreen, mesh, std, sheet, tw, go, val, pose: null, set: pose, F, S0, D, WALL, FRONT, POT_R, POT_H, COBALT, WHITE, tws: [], gold: false, lent: false, goals: null, get level() { return level; }, get K() { return K; }, get ox() { return ox; }, get dw() { return dw; }, get dh() { return dh; }, get counter() { return shelf; } };

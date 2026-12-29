@@ -10,3 +10,10 @@ h1 { position: fixed; left: 20px; top: calc(var(--t) + 38px); font: 400 53px/1 P
 #ui button { position: fixed; padding: 0; border: 0; background: none; color: transparent; font-size: 1px; border-radius: 10px; touch-action: none; cursor: pointer; }
 #ui button:focus-visible { outline: 3px solid #1b3a9c; outline-offset: 1px; box-shadow: 0 0 0 6px #fff; }
 #fps { position: fixed; left: 8px; top: calc(var(--t) + 4px); font: 12px/1.3 monospace; color: #1b3a9c; background: #fff; padding: 2px 6px; pointer-events: none; }
+#pots { position: fixed; inset: 0; display: none; touch-action: none; }
+.shelf #pots { display: block; }
+.shelf #ui button { visibility: hidden; }
+#pots button { position: fixed; padding: 0; border: 0; background: none; color: transparent; font-size: 1px; border-radius: 10px; touch-action: none; cursor: pointer; }
+#pots button[aria-disabled] { cursor: default; }
+#pots button:focus-visible { outline: 3px solid #1b3a9c; outline-offset: -2px; box-shadow: inset 0 0 0 5px #fff; }
+#fade { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .25s linear; }

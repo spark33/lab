@@ -1,9 +1,10 @@
-// Every Bud: the levels, in play order. Verified by work/solver.js (exhaustive search). Coordinates are axial [q, r]; see Engine.toXY.
+// Every Bud: the levels, in play order. Verified by work/solver.js (exhaustive search); ../count.js counts the answers that fit on the pot.
+// Horsetail and Hawthorn have no stem to spare, so every answer needs what the level teaches: a tip without a bud, a bud on a joint. Coordinates are axial [q, r]; see Engine.toXY.
 (function (root) {
   const spread = { stems: [[0, 0, 1], [0, 0, 5]], buds: { '1,0': 'B', '-1,1': 'B' } };
   const elder = { stems: [[0, 0, 0], [0, 1, 5], [0, 1, 1]], buds: { '-1,2': 'B', '1,1': 'B' } };
   const Levels = [
-    { id: 'reed', name: 'Reed', days: 5, budget: 2, par: 1, text: 'Reach every drop.',
+    { id: 'reed', name: 'Reed', days: 5, budget: 1, par: 1, text: 'Reach every drop.',
       drops: [[0, 3], [0, 5]], stones: [], nests: [], blooms: [],
       solution: { A: { stems: [[0, 0, 0]], buds: { '0,1': 'A' } } } },
     { id: 'arch', name: 'Bent Grass', days: 3, budget: 2, par: 2, text: 'Every bud grows your twig again.',
@@ -24,13 +25,13 @@
     { id: 'larch', name: 'Larch', days: 4, budget: 3, par: 3, text: 'A stone can help.',
       drops: [[0, 8], [-3, 8]], stones: [[-1, 2]], nests: [[-2, 3], [-5, 6]], blooms: [],
       solution: { A: { stems: [[0, 0, 0], [0, 1, 5], [0, 1, 0]], buds: { '-1,2': 'A', '0,2': 'A' } } } },
-    { id: 'horsetail', name: 'Horsetail', days: 5, budget: 3, par: 2, text: 'Tap a bud to remove it.', hint: { tap: [1, 0] },
+    { id: 'horsetail', name: 'Horsetail', days: 5, budget: 2, par: 2, text: 'Tap a bud to remove it.', hint: { tap: [1, 0] },
       drops: [[1, 0], [1, 4]], stones: [], nests: [[2, 1]], blooms: [],
       solution: { A: { stems: [[0, 0, 0], [0, 0, 1]], buds: { '0,1': 'A' } } } },
     { id: 'spruce', name: 'Spruce', days: 4, budget: 5, par: 4,
       drops: [[-1, 8], [1, 7]], stones: [], nests: [[-1, 7], [1, 6], [-2, 4], [2, 2]], blooms: [],
       solution: { A: { stems: [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 1, 5]], buds: { '0,2': 'A' } } } },
-    { id: 'hawthorn', name: 'Hawthorn', days: 3, budget: 4, par: 3, text: 'Joints can hold buds too.',
+    { id: 'hawthorn', name: 'Hawthorn', days: 3, budget: 3, par: 3, text: 'Joints can hold buds too.',
       drops: [[-4, 4], [4, 0]], stones: [], nests: [], blooms: [[-5, 4], [5, -1]],
       solution: { A: { stems: [[0, 0, 0], [0, 1, 5], [0, 1, 1]], buds: { '0,1': 'A', '-1,2': 'A', '1,1': 'A' } } } },
     { id: 'yew', name: 'Yew', days: 3, budget: 5, par: 4,
