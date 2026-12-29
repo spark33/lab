@@ -1,0 +1,17 @@
+added 2 packages in 2s
+  console: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+  at first {"least":15,"lost":0,"stands":[25],"takes":[709,375,129],"first":1604} plants 3
+ok nothing stored: the first picture has fifteen pots: 15
+  later {"least":15,"lost":0,"stands":[25],"takes":[709,375,129,979,304,890,262,1090,897,358,326,894,283,1065,402],"first":1604}
+ok fifteen plants, never fewer than fifteen pots, no plant went away: 15 15 0
+  console: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+ok the next visit: fifteen pots at once, fifteen stored plants, none drawn again: 15 15 0, first picture after 2449 ms
+ok a storage that never answers: the plants come all the same
+  console: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+ok the last win, never on the shelf before: fifteen pots when the way ends: 15
+ok the ending starts with fifteen plants: 15
+  console: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+ok and all stay for five more seconds: 15 15 15 0
+  ending {"least":15,"lost":0,"stands":[21],"takes":[820,314,972,147,938,292,1103,890,345,906,358,462,316,840],"first":1721}
+FAIL no console errors: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read
+exit 1
