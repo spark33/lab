@@ -1,0 +1,32 @@
+added 2 packages in 2s
+0.0s size 390 844
+0.0s date 2027 1 4 9
+0.0s open
+4.3s still
+4.3s tap 70,255
+5.4s still
+7.0s stroke 196,672 174,662 152,653
+21.0s stroke 196,672 218,662 240,653
+33.4s still
+33.8s shot a1
+   {"name":"Elder","words":"Fill every drop. Tap a branch to see its stem.","spoken":"0 of 4 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@48,754 (70x46)","Clear@122,754 (70x46)","Play the days@36,804 (46x52)","Day 0@174,804 (50x52)","Day 1@232,804 (50x52)","Day 2@290,804 (50x52)","Day 3@348,804 (50x52)"]}
+35.2s stroke 152,653 152,628 152,603
+46.6s stroke 240,653 240,628 240,603
+57.3s still
+57.3s shot a2
+   {"name":"Elder","words":"Fill every drop. Tap a branch to see its stem.","spoken":"0 of 4 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@48,754 (70x46)","Clear@122,754 (70x46)","Play the days@36,804 (46x52)","Day 0@174,804 (50x52)","Day 1@232,804 (50x52)","Day 2@290,804 (50x52)","Day 3@348,804 (50x52)"]}
+58.3s tap 122,754
+58.4s still
+58.8s stroke 196,672 196,650 196,629
+69.6s stroke 196,629 174,616 152,603
+80.9s stroke 196,629 218,616 240,603
+93.9s still
+101.5s shot a3
+   {"name":"Elder","words":"3 stems, the fewest possible.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Play the days@36,804 (46x52)","Again@147,795 (142x58)","Next@303,795 (142x58)"]}
+102.7s tap 306,52
+102.8s still
+105.1s tap 195,711
+105.6s still
+107.4s shot b1
+   {"name":"Mon 4 Jan","words":"Fill every drop.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@48,754 (70x46)","Clear@122,754 (70x46)","Hint@196,754 (70x46)","Play the days@36,804 (46x52)","Day 0@232,804 (50x52)","Day 1@290,804 (50x52)","Day 2@348,804 (50x52)"]}
+exit 0
