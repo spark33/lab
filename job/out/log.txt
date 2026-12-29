@@ -1,0 +1,30 @@
+added 2 packages in 1s
+ok turn: This drop is still empty. joint 0,0 + drop 0,6
+ok turn: This drop is still empty. joint 0,0 + drop -4,4
+ok turn: then the line again: Your turn: try a stem yourself.
+ok turn: This drop is still empty. joint 0,0 + drop 0,6
+ok turn: This drop is still empty. joint 0,0 + drop -4,4
+ok turn: then the line again: Your turn: try a stem yourself.
+ok turn: 6 presses painted and counted nothing
+ok the words fit
+ok last: This drop is still empty. drop 0,6
+ok last: This drop is still empty. drop -4,4
+ok last: then the line again: The last one is yours.
+ok last: This drop is still empty. drop 0,6
+ok last: This drop is still empty. drop -4,4
+ok last: then the line again: The last one is yours.
+ok last: 6 presses painted and counted nothing
+ok the words fit
+ok the last move is still the player's, and wins
+ok swap: This drop is still empty. stem 0,0,1 + drop 0,6
+ok swap: This drop is still empty. stem 0,0,1 + drop -4,4
+ok swap: then the line again: The last swap is yours.
+ok swap: This drop is still empty. stem 0,0,1 + drop 0,6
+ok swap: This drop is still empty. stem 0,0,1 + drop -4,4
+FAIL cdpSession.send: Target page, context or browser has been closed
+    at touch (/home/runner/work/lab/lab/job/daily-test.js:15:39)
+    at tapAt (/home/runner/work/lab/lab/job/daily-test.js:17:44)
+    at press (/home/runner/work/lab/lab/job/daily-test.js:17:205)
+    at async round (/home/runner/work/lab/lab/job/daily-test.js:97:693)
+    at async /home/runner/work/lab/lab/job/daily-test.js:99:323
+exit 124
