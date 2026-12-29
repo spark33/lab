@@ -500,7 +500,7 @@ export const nests = () => goals.filter((g) => g.t === 'nest').map((g) => ({ k: 
 
 // ---------- why: the way from the soil to a nest, or the one painted stem a stem of the plant copies ----------
 let way = null; // { list: [{ id: the plant's stem, c: whose twig, i: which stem of it }], t, step, end, n: how far the light is }
-const litOn = (c) => { if (!way || way.n < 0) return []; const all = way.calm || way.n >= way.list.length; return way.list.filter((w, j) => w.c === c && (all ? w.on || !way.list.some((x) => x.on) : j === way.n)).map((w) => w.i); };
+const litOn = (c) => { if (!way || way.n < 0) return []; const all = way.calm || way.n >= way.list.length; return way.list.filter((w, j) => w.c === c && (w.on || !way.list.some((x) => x.on)) && (all || j === way.n)).map((w) => w.i); };
 export function showWay(list, calm, hold) { // hold: for a hint the light stays, standing still, until something changes. on: the copies of one painted stem stand out, the rest of the way is pale (a length below zero says so to the shader)
   endWay(); const some = list.some((w) => w.on), t = now(), step = calm ? 0 : Math.min(0.35, 1.25 / list.length); way = { list, calm, t, step, n: -1, hold, end: t + (hold ? 1e5 : calm ? 2 : Math.max(2, list.length * step + 0.8)) };
   list.forEach((w, j) => { const l = limbs.get(w.id); if (l) l.way = calm ? [t - 9, 1] : [t + j * step, step]; if (l && some && !w.on) l.way[1] *= -1; }); uni.uWay.value = way.end; write(); poke(wayPoke()); }

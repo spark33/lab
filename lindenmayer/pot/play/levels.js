@@ -1,4 +1,5 @@
 // Every Bud: the levels, in play order. Verified by work/solver.js (exhaustive search); ../count.js counts the answers that fit on the pot.
+// Hawthorn's twig, mirrored, is Rowan's tempting wrong answer, so Hawthorn comes before it and Rowan ends the game (two test players, 2026-12-29).
 // Horsetail and Hawthorn have no stem to spare, so every answer needs what the level teaches: a tip without a bud, a bud on a joint. Coordinates are axial [q, r]; see Engine.toXY.
 (function (root) {
   const spread = { stems: [[0, 0, 1], [0, 0, 5]], buds: { '1,0': 'B', '-1,1': 'B' } };
@@ -25,15 +26,18 @@
     { id: 'larch', name: 'Larch', days: 4, budget: 3, par: 3, text: 'A stone can help.',
       drops: [[0, 8], [-3, 8]], stones: [[-1, 2]], nests: [[-2, 3], [-5, 6]], blooms: [],
       solution: { A: { stems: [[0, 0, 0], [0, 1, 5], [0, 1, 0]], buds: { '-1,2': 'A', '0,2': 'A' } } } },
+    { id: 'lantern', name: 'Seed Pod', days: 4, budget: 6, par: 5,
+      drops: [[-2, 11], [2, 9]], stones: [], nests: [[0, 8], [-4, 8], [4, 4]], blooms: [],
+      solution: { A: { stems: [[0, 0, 0], [0, 1, 1], [1, 1, 0], [0, 1, 5], [-1, 2, 0]], buds: { '1,2': 'A', '-1,3': 'A' } } } },
     { id: 'horsetail', name: 'Horsetail', days: 5, budget: 2, par: 2, text: 'Tap a bud to remove it.', hint: { tap: [1, 0] },
       drops: [[1, 0], [1, 4]], stones: [], nests: [[2, 1]], blooms: [],
       solution: { A: { stems: [[0, 0, 0], [0, 0, 1]], buds: { '0,1': 'A' } } } },
     { id: 'spruce', name: 'Spruce', days: 4, budget: 5, par: 4,
       drops: [[-1, 8], [1, 7]], stones: [], nests: [[-1, 7], [1, 6], [-2, 4], [2, 2]], blooms: [],
       solution: { A: { stems: [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 1, 5]], buds: { '0,2': 'A' } } } },
-    { id: 'hawthorn', name: 'Hawthorn', days: 3, budget: 3, par: 3, text: 'Joints can hold buds too.',
-      drops: [[-4, 4], [4, 0]], stones: [], nests: [], blooms: [[-5, 4], [5, -1]],
-      solution: { A: { stems: [[0, 0, 0], [0, 1, 5], [0, 1, 1]], buds: { '0,1': 'A', '-1,2': 'A', '1,1': 'A' } } } },
+    { id: 'hawthorn', name: 'Hawthorn', days: 4, budget: 3, par: 3, text: 'Joints can hold buds too.',
+      drops: [], stones: [], nests: [], blooms: [[0, 8], [-5, 4]],
+      solution: { A: { stems: [[0, 0, 0], [0, 1, 0], [0, 2, 4]], buds: { '0,2': 'A', '-1,2': 'A' } } } },
     { id: 'yew', name: 'Yew', days: 3, budget: 5, par: 4,
       drops: [], stones: [], nests: [[-1, 4], [1, 3]], blooms: [[0, 6], [-2, 4], [2, 2]],
       solution: { A: { stems: [[0, 0, 0], [0, 1, 4], [0, 1, 2], [0, 1, 0]], buds: { '-1,1': 'A', '1,0': 'A', '0,2': 'A' } } } },
@@ -46,9 +50,6 @@
     { id: 'rowan', name: 'Rowan', days: 4, budget: 6, par: 5, text: 'Both twigs are yours.',
       drops: [[0, 8]], stones: [], nests: [[-1, 2], [1, 1]], blooms: [[-4, 3], [4, -1], [-5, 5], [5, 0]],
       solution: { A: { stems: [[0, 0, 0], [0, 1, 0]], buds: { '0,1': 'B', '0,2': 'A' } }, B: { stems: [[0, 0, 0], [0, 1, 5], [0, 1, 1]], buds: { '-1,2': 'B', '1,1': 'B' } } } },
-    { id: 'lantern', name: 'Seed Pod', days: 4, budget: 6, par: 5,
-      drops: [[-2, 11], [2, 9]], stones: [], nests: [[0, 8], [-4, 8], [4, 4]], blooms: [],
-      solution: { A: { stems: [[0, 0, 0], [0, 1, 1], [1, 1, 0], [0, 1, 5], [-1, 2, 0]], buds: { '1,2': 'A', '-1,3': 'A' } } } },
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = Levels; else root.Levels = Levels;
 })(typeof self !== 'undefined' ? self : this);

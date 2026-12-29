@@ -91,7 +91,7 @@ function drawTags() { const { q, w, h, TG, tail } = tags, c = tags.material.map.
   if (next) { const see = tail / u + 2.5; g.save(); g.translate(w - 23.5 * u, h / 2 + u); g.scale(u, u); paper(0, 0, '#a9b5dc'); g.fill(); g.stroke(); g.fillStyle = k.COBALT; g.font = `${Math.min(15, see * 0.8)}px Paint`; g.fillText(letter(next), 21.5 - see / 2 + 0.8, 19.5); g.restore(); } // first, so that today's tag and its shadow lie over it
   week.forEach((lv, i) => { const card = mine(lv), n = +lv.date.slice(8); g.save(); g.translate(TG * (i + 0.5), h / 2 - u); g.rotate(((n * 7) % 5 - 2) * 0.011); g.scale(u, u); // the same tag always hangs the same way
     paper(1.2, 2.2, 'rgba(6,14,58,.45)'); g.fill(); g.stroke(); paper(0, 0, '#fffdf5'); g.fill(); g.stroke(); if (lv === today && !card) { paper(0, 0, k.COBALT, 2.2); g.lineWidth = 2; g.stroke(); }
-    g.fillStyle = k.COBALT; g.font = '15px Paint'; g.fillText(letter(lv), 0, lv === today && !card ? 17 : 21.5);
+    g.fillStyle = k.COBALT; g.font = '14px Paint'; g.fillText(`${letter(lv)} ${n}`, 0, lv === today && !card ? 17 : 21.5);
     if (card) { const t = card.A, pts = Object.keys(E.nodes(t)).map((id) => toXY(...E.unkey(id))), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.min(...xs) - 0.45, x1 = Math.max(...xs) + 0.45, y0 = Math.min(...ys) - 0.3, y1 = Math.max(...ys) + 0.6, m = Math.min(36 / (x1 - x0), 31 / (y1 - y0), 13); // all of it has room above the letter
       twig(g, m, (a, b) => { const [x, y] = toXY(a, b); return [(x - (x0 + x1) / 2) * m, -7.5 - (y - (y0 + y1) / 2) * m]; }, t); }
     else if (lv !== today) twig(g, 13, () => [0, -2], BARE);
