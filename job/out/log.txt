@@ -1,0 +1,45 @@
+added 2 packages in 2s
+ok 11 January: why, where, then one step, every time
+ok 11: at most two rows (2), never over the plant or the button (0), at 360x640
+ok 11: one press more changes nothing and doesn't count
+ok 11: the last move by hand wins after 9 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   11 This stem leads to the nest. | Try it without this stem. | A new stem in its place. | Nothing reaches this drop yet. | The last one is yours.
+ok 12 January: why, where, then one step, every time
+ok 12: at most two rows (2), never over the plant or the button (0), at 360x640
+ok 12: one press more changes nothing and doesn't count
+ok 12: the last move by hand wins after 3 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   12 This stem leads to the nest. | Try it without this stem. | The last one is yours.
+ok 13 January: why, where, then one step, every time
+ok 13: at most two rows (2), never over the plant or the button (0), at 360x640
+ok 13: one press more changes nothing and doesn't count
+ok 13: the last move by hand wins after 9 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   13 This stem leads to the nest. | Try it without this stem. | A new stem in its place. | Nothing reaches this drop yet. | The last one is yours.
+ok 14 January: why, where, then one step, every time
+ok 14: at most two rows (2), never over the plant or the button (0), at 360x640
+ok 14: one press more changes nothing and doesn't count
+ok 14: the last move by hand wins after 12 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   14 This stem leads to the nest. | Try it without this stem. | A new stem in its place. | Nothing reaches this drop yet. | The next stem starts here. | The next stem is painted. | A bud belongs here. | The last one is yours.
+ok 15 January: why, where, then one step, every time
+ok 15: at most two rows (2), never over the plant or the button (0), at 360x640
+ok 15: one press more changes nothing and doesn't count
+ok 15: the last move by hand wins after 12 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   15 This stem leads to the nest. | Try it without this stem. | A new stem in its place. | Nothing reaches this drop yet. | The next stem starts here. | Painted. A nest tips for now. | The last one is yours.
+ok 16 January: why, where, then one step, every time
+ok 16: at most two rows (2), never over the plant or the button (0), at 360x640
+ok 16: one press more changes nothing and doesn't count
+ok 16: the last move by hand wins after 18 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   16 This stem leads to the nest. | Try it without this stem. | A new stem in its place. | Nothing reaches this drop yet. | The next stem starts here. | The next stem is painted. | The last one is yours.
+ok 17 January: why, where, then one step, every time
+ok 17: at most two rows (2), never over the plant or the button (0), at 360x640
+ok 17: one press more changes nothing and doesn't count
+ok 17: the last move by hand wins after 12 hints: Solved with hints.
+ok the hints are saved
+   17 This stem leads to the nest. | Try it without this stem. | A new stem in its place. | Nothing reaches this drop yet. | The next stem starts here. | The last one is yours.
+ok no console errors
+exit 0
