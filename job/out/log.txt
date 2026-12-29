@@ -1,0 +1,39 @@
+added 2 packages in 1s
+0.0s date 2027 1 5 9
+0.0s seed 7
+0.0s size 390 844
+0.0s open today
+6.7s still
+6.7s shot a0
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+7.3s stroke 239,693 239,647
+14.7s still
+15.2s shot a1
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+16.3s stroke 239,647 192,625
+24.1s still
+24.8s shot a2
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+26.3s stroke 239,647 287,625
+34.0s still
+36.1s shot a3
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"1 of 2 drops, a nest is touched","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+37.7s tap 45,652
+39.1s wait 500
+39.6s stroke 239,693 239,647 239,600
+56.4s stroke 239,647 192,625
+63.9s still
+66.8s shot b2
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"1 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+69.2s tap 45,652
+69.3s wait 500
+69.8s stroke 239,693 192,678
+79.2s stroke 239,693 239,647
+88.4s still
+89.0s shot c2
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+90.5s stroke 239,647 287,625
+97.0s still
+97.0s shot c3
+   {"name":"Tue 5 Jan","words":"Fill every drop. Spare the nest.","spoken":"0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Hint@45,481 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+exit 0
