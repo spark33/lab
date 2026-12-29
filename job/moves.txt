@@ -1,0 +1,19 @@
+date 2027 1 4 9
+seed 7
+size 844 390
+open today
+still
+stroke 448,318 448,297 448,273
+stroke 448,318 426,310
+still
+shot w-win
+stroke 448,318 448,297
+still
+shot w-after
+date 2027 1 5 9
+open today
+still
+stroke 448,318 448,297
+stroke 448,297 426,285
+still
+shot w-play
