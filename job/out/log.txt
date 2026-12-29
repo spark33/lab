@@ -1,0 +1,27 @@
+added 2 packages in 3s
+0.0s open
+5.9s stroke 240,694 240,653
+11.8s still
+22.0s shot h1
+   {"name":"Reed","words":"1 stem, the fewest possible.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Play the days@38,794 (50x52)","Again@147,794 (142x58)","Next@303,794 (142x58)"]}
+22.8s tap 303,797
+22.9s still
+23.6s shot h2
+   {"name":"Bent Grass","words":"Fill every drop. Every bud grows your twig again.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)"]}
+24.7s seed 5
+24.7s open level=6
+28.2s stroke 228,694 228,653
+33.5s stroke 228,653 228,600
+38.9s stroke 228,600 275,571
+45.1s still
+52.2s shot h3
+   {"name":"Bramble","words":"3 stems, the fewest possible.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Play the days@38,794 (50x52)","Again@147,794 (142x58)","Next@303,794 (142x58)"]}
+53.1s tap 306,52
+53.2s still
+54.8s shot h4
+   {"name":"The shelf","words":"","spoken":"Solved","buttons":["Reed, solved in 1 stem, the fewest@70,160 (125x134)","Bent Grass, solved in 2 stems, the fewest@195,160 (125x134)","Clover, solved in 2 stems, the fewest@320,160 (125x134)","Elder, solved in 3 stems, the fewest@70,299 (125x134)","Bamboo, solved in 3 stems, the fewest@195,299 (125x134)","Bramble, solved in 3 stems, the fewest@320,299 (125x134)","Larch, open@70,437 (125x134)","Horsetail, not open yet@195,437 (125x134)","Spruce, not open yet@320,437 (125x134)","Hawthorn, not open yet@70,576 (125x134)","Yew, not open yet@195,576 (125x134)","Dogwood, not open yet@320,576 (125x134)","Thistle, not open yet@70,715 (125x134)","Rowan, not open yet@195,715 (125x134)","Seed Pod, not open yet@320,715 (125x134)"]}
+56.2s tap 80,250
+57.9s still
+60.3s shot h5
+   {"name":"Elder","words":"3 stems, the fewest possible.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Play the days@38,794 (50x52)","Again@147,794 (142x58)","Next@303,794 (142x58)"]}
+exit 0
