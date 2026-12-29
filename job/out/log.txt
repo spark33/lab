@@ -1,0 +1,11 @@
+added 2 packages in 2s
+6 41.289804433445816 138.678 {"w":66,"h":40,"day":46}
+2 48 138.678 {"w":66,"h":40,"day":46}
+4 36.91588458095918 196 {"w":66,"h":40,"day":46}
+9 43.96278169231375 238 {"w":66,"h":40,"day":46}
+14 32.113168563882525 219.678 {"w":66,"h":40,"day":46}
+FAIL look crashed cdpSession.send: Target page, context or browser has been closed
+    at touch (/home/runner/work/lab/lab/job/test.js:16:39)
+    at stroke (/home/runner/work/lab/lab/job/test.js:18:231)
+    at async /home/runner/work/lab/lab/job/test.js:37:300
+exit 124
