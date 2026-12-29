@@ -1,0 +1,11 @@
+added 2 packages in 2s
+ok past midnight the level being played stays
+ok and is saved under its own day
+ok the shelf shows the new day: Today, Tue 5 Jan, open
+ok nothing changes while I look
+ok back at the front there is the next day
+ok one picture of a day in memory
+ok and one in storage: 1|open|2 1|shut|2 1|shut|3 1|shut|4 arch arches arms day fork larch reed stair
+ok a fresh pot
+ok no console errors
+exit 0
