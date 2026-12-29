@@ -1,0 +1,11 @@
+added 2 packages in 2s
+ok on 3 January there is no pot on the counter
+ok fifteen pots
+ok #today before the start opens no day
+ok with four levels solved there is no pot
+ok after level 5 it stands there
+ok Today, Mon 4 Jan, open
+ok Bramble is open as before
+ok a level of the fifteen has no Hint
+ok no console errors
+exit 0
