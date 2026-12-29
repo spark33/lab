@@ -171,7 +171,7 @@ function setDay(d) { sent = false; stopPlay(); S.hush(true); day = d; show(d); d
 const canvas = $('c'), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), px = (q, r) => S.potPoint(q, r);
 const closest = (p, list) => { let n = null, d = 1e9; for (const m of list) { const t = far(p, px(...m)); if (t < d) { d = t; n = m; } } return { n, d }; };
 const joints = () => Object.keys(E.nodes(cards[tab])).map(unkey);
-function stemAt(p) { let hit = -1, d = 16; cards[tab].stems.forEach((s, i) => { const a = px(s[0], s[1]), b = px(...E.stemEnd(s)), L = far(a, b) ** 2, t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L; if (t < 0.27 || t > 0.73) return; const e = far(p, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); if (e < d) { d = e; hit = i; } }); return hit; }
+function stemAt(p, edge = 0.27) { let hit = -1, d = 16; cards[tab].stems.forEach((s, i) => { const a = px(s[0], s[1]), b = px(...E.stemEnd(s)), L = far(a, b) ** 2, t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L; if (t < edge || t > 1 - edge) return; const e = far(p, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); if (e < d) { d = e; hit = i; } }); return hit; }
 function startAt(p) { const all = joints(), c = closest(p, all), s = S.step(); if (c.d <= Math.max(24, s * 0.5)) return c.n; const o = px(...closest(p, S.dots).n); return closest(p, all.filter((n) => far(px(...n), o) < s * 1.05)).n; }
 let poked = null; // a touch beside the pot; it means something only if it goes up where it came down
 // Until a twig is painted, a stroke counts from the bud wherever the finger comes down, also on the wall: off is the way from the finger to the bud.
@@ -183,7 +183,8 @@ function down(e) {
   const real = [e.clientX, e.clientY], on = S.onPot(...real), free = blank(); poked = on ? null : { id: e.pointerId, p: real }; if (!on && !free) return;
   e.preventDefault(); S.unghost(); try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* already gone */ }
   const c = closest(real, joints()), bud = px(0, 0), off = free && (!on || far(real, bud) > Math.max(24, S.step() * 0.5)) ? [bud[0] - real[0], bud[1] - real[1]] : [0, 0], p = [real[0] + off[0], real[1] + off[1]];
-  pen = { id: e.pointerId, real, off, start: p, at: p, cur: free ? [0, 0] : startAt(p), on: c.d <= Math.max(22, S.step() * 0.42) ? { joint: c.n } : { stem: stemAt(p) }, moved: false, was: {}, before: snapshot(), t: performance.now() }; warm(p); }
+  const mid = stemAt(p, 0.32); // the middle of a stem is the stem, although on a phone the circles round its two joints nearly meet there
+  pen = { id: e.pointerId, real, off, start: p, at: p, cur: free ? [0, 0] : startAt(p), on: mid >= 0 ? { stem: mid } : c.d <= Math.max(22, S.step() * 0.42) ? { joint: c.n } : { stem: stemAt(p) }, moved: false, was: {}, before: snapshot(), t: performance.now() }; warm(p); }
 // a stem is only taken back by a finger that really was on its tip
 const warm = (p) => { if (pen.cur && far(p, px(...pen.cur)) <= S.step() * 0.35) pen.hot = key(...pen.cur); };
 function move(e) {
