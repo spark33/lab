@@ -7,10 +7,10 @@ const inR = (line, x, y, r) => { let n = 0; for (const p of line) if (hyp(p[0] -
 const xy = l => l.map(c => [X(c), Y(c)]);
 function lanes(s, def) {           // what is coming, by route: hit points, seconds of stream, cells of the route
   const o = { w: { hp: 0, v: 1.1, dur: 3 }, m: { hp: 0, v: .95, dur: 3 }, f: { hp: 0, v: 1.15, dur: 3 } };
-  for (const [k, n, t0, gap] of def) { const K = KINDS[k], l = K.fly ? o.f : K.under ? o.m : o.w; l.hp += n * G.hpAt(k, Math.max(1, s.wave + (s.phase === 'wave' ? 0 : 1))); l.dur = Math.max(l.dur, n * gap * T.gap); }
+  for (const [k, n, t0, gap] of def) { const K = KINDS[k], l = K.fly ? o.f : K.under ? o.m : o.w; l.hp += n * G.hpAt(k, Math.max(1, s.wave + (s.phase === 'wave' ? 0 : 1)), s.opt.easy); l.dur = Math.max(l.dur, n * gap * T.gap); }
   o.w.line = xy(G.roadOf(s)); o.m.line = xy(G.road(s, s.fu)); o.f.line = []; for (let y = 0; y < H; y++) o.f.line.push([s.mothX + (5 - s.mothX) * (y + 1) / 15.6, y]);
   /* how much of a hit gets through at each step of the road */
-  const n = Math.max(1, s.wave + (s.phase === 'wave' ? 0 : 1)); let a = 0, b = 0; for (const [k, m] of def) { const K = KINDS[k]; if (K.fly || K.under) continue; const h = m * G.hpAt(k, n); a += h; if (!K.bare) b += h; } const share = a ? b / a : 1, pl = G.platesOf('pebble', n); let d = 1;
+  const n = Math.max(1, s.wave + (s.phase === 'wave' ? 0 : 1)); let a = 0, b = 0; for (const [k, m] of def) { const K = KINDS[k]; if (K.fly || K.under) continue; const h = m * G.hpAt(k, n, s.opt.easy); a += h; if (!K.bare) b += h; } const share = a ? b / a : 1, pl = G.platesOf('pebble', n); let d = 1;
   o.w.soft = o.w.line.map((p, i) => { if (i) d += hyp(p[0] - o.w.line[i - 1][0], p[1] - o.w.line[i - 1][1]); return share * T.guard[Math.max(0, pl - Math.floor(d / T.plate))] + 1 - share; });
   return o;
 }
@@ -75,7 +75,7 @@ function spend(s, opt) {
 }
 /* modes: lazy, careful, still (careful, never moves a mark), and options vanish (bodies leave nothing), anywhere (vanish, but towers may stand on any open cell) */
 function play(seed, mode, o) {
-  o = Object.assign({ shape: 4, until: 0 }, o); const s = G.create(seed, { vanish: o.vanish ? 1 : 0, ban: o.ban || [], first: o.first ? 1 : 0 }), r = mulb(seed ^ 0x55aa), pr = mulb(seed ^ 0x9e11), log = { t: 0, old: 0, ridges: 0, third: [0, 0, 0] };
+  o = Object.assign({ shape: 4, until: 0 }, o); const s = G.create(seed, { vanish: o.vanish ? 1 : 0, ban: o.ban || [], first: o.first ? 1 : 0, easy: o.easy ? 1 : 0 }), r = mulb(seed ^ 0x55aa), pr = mulb(seed ^ 0x9e11), log = { t: 0, old: 0, ridges: 0, third: [0, 0, 0] };
   if (o.plug) { for (const y of T.walls.slice(0, o.plug)) { const c = G.roadOf(s).find(c => Y(c) === y); s.heft[c] = 4; s.rock[c] = o.soft ? 0 : 2; } G.refresh(s); }
   const leak = log.leak = {}; let last = o.last || 15;
   if (mode === 'new') o = Object.assign({}, o, { shape: 0, every: 180 }); if (mode === 'careful' || mode === 'new') aim(s, o, G.waveDef(1));
