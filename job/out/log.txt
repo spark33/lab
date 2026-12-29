@@ -1,0 +1,31 @@
+added 2 packages in 3s
+0.0s seed 8
+0.0s open level=9
+6.3s stroke 240,694 240,653
+13.9s stroke 240,653 240,600
+22.8s still
+23.4s shot f1
+   {"name":"Spruce","words":"Fill every drop. Spare the nests.","spoken":"0 of 2 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+24.7s stroke 240,653 193,625
+33.9s stroke 240,653 287,625
+50.3s still
+51.4s shot f2
+   {"name":"Spruce","words":"Fill every drop. Spare the nests.","spoken":"2 of 2 drops, a nest is touched","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Play the days@38,794 (50x52)","Day 0@116,794 (50x52)","Day 1@174,794 (50x52)","Day 2@232,794 (50x52)","Day 3@290,794 (50x52)","Day 4@348,794 (50x52)"]}
+54.9s tap 193,625
+56.1s tap 287,625
+57.2s still
+66.6s shot f3
+   {"name":"Spruce","words":"4 stems, the fewest possible.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Play the days@38,794 (50x52)","Again@147,794 (142x58)","Next@303,794 (142x58)"]}
+68.8s seed 10
+68.8s open level=11
+71.5s stroke 229,694 229,653
+78.5s stroke 229,653 182,678
+85.7s stroke 229,653 276,678
+91.8s still
+92.2s shot f4
+   {"name":"Yew","words":"End a bud on every ring. Spare the nests.","spoken":"0 of 0 drops","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Undo@45,598 (70x50)","Clear@45,652 (70x50)","Play the days@38,794 (50x52)","Day 0@174,794 (50x52)","Day 1@232,794 (50x52)","Day 2@290,794 (50x52)","Day 3@348,794 (50x52)"]}
+93.3s stroke 229,653 229,600
+99.9s still
+107.8s shot f5
+   {"name":"Yew","words":"4 stems, the fewest possible.","spoken":"Solved","buttons":["Sound@352,52 (48x48)","The shelf@306,52 (44x48)","Play the days@38,794 (50x52)","Again@147,794 (142x58)","Next@303,794 (142x58)"]}
+exit 0
