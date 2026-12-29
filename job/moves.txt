@@ -1,0 +1,32 @@
+date 2027 1 6 9
+seed 7
+size 390 844
+open today
+still
+stroke 228,693 181,678
+stroke 228,693 275,678 321,647
+still
+shot w6
+tap 45,481
+still
+shot w7hint
+tap 45,481
+still
+shot w8hint
+tap 45,481
+still
+shot w9hint
+date 2027 1 9 9
+open today
+still
+stroke 228,693 228,647 228,600 228,544
+stroke 228,647 181,625
+stroke 228,693 275,678
+still
+shot x5
+tap 45,481
+still
+shot x6hint
+tap 45,481
+still
+shot x7hint
