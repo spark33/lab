@@ -1,0 +1,6 @@
+webgl2 here: true
+PASS webkit: pointer drags the ring [[5,6],[5,3]]
+PASS webkit: the clock runs
+game [ 'won', 15 ]
+PASS webkit: a whole game reaches its end panel
+webkit exit 0
