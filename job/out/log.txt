@@ -1,0 +1,12 @@
+added 2 packages in 1s
+ok 360, 6 January, drawn just now: the pot's lower right is as whole as its lower left, 881 to 896 light pixels in 59 rows
+ok the older plant has its date: Tue 5 Jan
+ok from the storage after a reload
+ok 360, from the storage: the pot's lower right is as whole as its lower left, 881 to 896 light pixels in 59 rows
+ok 360, back from the level: the pot's lower right is as whole as its lower left, 881 to 896 light pixels in 59 rows
+ok 360, 8 January, drawn just now: the pot's lower right is as whole as its lower left, 829 to 905 light pixels in 59 rows
+ok the older plant has its date: Tue 5 Jan
+ok 360, 13 January, drawn just now: the pot's lower right is as whole as its lower left, 898 to 839 light pixels in 59 rows
+ok the older plant has its date: Tue 5 Jan
+ok no console errors
+exit 0
