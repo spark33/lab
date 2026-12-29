@@ -1,0 +1,14 @@
+Haw1: 806 twigs tried, 6 answers, joint bud 6, bare tip 0, fewest 3
+  3: 0,0>0,1* 0,0>-1,1* 0,1>0,2*
+  3: 0,0>0,1* 0,1>0,2* 0,1>-1,2*
+  3: 0,0>0,1 0,1>0,2* 0,2>-1,2*
+  3: 0,0>0,1* 0,1>0,2* 0,2>-1,2*
+  3: 0,0>1,0 1,0>0,1* 0,1>0,2*
+  3: 0,0>1,0* 1,0>0,1* 0,1>0,2*
+Haw1_budget4: 9382 twigs tried, 288 answers, joint bud 281, bare tip 75, fewest 3
+Haw2: 9382 twigs tried, 4 answers, joint bud 4, bare tip 0, fewest 4
+  4: 0,0>0,1 0,1>0,2 0,2>-1,3* -1,3>0,3*
+  4: 0,0>0,1* 0,1>0,2 0,2>-1,3* -1,3>0,3*
+  4: 0,0>0,1 0,1>0,2* 0,2>-1,3* -1,3>0,3*
+  4: 0,0>0,1* 0,1>0,2* 0,2>-1,3* -1,3>0,3*
+SeedPod: 1126630 twigs tried, 38 answers, joint bud 13, bare tip 21, fewest 5
