@@ -1,0 +1,19 @@
+// Pictures and numbers of the solved plants. LEVELS="1,4,8" node pics.js; DAY2=1 adds day 2.
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const root = path.join(__dirname, 'play'), type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.ttf': 'font/ttf' }, Levels = require('./play/levels.js'), Engine = require('./play/engine.js');
+const list = (process.env.LEVELS || '7').split(',').map(Number), day2 = (process.env.DAY2 || '').split(',').filter(Boolean).map(Number);
+(async () => {
+  const srv = http.createServer((q, r) => { const f = path.join(root, q.url.split('?')[0] === '/' ? 'index.html' : q.url.split('?')[0]); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': type[path.extname(f)] || 'text/plain' }); r.end(d); }); }); await new Promise((r) => srv.listen(0, r));
+  const url = `http://localhost:${srv.address().port}/`, b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const errors = [], c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.25, hasTouch: true, isMobile: true });
+  const cards = {}; for (const l of Levels) { cards[l.id] = {}; for (const k in l.solution) if (!(l.locked && l.locked[k])) cards[l.id][k] = l.solution[k]; }
+  const wild = process.env.WILD; if (wild) { const w = (x) => ({ stems: [[0, 0, 0], [0, 0, 1], [0, 0, 5], [0, 1, 0], [0, 1, 1], [0, 1, 5]].slice(0, x), buds: { '0,1': 'A', '1,0': 'A', '-1,1': 'A', '0,2': 'A', '1,1': 'A', '-1,2': 'A' } }); for (const l of Levels) for (const k in cards[l.id]) { const x = w(l.budget); x.buds = Object.fromEntries(Object.entries(x.buds).filter(([k]) => x.stems.some((s) => Engine.key(...Engine.stemEnd(s)) === k))); cards[l.id][k] = x; } }
+  await c.addInitScript((s) => localStorage.setItem('everybud-pot', s), JSON.stringify({ cards, mute: true }));
+  const p = await c.newPage(); p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver|swiftshader|software/i.test(m.text())) errors.push(m.text()); }); p.on('pageerror', (e) => errors.push(String(e.stack || e)));
+  const still = async () => { await p.waitForTimeout(250); await p.waitForFunction(() => !Pot.moving, null, { timeout: 60000 }); };
+  try { await p.goto(url + '#q=0&level=' + list[0]); await p.waitForFunction(() => window.Pot && Pot.stats.first, null, { timeout: 30000 });
+    for (const n of list) { await p.evaluate((n) => { location.hash = 'q=0&level=' + n; }, n); await still(); const s = await p.evaluate(() => ({ st: Pot.state, calls: Pot.stats.calls, tris: Pot.stats.tris, grown: Pot.grown, name: document.getElementById('name').textContent, ms: Pot.stats.scripts.slice(-1)[0] || 0 }));
+      console.log(`level ${n} ${s.name} ${s.st} calls ${s.calls} tris ${s.tris} stems ${s.grown} script ${s.ms.toFixed(1)}`); if (!process.env.WILD && s.st !== 'won') errors.push('not won ' + n); await p.screenshot({ path: `out/${wild ? 'w' : 'l'}${String(n).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 88 });
+      if (process.env.DAY2 && day2.includes(n)) { await p.evaluate(async (n) => { const S = await import('./scene.js'), l = Levels[n - 1], g = Engine.grow(l, l.solution), waits = {}; g.history.slice(0, 3).forEach((d) => d.forEach((x) => { waits[x.q + ',' + x.r] = x.c; })); S.setZoom(0, 0); S.setDone(0, 0); S.setBloom(0, 0); S.setPlant({ segs: g.segs.filter((s) => s.day <= 2), buds: g.history[2], days: l.days, waits }, 'now'); }, n); await still(); await p.screenshot({ path: `out/d${String(n).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 88 }); } }
+  } catch (e) { errors.push(String(e)); }
+  errors.forEach((e) => console.log('ERROR ' + e.slice(0, 1500))); console.log(errors.length ? 'FAIL' : 'ok no errors'); await b.close(); process.exit(errors.length ? 1 : 0); })();
