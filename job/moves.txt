@@ -1,0 +1,48 @@
+date 2027 1 4 9
+seed 7
+size 390 844
+open today
+still
+stroke 239,693 239,647 239,600
+stroke 239,693 192,678
+still
+shot m-win
+tap 306,52
+still
+wait 3000
+shot m-shelf
+date 2027 1 5 9
+open
+still
+wait 2000
+shot n-land
+tap 195,755
+still
+shot n0
+stroke 239,693 239,647
+stroke 239,647 192,625
+stroke 239,647 287,625
+still
+shot n1
+tap 45,652
+wait 500
+stroke 239,693 239,647 239,600
+stroke 239,693 192,678
+still
+shot n2
+tap 45,652
+wait 500
+stroke 239,693 192,678
+stroke 239,693 239,647
+stroke 239,647 287,625
+still
+shot n3
+tap 45,481
+still
+shot n4hint
+tap 45,481
+still
+shot n5hint
+tap 45,481
+still
+shot n6hint
