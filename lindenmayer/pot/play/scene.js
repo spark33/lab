@@ -61,10 +61,10 @@ void shape(out vec3 P,out vec3 N){ bool bud=position.y>1.5; float g=kf(aG),t=bud
  vec2 x=clamp((uR-aX.zw)/(1.-aX.zw),0.,1.),rr=mix(aRad.xy,aRad.zw,x); float r=mix(rr.x,rr.y,t),e=min(t,1.-t);
  r*=1.+.05*sin(t*17.+aA.y*5.)+.2*exp(-e*e*90.); float f=max(0.,1.-t/.7); r*=1.+mod(aX.x,2.)*.55*f*f;
  r*=.35+.65*min(1.,g*1.3); r*=mix(1.,sqrt(max(0.,1.-pow(position.y,8.))),1.-smoothstep(.96,1.,g)); r*=1.+aX.y*1.1*smoothstep(.45,.85,position.y); r*=step(.002,g);
- float li=clamp(((uT-aH.x)/aH.y-t)*4.,0.,1.)*(1.-smoothstep(uWay-.3,uWay,uT)); r=mix(r,max(r*1.5,.085),li);
+ float li=clamp(((uT-aH.x)/abs(aH.y)-t)*4.,0.,1.)*(1.-smoothstep(uWay-.3,uWay,uT)); r=mix(r,aH.y<0.?max(r*1.1,.06):max(r*1.5,.085),li);
  c-=d*r*.6*(1.-step(.001,position.y)); P=c+o*r; P.z+=.4*li; N=normalize(o); // a lit stem comes in front of its leaves; a stem starts a little inside the one before, so no slit opens at a bend
 
- vec2 ag=mix(aAge.xy,aAge.zw,x); vCol=mix(uYoung,uOld,clamp(mix(ag.x,ag.y,t)*1.5,0.,1.)); vCol=mix(vCol,uRing,smoothstep(1.03,1.15,length(position.xz))); vCol=mix(vCol,vec3(.03,.26,1.25),li); }\n`;
+ vec2 ag=mix(aAge.xy,aAge.zw,x); vCol=mix(uYoung,uOld,clamp(mix(ag.x,ag.y,t)*1.5,0.,1.)); vCol=mix(vCol,uRing,smoothstep(1.03,1.15,length(position.xz))); vCol=mix(vCol,aH.y<0.?vec3(.5,.72,1.1):vec3(.03,.26,1.25),li); }\n`;
 const TUFT = HEAD + `uniform float uAll; attribute vec3 aC,aN; attribute vec4 aS,aQ; attribute float aV;
 void shape(out vec3 P,out vec3 N){ float g=kf(aG),w=clamp((uR-aS.w)/(1.-aS.w),0.,1.); vec3 a=normalize(cross(aN,vec3(.31,.2,.93))),b=cross(a,aN); float c=cos(aS.y),s=sin(aS.y);
  vec3 p=position; p.xz*=mix(.25,1.,g); p=vec3(p.x*c+p.z*s,p.y,p.z*c-p.x*s); vec3 n=vec3(normal.x*c+normal.z*s,normal.y,normal.z*c-normal.x*s);
@@ -500,15 +500,15 @@ export const nests = () => goals.filter((g) => g.t === 'nest').map((g) => ({ k: 
 
 // ---------- why: the way from the soil to a nest, or the one painted stem a stem of the plant copies ----------
 let way = null; // { list: [{ id: the plant's stem, c: whose twig, i: which stem of it }], t, step, end, n: how far the light is }
-const litOn = (c) => { if (!way || way.n < 0) return []; const all = way.calm || way.n >= way.list.length; return way.list.filter((w, j) => w.c === c && (all || j === way.n)).map((w) => w.i); };
-export function showWay(list, calm, hold) { // hold: for a hint the light stays, standing still, until something changes
-  endWay(); const t = now(), step = calm ? 0 : Math.min(0.35, 1.25 / list.length); way = { list, calm, t, step, n: -1, hold, end: t + (hold ? 1e5 : calm ? 2 : Math.max(2, list.length * step + 0.8)) };
-  list.forEach((w, j) => { const l = limbs.get(w.id); if (l) l.way = calm ? [t - 9, 1] : [t + j * step, step]; }); uni.uWay.value = way.end; write(); poke(wayPoke()); }
+const litOn = (c) => { if (!way || way.n < 0) return []; const all = way.calm || way.n >= way.list.length; return way.list.filter((w, j) => w.c === c && (all ? w.on || !way.list.some((x) => x.on) : j === way.n)).map((w) => w.i); };
+export function showWay(list, calm, hold) { // hold: for a hint the light stays, standing still, until something changes. on: the copies of one painted stem stand out, the rest of the way is pale (a length below zero says so to the shader)
+  endWay(); const some = list.some((w) => w.on), t = now(), step = calm ? 0 : Math.min(0.35, 1.25 / list.length); way = { list, calm, t, step, n: -1, hold, end: t + (hold ? 1e5 : calm ? 2 : Math.max(2, list.length * step + 0.8)) };
+  list.forEach((w, j) => { const l = limbs.get(w.id); if (l) l.way = calm ? [t - 9, 1] : [t + j * step, step]; if (l && some && !w.on) l.way[1] *= -1; }); uni.uWay.value = way.end; write(); poke(wayPoke()); }
 const wayPoke = () => (way.hold ? way.t + way.list.length * way.step + 0.4 : way.end + 0.05); // no longer drawn than it moves
 export function endWay() { if (!way) return; way = null; for (const l of limbs.values()) l.way = null; write(); if (!fly) { drawPot(lastCard); drawCard(); } poke(now() + 0.03); }
 function poseWay(t) { if (!way || fly) return; if (way.n < 0 && !way.calm && t > way.t) { const d = t - way.t; way.t = t; way.end += d; uni.uWay.value = way.end; for (const l of limbs.values()) if (l.way) l.way[0] += d; write(); poke(wayPoke()); } // the light starts with the first picture, however late that comes
   if (t >= way.end) return endWay(); const n = way.calm ? 0 : Math.min(way.list.length, Math.floor((t - way.t) / way.step)); if (n !== way.n) { way.n = n; drawPot(lastCard); drawCard(); } }
-export const wayNow = () => way && { ids: way.list.map((w) => w.id), stems: way.list.map((w) => w.c + w.i), n: way.n, lit: [...litOn('A').map((i) => 'A' + i), ...litOn('B').map((i) => 'B' + i)] };
+export const wayNow = () => way && { ids: way.list.map((w) => w.id), stems: way.list.map((w) => w.c + w.i), on: way.list.filter((w) => w.on).map((w) => w.id), n: way.n, lit: [...litOn('A').map((i) => 'A' + i), ...litOn('B').map((i) => 'B' + i)] };
 const onScreen = (x, y, z = 0) => toScreen(V(x, y, z).multiplyScalar(plant.scale.x).add(plant.position));
 export const soilPoint = () => onScreen(0, 0.3, 0); // the middle of the bud in the soil
 export const goalPoint = (k) => { const g = goals.find((x) => x.k === k); return g && onScreen(g.x, g.y); }, stemPoint = (id, t = 0.5) => { const l = limbs.get(id); return l && onScreen(...curve(l, t).toArray()); };
