@@ -1,0 +1,8 @@
+PASS unbury: 390: the first ridge points at the button {"wave":1,"phase":"wave","lit":10,"say":"The road moved and your flag is buried. Press “Unbury flag”.","sayBox":[0,390,56,96],"free":["Unbury flag",136,48,true],"offer":[[1,5,5]],"flags":[[1,5,6]],"buried":[true]}
+PASS unbury: 390: and says so when a lamp goes {"wave":1,"phase":"wave","lit":9,"say":"One got in. The road moved and your flag is buried. Press “Unbury flag”.","sayBox":[0,390,56,96],"free":["Unbury flag",136,48,true],"offer":[[1,5,5]],"flags":[[1,5,6]],"buried":[true]}
+FAIL unbury: 390: the flag goes where the pale one stood [[[1,5,5]],{"wave":1,"phase":"wave","lit":9,"say":"","sayBox":[0,0,0,0],"free":["Unbury flag",136,48,true],"offer":[[1,5,5]],"flags":[[1,5,5]],"buried":[false]}]
+PASS unbury: 320: the first ridge points at the button {"wave":1,"phase":"wave","lit":10,"say":"The road moved and your flag is buried. Press “Unbury flag”.","sayBox":[0,320,48,86],"free":["Unbury flag",109,48,true],"offer":[[1,5,5]],"flags":[[1,5,6]],"buried":[true]}
+PASS unbury: 320: and says so when a lamp goes {"wave":1,"phase":"wave","lit":9,"say":"One got in. The road moved and your flag is buried. Press “Unbury flag”.","sayBox":[0,320,48,86],"free":["Unbury flag",109,48,true],"offer":[[1,5,5]],"flags":[[1,5,6]],"buried":[true]}
+PASS unbury: 320: the flag goes where the pale one stood [[[1,5,5]],{"wave":1,"phase":"wave","lit":9,"say":"","sayBox":[0,0,0,0],"free":null,"offer":[],"flags":[[1,5,5]],"buried":[false]}]
+PASS unbury: 320: both long buttons fit side by side [["Send wave 10",16,162],["Unbury 2 flags",172,304]]
+part unbury exit 1
