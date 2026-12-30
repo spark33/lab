@@ -1,0 +1,8 @@
+added 2 packages in 1s
+ok Bramble: nest tipped false, one of the two lines: Fill every drop. Spare the nests. All stems used. Tap one to remove it.
+ok level 8, little room: the line is there: All stems used. Tap one to remove it. (stems 6, clash false, rows 3)
+ok level 10, little room: the line is there: All stems used. Tap one to remove it. (stems 5, clash false, rows 2)
+ok Hawthorn, a ring level: the line is there: All stems used. Tap one to remove it.
+ok Horsetail keeps its own line, also after a stroke too many: Fill every drop. Spare the nest. Tap a bud to remove it.
+ok spentb: no console errors 
+exit 0
