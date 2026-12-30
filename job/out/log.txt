@@ -1,0 +1,7 @@
+added 2 packages in 1s
+sw.js fits
+FAIL ooff page.reload: Could not connect to localhost: Connection refused
+Call log:
+  - waiting for navigation until "load"
+
+    at /home/runner/work/lab/lab/job/off-test.js:22:48
