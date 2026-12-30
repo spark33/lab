@@ -1,0 +1,20 @@
+added 2 packages in 2s
+ok five days old, it stands beside today: Thu 7 Jan, solved in 4 stems, the fewest
+ok today not solved: no tag for tomorrow
+  ink 6 to 12 Jan [{"red":0,"blue":103},{"red":51,"blue":82},{"red":0,"blue":105},{"red":0,"blue":104},{"red":0,"blue":106},{"red":0,"blue":103},{"red":0,"blue":104}]
+ok an empty pot on the five missed days, the twig with its red buds on the solved one
+ok none on today
+ok ten days old, older than the tags
+ok a tap opens its finished view: #day=2027-01-14&past=2027-01-04
+ok Back: it still stands there
+ok a missed day won now takes the place of an older plant: Sat 9 Jan, solved in 5 stems, the fewest
+ok today won: its plant on today's pot, the one of the 10th still beside it
+ok tomorrow's tag hangs there: Tomorrow, Wednesday 13 January
+ok a tap on it does nothing
+ok after midnight: no tag for tomorrow, today's plant is yesterday's
+ok the last day, solved: no tag for tomorrow
+ok no daily win at all, after the end: seven tags and the words
+ok the first of the seven can be played
+ok no win at all: nothing beside today's pot
+ok no console errors
+exit 0
