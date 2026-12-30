@@ -1,0 +1,9 @@
+added 2 packages in 1s
+ok Hawthorn: two dull rings
+rings before [{"k":"0,8","lit":true,"touched":true,"shine":1,"swing":0},{"k":"-5,4","lit":false,"touched":false,"shine":0,"swing":0}]
+ok a bud that ends in a ring makes it shine
+ok and rings a bell
+ok off again after Undo
+ok day 1: no ring shines yet
+ok rings: no console errors 
+exit 0
