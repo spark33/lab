@@ -1,0 +1,6 @@
+added 2 packages in 1s
+ok reduced motion: ghost stroke, no wiggle
+ok reduced motion: straight to the end screen
+ok reduced motion: no Skip
+ok sizes3: no console errors 
+exit 0
