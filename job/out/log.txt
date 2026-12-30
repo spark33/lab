@@ -1,0 +1,24 @@
+added 2 packages in 2s
+ok 04: the player had 1 turns
+ok day 04: why, where, then one step or the player's turn, every time
+ok 04: at most three rows (2), never over the plant or the button (0), at 360x640
+ok 04: one press more rings an open goal, paints nothing and doesn't count: This drop is still empty.
+ok 04: the last move by hand wins after 8 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   04 Branch on its way. A stem is missing. | The next stem starts here. | The next stem is painted. | Your turn: try a stem yourself. | This drop is still empty. | One stem is missing. | The last one is yours.
+ok 05: the player had 1 turns
+ok day 05: why, where, then one step or the player's turn, every time
+ok 05: at most three rows (2), never over the plant or the button (0), at 360x640
+ok 05: one press more rings an open goal, paints nothing and doesn't count: This drop is still empty.
+ok 05: the last move by hand wins after 8 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   05 It takes another first stem. | The next stem starts here. | The next stem is painted. | Your turn: try a stem yourself. | This drop is still empty. | Branch on its way. A stem is missing. | One stem is missing. | The last one is yours.
+ok 06: the player had 1 turns
+ok day 06: why, where, then one step or the player's turn, every time
+ok 06: at most three rows (2), never over the plant or the button (0), at 360x640
+ok 06: one press more rings an open goal, paints nothing and doesn't count: This drop is still empty.
+ok 06: the last move by hand wins after 8 hints: Solved with hints. A new one tomorrow.
+ok the hints are saved
+   06 Branch on its way. A stem is missing. | The next stem starts here. | The next stem is painted. | Your turn: try a stem yourself. | This drop is still empty. | One stem is missing. | The last one is yours.
+ok no console errors
+exit 0
