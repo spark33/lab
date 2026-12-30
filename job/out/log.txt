@@ -1,0 +1,5 @@
+empty7@844x390 ms 8002 {"st":"play","calls":95,"tris":70320,"clash":false}
+empty7@360x640 ms 8004 {"st":"play","calls":92,"tris":70314,"clash":false}
+empty7@390x844 ms 8690 {"st":"play","calls":92,"tris":70314,"clash":false}
+won7@390x844 ms 4807 {"st":"won","calls":98,"tris":158970,"clash":false}
+empty7@768x1024 ms 5415 {"st":"play","calls":93,"tris":70316,"clash":false}
