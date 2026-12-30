@@ -359,10 +359,10 @@ function buildPot() {
   const I = [], n = 24, m = 4; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const q = i * (m + 1) + j; I.push(q, q + m + 1, q + 1, q + 1, q + m + 1, q + m + 2); }
   wetP = new Float32Array((n + 1) * (m + 1) * 3); wetN = new Float32Array(wetP.length); const wg = new T.BufferGeometry(); wg.setAttribute('position', new T.BufferAttribute(wetP, 3)); wg.setAttribute('normal', new T.BufferAttribute(wetN, 3)); wg.setIndex(I);
   wet = mesh(pot, wg, new T.MeshPhysicalMaterial({ color: '#17338f', roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.03, side: T.DoubleSide }), false); wet.frustumCulled = false; wet.visible = false;
-  budPs.push(patch(1.5, 192, 0.03)); dotP = patch(0.5, 96, 0.025); ghostP = patch(2.1, 288, 0.02); dotP.draw((c, u) => { c.fillStyle = '#4263c8'; c.beginPath(); c.ellipse(0, 0, u * 0.075, u * 0.068, 0.4, 0, 7); c.fill(); }); }
+  budPs.push(patch(1.5, 192, 0.03)); dotP = patch(0.5, 96, 0.025); ghostP = patch(2.1, 288, 0.02); knotP = patch(0.4, 96, 0.03); knotP.draw((c, u) => { c.fillStyle = '#f2f1ea'; c.strokeStyle = COBALT; c.lineWidth = u * 0.055; c.beginPath(); c.arc(0, 0, u * 0.11, 0, 7); c.fill(); c.stroke(); }); dotP.draw((c, u) => { c.fillStyle = '#4263c8'; c.beginPath(); c.ellipse(0, 0, u * 0.075, u * 0.068, 0.4, 0, 7); c.fill(); }); }
 // small painted pieces that move on the pot without a redraw of its canvas: a wiggling bud, the dot ahead, the ghost stroke
 const budPs = []; let hand = '', other = null, fly = null, flyers; // hand: whose twig is on the pot, on levels with two; other: the twig on the tile
-let dotP, ghostP, wig = null, ghost = null, aim = null, lastCard = null; const aimed = tw(1);
+let dotP, ghostP, knotP, knot = null, wig = null, ghost = null, aim = null, lastCard = null; const aimed = tw(1);
 function patch(w, size, lift) {
   const n = 8, P = new Float32Array((n + 1) ** 2 * 3), N = new Float32Array(P.length), uv = [], I = [], g = new T.BufferGeometry(), c = document.createElement('canvas'); c.width = c.height = size; const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4;
   for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { uv.push(i / n, j / n); if (i < n && j < n) { const q = j * (n + 1) + i; I.push(q, q + 1, q + n + 1, q + 1, q + n + 2, q + n + 1); } }
@@ -379,12 +379,14 @@ export function ghostStroke(calm, s = [0, 0, 0]) { ghost = { t: now() - (calm ? 
 export function unghost() { if (ghost) { ghost = null; ghostP.m.visible = false; poke(now() + 0.02); } }
 export function aimAt(d, calm) { // the dot the finger is heading for swells
   if ((d && key(...d)) === (aim && key(...aim))) return; aim = d; if (!d) { dotP.m.visible = false; poke(now() + 0.02); return; } aimed.a = aimed.b = 1; aimed.t = 0; go(aimed, 1.8, now(), calm ? 0 : 0.14); }
+export function popJoint(p) { knot = { t: now(), p }; poke(knot.t + 0.34); } // where one stem of a stroke ends and the next begins
 export const hint = () => ({ dot: aim && aim.slice(), size: aim ? val(aimed, now()) : 1, wiggle: wig && wig.k, ghost: !!ghost, stroke: ghost && ghost.s, soil: now() - nodAt < 0.65, card: !!cardWig });
 function poseHand(t) {
   { const d = t - nodAt; uni.uNod.value = d >= 0 && d < 0.65 ? 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8) : 0; }
   if (fly) { const x = Math.min(1, (t - fly.t) / 0.25), e = ease(x); if (x >= 1) land(); else fly.way.forEach(([a, b], i) => { const m = flyers[i], Z = 2, k = (D - Z) / D / S0, u = a[2] + (b[2] - a[2]) * e; m.position.copy(at(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + (i ? 24 : -24) * Math.sin(x * 3.1416), Z)); m.scale.setScalar(u * k); m.visible = true; }); }
   if (wig) { const d = t - wig.t; if (d > 0.65) drawPot(lastCard); else for (const w of wig.all) w.p.put(w.x, w.y, w.turn + 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8), 1 + 0.14 * Math.sin(Math.min(1, d / 0.4) * 3.14)); }
   if (cardWig && !fly) { const d = t - cardWig.t; if (d > 0.65) { cardWig = null; drawCard(); } else if (d >= 0) drawCard(other, false, 0.5 * Math.sin(d * 21) * Math.exp(-d * 4.2) * Math.min(1, (0.65 - d) * 8)); }
+  if (knot) { const d = (t - knot.t) / 0.3, n = E.nodes(lastCard); if (d >= 1 || !(key(...knot.p) in n) || lastCard.buds[key(...knot.p)]) { knot = null; knotP.m.visible = false; } else knotP.put(...spot(...knot.p), 0, 1 + 0.8 * Math.sin(Math.PI * Math.sqrt(Math.max(0, d)))); }
   if (aim) dotP.put(...spot(...aim), 0, val(aimed, t)); poseFlash(t);
   if (ghost) { const d = t - ghost.t, f = Math.min(1, d / 0.5), e = 1 - (1 - f) ** 2; if (d > 1.8) return unghost(); const [q, r, dir] = ghost.s, k0 = key(q, r), root = k0 === '0,0', a = dir * Math.PI / 3; // s: the stem it shows, straight up from the soil unless told otherwise
     if (ghost.n !== f) { ghost.n = f; ghostP.draw((c, u) => { const y0 = u * 0.75, pts = []; for (let i = 0; i <= 12; i++) { const k = i / 12 * e; pts.push([Math.sin(k * 3.14) * 0.05 * u, y0 - k * u]); } rnd(3); brush(c, pts, u * 0.24, COBALT); budShape(c, u, 0, y0 - e * u, 0, hand === 'B'); c.globalCompositeOperation = 'destination-out'; if (root ? !lastCard.stems.length : lastCard.buds[k0]) budShape(c, u, 0, y0 - (root ? u * 0.06 : 0), E.nodes(lastCard)[k0] - dir, false); c.globalCompositeOperation = 'source-over'; }); // behind the real bud
@@ -543,7 +545,14 @@ export const press = (id, v) => tiles[id] && go(tiles[id].sink, v, now(), v ? 0.
 export const mark = (id, lit, dim) => { const t = tiles[id]; if (!t) return; t.lit = lit; t.dim = dim; t.m.material.color.set(lit ? PINK : WHITE); t.f.material.color.set(lit ? '#fff' : dim ? '#8b98c4' : COBALT); poke(now() + 0.03); };
 export const setLine = (parts, won, hot) => { shown = rowsOf(parts, won ? F.wlw : F.lw); texts.line.draw((g) => shown.forEach((s, i) => { let x = 9; g.font = `${F.ls}px Paint`; for (const w of s.split(/(nests?)/)) { g.fillStyle = hot && /^nests?$/.test(w) ? '#c4134f' : COBALT; g.fillText(w, x, 21 + i * F.lh); x += long(w); } })); };
 export const rowsFor = (parts) => rowsOf(parts, F.lw).length;
-export const setCount = (n, of) => texts.count.draw((g, w, h) => { g.fillStyle = WHITE; g.textAlign = 'right'; ink(`${n} of ${of} ${of === 1 ? 'stem' : 'stems'}`, F.cs, w - 2, h / 2 + F.cs * 0.34)(g); g.textAlign = 'left'; }); // white: cobalt can't be read on the blue
+// The count. tick() before setCount: a stem has just been painted, so the number goes up by one with a small pop. Two stems in one quick move are counted one after the other.
+const cnt = { n: 0, of: 0, on: 0, k: 1, at: -9, pop: false, due: -9, q: [], tick: false }, POP = 0.28, GAP = 0.13; // on: the number that stands there now
+const inkCount = (n, k) => { cnt.on = n; cnt.k = k; texts.count.draw((g, w, h) => { const s = ` of ${cnt.of} ${cnt.of === 1 ? 'stem' : 'stems'}`, y = h / 2 + F.cs * 0.34; g.fillStyle = WHITE; g.textAlign = 'right'; ink(s, F.cs, w - 2, y)(g); const x = w - 2 - g.measureText(s).width; if (k === 1) g.fillText(n, x, y); else { g.translate(x - g.measureText(n).width / 2, y - F.cs * 0.32); g.scale(k, k); g.textAlign = 'center'; g.fillText(n, 0, F.cs * 0.32); } g.textAlign = 'left'; }); }; // white: cobalt can't be read on the blue
+export const tick = () => { cnt.tick = true; };
+export function setCount(n, of) { const same = of === cnt.of, up = cnt.tick && same && n === cnt.n + 1; cnt.tick = false; if (same && n === cnt.n && (cnt.pop || cnt.q.length)) return; cnt.n = n; cnt.of = of;
+  if (up) { cnt.due = Math.max(now(), cnt.due + GAP); cnt.q.push([cnt.due, n]); return poke(cnt.due + POP); } cnt.q = []; cnt.pop = false; inkCount(n, 1); }
+function poseCount(t) { if (cnt.q.length && t >= cnt.q[0][0]) { cnt.on = cnt.q.shift()[1]; cnt.at = t; cnt.pop = true; } if (!cnt.pop) return; const x = (t - cnt.at) / POP; if (x >= 1) cnt.pop = false; inkCount(cnt.on, x >= 1 ? 1 : 1 + 0.55 * Math.sin(Math.PI * Math.sqrt(Math.max(0, x)))); }
+export const counting = () => ({ n: cnt.on, size: cnt.k, joint: knot && key(...knot.p) });
 export const shakeCount = () => { texts.count.shake = now(); poke(now() + 0.45); };
 export const setSound = (on) => texts.sound.draw((g) => { g.beginPath(); g.moveTo(5, 14); g.lineTo(11, 14); g.lineTo(19, 7); g.lineTo(18, 29); g.lineTo(11, 22); g.lineTo(5, 22); g.closePath(); g.fill(); g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); if (on) { g.arc(18, 18, 8, -0.8, 0.8); g.moveTo(18 + 14 * Math.cos(-0.8), 18 + 14 * Math.sin(-0.8)); g.arc(18, 18, 14, -0.8, 0.8); } else { g.moveTo(25, 13); g.lineTo(35, 23); g.moveTo(35, 13); g.lineTo(25, 23); } g.stroke(); });
 export function rects() { const o = {}, r = (x, y, w, h) => ({ x: (x - w / 2 + ox) * K, y: (y - h / 2) * K, w: w * K, h: h * K }); const m = 44 / K; for (const k in tiles) { const t = tiles[k]; o[k] = r(t.px, t.py, Math.max(m, t.w + 4), Math.max(m, t.h + 6)); } o.sound = r(352, F.top + 52, Math.max(m, 48), Math.max(m, 48)); { const w = Math.max(m, 44); o.shelf = r(328 - w / 2, F.top + 52, w, Math.max(m, 48)); } return o; }
@@ -556,7 +565,7 @@ function pose(t) {
   const down = 1 - val(row, t); for (const k in tiles) { const q = tiles[k], s = val(q.sink, t), low = k === 'play' || k.startsWith('day'), away = Math.max(low ? down : 0, q.out === 'won' ? 1 - val(done, t) : q.out === 'skip' ? 1 - val(skip, t) : q.out ? Math.min(1, z * 2) : 0), d = low || q.out === 'won' || q.out === 'skip' ? [0, 130] : q.out || [0, 0]; q.m.visible = away < 0.99; q.m.position.copy(at(q.px + d[0] * away, q.py + d[1] * away, q.Z)); q.m.position.z += 0.04 - s * 0.16; if (k === 'card') { const e = t - (q.shake || -99); q.m.rotation.z = e < 0.65 ? 0.13 * Math.sin(e * 24) * Math.exp(-e * 4.5) : 0; } }
   texts.count.m.material.opacity = 1 - Math.min(1, z * 2); texts.count.m.visible = z < 0.5; const sh = t - texts.count.shake; texts.count.m.position.x = texts.count.home.x + (sh < 0.4 ? Math.sin(sh * 48) * 0.12 * (1 - sh / 0.4) : 0);
   { const f = val(fold, t); for (const x of [stems, tufts, flowers]) { x.m.visible = f < 0.995; x.m.scale.set(1 - 0.6 * f, Math.max(0.01, 1 - f), 1); } } texts.line.m.material.opacity = val(texts.line.fade, t);
-  poseWay(t); poseHand(t); poseGoals(t); posePuffs(t); if (kit.pose) kit.pose(t); }
+  poseCount(t); poseWay(t); poseHand(t); poseGoals(t); posePuffs(t); if (kit.pose) kit.pose(t); }
 
 // ---------- frames, only while something moves ----------
 let until = 0, raf = 0, lastT = 0, stepQ = 0, bad = 0, good = 0, fN = 0; const lock = opts.has('q'), LADDER = [[2, 40, 1], [1.5, 40, 1], [1, 40, 1], [1, 24, 1], [1, 14, 1], [1, 14, 3]];

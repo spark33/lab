@@ -97,7 +97,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await stroke(p, [[0, 1], [-1, 1]]); await p.waitForFunction(() => Pot.nests.some((n) => n.on && n.s >= 2), null, { timeout: 60000 }); { const n = await get(p, 'nests'); ok(n.some((x) => x.on && x.tilt > 0.4), 'the hit nest tips and its eggs roll off'); ok(n.length === 2, 'two nests on Larch'); }
     await still(p); await p.waitForFunction(() => Pot.moving, null, { timeout: 8000 }); ok(true, 'the hit nest rocks again by itself'); await press(p, 'undo'); await still(p); ok((await get(p, 'nests')).every((x) => !x.on && x.s === 0 && Math.abs(x.tilt) < 0.01), 'Undo puts nest and eggs back'); await wait(3500); ok(!(await get(p, 'moving')), 'and nothing moves after that');
     // other levels
-    await go(p, 1); ok(await get(p, 'line') === 'Fill every drop.', 'level 1 goal line: ' + await get(p, 'line')); await go(p, 11); ok(/^Fill every drop\. End a bud on every ring\./.test(await get(p, 'line')), 'level 10 goal line: ' + await get(p, 'line'));
+    await go(p, 1); ok(await get(p, 'line') === 'Fill every drop.', 'level 1 goal line: ' + await get(p, 'line')); await go(p, 11); ok(/^End a bud on every ring\./.test(await get(p, 'line')), 'level 11 goal line: ' + await get(p, 'line'));
     await go(p, 9); await stroke(p, [[0, 0], [1, 0]]); ok('1,0' in (await get(p, 'card')).buds, 'level 8: a stem with a bud'); await tap(p, 1, 0); ok(!('1,0' in (await get(p, 'card')).buds) && await get(p, 'used') === 1, 'level 8: tapping the bud removes it'); await tap(p, 1, 0); ok('1,0' in (await get(p, 'card')).buds, 'level 8: tapping again puts it back');
   }
   if (part === 'skip') {

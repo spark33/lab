@@ -287,24 +287,29 @@ let ins = null; const wantIns = () => { const w = innerWidth, h = innerHeight, l
 function size() { ins = wantIns(); V.resize(innerWidth, innerHeight, ins, Math.min(2, devicePixelRatio || 1)); }
 addEventListener('resize', () => { resize = true; }); media.addEventListener && media.addEventListener('change', () => { V.reduced = media.matches; });
 const want = ['bow', 'sling', 'hook', 'frost', 'kiln', 'drum', 'pebble', 'boulder', 'slime', 'moth', 'seed', 'mole', 'giant']; let resize = false, slowFrames = 0, quickFrames = 0;
-/* one label on the field at a time, joined by a chalk line to the thing it is about. It never lies on a tower, a flag, a ridge or a giant's health: it moves further out, and with no clear spot it waits. Of the clear spots it takes the near one that covers least road */
-const TAGS = ['digs', 'bury', 'risk0', 'soft']; let spot = { id: '', key: '', x: 0, y: 0 }, leadIs = '';
-function pin(id, a, lift) {
-  for (const i of TAGS) if ($(i).hidden !== (i !== id)) $(i).hidden = i !== id; /* one that waits is shown for its size, then hidden again before the frame is drawn */
-  const L = $('lead'); if (!id) { L.hidden = true; spot.id = spot.key = ''; return; }
-  const e = $(id), p = V.project(a[0], a[1], lift), w = e.offsetWidth, h = e.offsetHeight, cell = V.cellPx(), key = [id, s.ver, w, h, innerWidth, innerHeight, Math.round(cell), Math.round(p[0]), Math.round(p[1]), $('say').textContent, s.hand.length, s.towers.map(t => [t.c, t.mx, t.my])].join('|');
+/* one label on the field at a time (in wave 2 the blue one may stand beside a warning), joined by a chalk line to the thing it is about. It never lies on a tower, a flag, a ridge or a giant's health: it moves further out, and with no clear spot it waits. Of the clear spots it takes the near one that covers least road */
+const PINS = [['digs', 'bury', 'risk0'], ['soft']].map((tags, i) => ({ tags, lead: ['lead', 'lead2'][i], spot: { id: '', key: '', x: 0, y: 0 }, is: '', on: null }));
+function pin(id, a, lift, second) {
+  const P = PINS[second ? 1 : 0], O = second ? PINS[0].on : null; let spot = P.spot; P.on = null;
+  for (const i of P.tags) if ($(i).hidden !== (i !== id)) $(i).hidden = i !== id; /* one that waits is shown for its size, then hidden again before the frame is drawn */
+  const L = $(P.lead); if (!id) { L.hidden = true; spot.id = spot.key = ''; return; }
+  const e = $(id), p = V.project(a[0], a[1], lift), w = e.offsetWidth, h = e.offsetHeight, cell = V.cellPx(), key = [id, s.ver, w, h, innerWidth, innerHeight, Math.round(cell), Math.round(p[0]), Math.round(p[1]), $('say').textContent, s.hand.length, s.towers.map(t => [t.c, t.mx, t.my]), O && O.map(Math.round)].join('|');
   /* the ground takes a moment to rise under a new ridge, so the spot is looked at again each frame */
-  const hard = V.solid(s), on = (x, y) => hard.some(b => x - 3 < b[1] && x + w + 3 > b[0] && y - 3 < b[3] && y + h + 3 > b[2]);
+  const hard = V.solid(s), hits = (b, x, y, m) => x - m < b[1] && x + w + m > b[0] && y - m < b[3] && y + h + m > b[2];
+  /* the second label also keeps off the first and its line, and its own line may not run under the first */
+  const cuts = (x, y) => { if (!O) return false; if (hits(O, x, y, 6)) return true; const ex = Math.max(x + 6, Math.min(x + w - 6, p[0])), ey = Math.max(y + 2, Math.min(y + h - 2, p[1])); for (let i = 0; i <= 12; i++) { const u = i / 12, lx = p[0] + (ex - p[0]) * u, ly = p[1] + (ey - p[1]) * u, qx = O[4] + (O[6] - O[4]) * u, qy = O[5] + (O[7] - O[5]) * u; if (lx > O[0] - 3 && lx < O[1] + 3 && ly > O[2] - 3 && ly < O[3] + 3 || hits([qx, qx, qy, qy], x, y, 3)) return true; } return false; };
+  const on = (x, y) => hard.some(b => hits(b, x, y, 3)) || cuts(x, y);
   if (key !== spot.key || spot.none || on(p[0] + spot.x, p[1] + spot.y)) {
     const pts = [[p[0], p[1], 6, 9]]; for (const c of G.roadOf(s)) { const q = V.project(G.X(c), G.Y(c)); pts.push([q[0], q[1], 1, 4]); }
     const sb = $('say').getBoundingClientRect(), top = Math.max(64, sb.height && sb.right > innerWidth / 2 ? sb.bottom + 6 : 0), low = Math.min(...['hand', 'next', 'acts'].map(i => $(i)).filter(q => q.offsetHeight).map(q => q.getBoundingClientRect().top), innerHeight) - 6;
     let bv = 1e9, bx = 0, by = 0; for (const d of [.6, 1.1, 1.7, 2.4, 3.2, 4, 5, 6.2, 7.5]) for (const [ux, uy] of [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]]) {
       const x = Math.max(6, Math.min(innerWidth - w - 6, p[0] + ux * (d * cell + w / 2) - w / 2)), y = p[1] + uy * (d * cell + h / 2) - h / 2; if (y < top || y + h > low || on(x, y)) continue;
       let v = d * .8 - (spot.id === id && Math.hypot(x - p[0] - spot.x, y - p[1] - spot.y) < 12 ? 1 : 0); for (const q of pts) if (q[0] > x - q[3] && q[0] < x + w + q[3] && q[1] > y - q[3] && q[1] < y + h + q[3]) v += q[2]; if (v < bv) { bv = v; bx = x - p[0]; by = y - p[1]; } }
-    spot = { id, key, x: bx, y: by, none: bv === 1e9 }; }
+    P.spot = spot = { id, key, x: bx, y: by, none: bv === 1e9 }; }
   if (spot.none) { e.hidden = L.hidden = true; return; }
   const x = Math.round(p[0] + spot.x), y = Math.round(p[1] + spot.y), dx = Math.max(x + 6, Math.min(x + w - 6, p[0])) - p[0], dy = Math.max(y + 2, Math.min(y + h - 2, p[1])) - p[1], n = Math.round(Math.hypot(dx, dy)), at = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px) rotate(' + Math.atan2(dy, dx).toFixed(3) + 'rad)';
-  e.style.transform = 'translate(' + x + 'px,' + y + 'px)'; L.hidden = n < 5; if (leadIs !== at + n) { leadIs = at + n; L.style.width = n + 'px'; L.style.transform = at; }
+  e.style.transform = 'translate(' + x + 'px,' + y + 'px)'; L.hidden = n < 5; if (P.is !== at + n) { P.is = at + n; L.style.width = n + 'px'; L.style.transform = at; }
+  P.on = [x, x + w, y, y + h, p[0], p[1], p[0] + dx, p[1] + dy];
 }
 function tick(now) {
   requestAnimationFrame(tick); let dt = prev ? (now - prev) / 1000 : .016; prev = now; if (dt > .25) dt = .05; const fdt = Math.min(dt, .1);
@@ -320,11 +325,12 @@ function tick(now) {
   V.frame(s, paused && s.phase === 'wave' ? 0.0001 : fdt * (s.phase === 'wave' ? Math.min(speed, 2) : 1), s.phase === 'wave' ? acc / G.DT : 1, s.phase === 'ready' ? G.waveDef(s.wave + 1) : []);
   { const on = mode === 'play' && V.title === 0 && $('miss').hidden && (s.phase === 'ready' || s.phase === 'wave'), n = s.phase === 'ready' ? s.wave + 1 : s.wave, still = !(drag && drag.moved), g = V.digAt, top = t => .6 + G.level(s, G.cellOf(t.mx, t.my)) * .5, put = (id, html) => { const e = $(id); if (e.dataset.is !== html) { e.dataset.is = html; e.innerHTML = html; } };
     const risk = on && s.phase === 'ready' && armed < 0 && still && risks.find(r => r.k !== 'dig'), rt = risk && s.towers.find(t => t.id === risk.id), u = on && n <= 8 && still && (teach && G.buried(s, teach.t) ? teach.t : s.towers.find(t => G.buried(s, t))), big = !!teach && u === teach.t && armed < 0;
-    /* what matters most speaks: a tower about to be dug out, the first buried flag, a warning before Send, a buried flag, then the shells */
+    /* what matters most speaks: a tower about to be dug out, the first buried flag, a warning before Send, a buried flag. The shells in wave 2 have a label of their own beside it, where there is room */
     if (on && g && (n <= 3 || s.phase === 'ready')) { const t = s.towers.find(q => G.roadOf(s).includes(q.c) && s.heft[q.c] >= G.RIDGE && !s.rock[q.c]); put('digs', t ? 'They dig here, and the ' + NAME[t.type].toLowerCase() + ' falls' : 'They dig here'); pin('digs', g, g[2]); }
     else if (u && !g && (big || !rt)) { $('bury').classList.toggle('big', big); put('bury', big ? (teach.first ? '<b>Your first ridge.</b> It buried the flag, so its tower shoots at half pace. Drag it onto the road.' : '<b>This flag is buried.</b> Its tower shoots at half pace. Drag it onto the road.') : 'Buried'); pin('bury', [u.mx, u.my], top(u)); }
     else if (rt) { put('risk0', risk.k === 'idle' ? 'Nothing passes here' : 'A ridge here costs you the ' + NAME[risk.lostType].toLowerCase()); pin('risk0', [rt.mx, rt.my], top(rt)); }
-    else if (on && !g && V.softAt && s.phase === 'ready' && n === 2) pin('soft', V.softAt); else pin(''); }
+    else pin('');
+    if (on && V.softAt && s.phase === 'ready' && n === 2) pin('soft', V.softAt, undefined, 1); else pin('', 0, 0, 1); V.softTold = !$('soft').hidden; }
   if (want.length && V.time > .05) { const k = want.shift(); try { PIC[k] = V.portrait(k, k in ICON ? 96 : 184, k === 'moth' ? .3 : .5, k === 'giant' ? 1 : 1.08); } catch (e) { console.error(e); } if (!want.length) dock(); }
   /* sharpness gives way before the frame rate does */
   if (!document.hidden && !want.length) { if (dt > .024) { slowFrames++; quickFrames = 0; } else { quickFrames++; if (quickFrames % 4 === 0) slowFrames = Math.max(0, slowFrames - 1); } if (slowFrames > 24 && V.quality > .5 && !V.fixed) { V.quality = Math.max(.5, V.quality - .12); slowFrames = 0; resize = true; } }

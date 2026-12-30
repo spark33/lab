@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #newfoe{text-align:center;font-size:15px;line-height:1.2;margin:-6px auto 8px;text-shadow:0 1px 3px #000c}#newfoe:empty{display:none}
 #why{text-align:center;font-size:17px;text-wrap:balance;margin:0 auto 8px;max-width:36ch;text-shadow:0 1px 3px #000c,0 0 14px #000a}
 .tag{position:fixed;left:0;top:0;padding:2px 8px 3px;font-size:15px;line-height:1.25;color:#fff;background:#1c1b15;border-radius:4px;pointer-events:none;white-space:nowrap;will-change:transform}
-#lead{position:fixed;left:0;top:-1px;height:2px;background:var(--chalk);box-shadow:0 0 0 1px var(--peat);transform-origin:0 50%;pointer-events:none}#lead::before{content:"";position:absolute;left:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--chalk)}
+.lead{position:fixed;left:0;top:-1px;height:2px;background:var(--chalk);box-shadow:0 0 0 1px var(--peat);transform-origin:0 50%;pointer-events:none}.lead::before{content:"";position:absolute;left:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--chalk)}
 #soft{background:#2450b8}
 #cards{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:600px;padding:0 10px calc(14px + env(safe-area-inset-bottom))}
 #cards button{display:grid;width:100%;grid-template-columns:56px 1fr;column-gap:10px;align-content:center;text-align:left;padding:7px 12px 8px 8px;border-radius:10px;background:var(--moss);box-shadow:0 4px 0 #15150f,0 10px 24px #0008;transition:transform .12s}
@@ -86,6 +86,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#cards button{animation:none}#deal.wait button{opacity:.6}*{transition:none!important}}
 #soft{font-size:12px;padding:1px 6px 2px}
 @media (max-width:359px){#next{flex:0 0 auto;gap:8px}#hand button{min-height:44px;gap:4px;padding:0 10px 0 4px}#hand img,#hand svg{width:34px;height:34px}#dock:has(#next span:nth-child(3)) #hand button{font-size:0;gap:0;padding:0 5px}}
+#soft{white-space:normal;width:204px;padding:7px 11px 8px}#soft b{display:block}
 #bury.big{white-space:normal;width:216px;padding:8px 12px 9px;font-size:16px;border-left:4px solid var(--red)}#bury.big b{display:block;font-size:17px}
 #miss{padding:5px 10px 6px;font-size:16px;font-weight:700;z-index:1}
 @media (min-width:900px) and (min-height:721px){#next{flex:0 0 auto;align-items:center}#acts{flex:0 0 100%;justify-content:center}}

@@ -25,6 +25,15 @@
     d012: 'thistle',  // stiff arms left and right
     d013: 'yew',      // a wild little tree, dense
     d014: 'lantern',  // winds its way up
+    n07: 'stair',     // each day adds a floor
+    n03: 'larch',     // straight trunk, sprouts at its foot
+    n04: 'lantern',   // one arm hangs, two reach up
+    n05: 'dogwood',   // spreads into a T
+    n06: 'arches',    // creeps right, rears up left
+    s01: 'spruce',    // a fir whose branches cross
+    n08: 'arms',      // a horn on each side
+    n09: 'yew',       // a honeycomb
+    s04: 'fork',      // one long boom
   };
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

@@ -32,7 +32,7 @@ function startLevel() {
   startLevel.any = () => Levels.some(solved);
   return Levels.findIndex((l) => !solved(l)) + 1 || Levels.length; }
 { startLevel(); const h = new URLSearchParams(location.hash.slice(1)); window.OnShelf = h.has('shelf') || (!h.has('level') && !Today.wanted() && !!startLevel.any && startLevel.any()); }
-document.getElementById('name').textContent = OnShelf ? 'The shelf' : (Today.wanted() || Levels[startLevel() - 1] || Levels[0]).name;
+document.getElementById('name').textContent = new URLSearchParams(location.hash.slice(1)).has('offer') ? 'Six more plants' : OnShelf ? 'The shelf' : (Today.wanted() || Levels[startLevel() - 1] || Levels[0]).name;
 </script>
 <script type="module" src="game.js"></script>
 </body>
