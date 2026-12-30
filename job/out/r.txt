@@ -1,0 +1,16 @@
+PASS labels: 390: the first ridge is named {"n":1,"id":"bury","t":"Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road.","box":[84,306,131,232],"towers":0,"flags":0,"ridges":0,"lead":111,"inside":true}
+PASS labels: 390: in its own words "Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road."
+PASS labels: 390: crowded, wave 2 {"n":1,"id":"soft","t":"Shells block shots until here. On the blue road, shots hit much harder. Try a flag there.","box":[6,212,518,582],"towers":0,"flags":0,"ridges":0,"lead":111,"inside":true}
+PASS labels: 390: crowded, wave 4 {"n":1,"id":"risk0","t":"Nothing passes here","box":[6,162,381,406],"towers":0,"flags":0,"ridges":0,"lead":23,"inside":true}
+PASS labels: 390: crowded, wave 6 {"n":1,"id":"risk0","t":"Nothing passes here","box":[6,162,287,312],"towers":0,"flags":0,"ridges":0,"lead":39,"inside":true}
+PASS labels: 320: the first ridge is named {"n":1,"id":"bury","t":"Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road.","box":[49,271,395,496],"towers":0,"flags":0,"ridges":0,"lead":190,"inside":true}
+PASS labels: 320: in its own words "Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road."
+PASS labels: 320: crowded, wave 2 {"n":1,"id":"soft","t":"Shells block shots until here. On the blue road, shots hit much harder. Try a flag there.","box":[35,241,413,477],"towers":0,"flags":0,"ridges":0,"lead":158,"inside":true}
+PASS labels: 320: crowded, wave 4 {"n":1,"id":"risk0","t":"Nothing passes here","box":[6,162,312,337],"towers":0,"flags":0,"ridges":0,"lead":44,"inside":true}
+PASS labels: 320: crowded, wave 6 {"n":1,"id":"risk0","t":"Nothing passes here","box":[6,162,313,338],"towers":0,"flags":0,"ridges":0,"lead":102,"inside":true}
+PASS labels: 1440: the first ridge is named {"n":1,"id":"bury","t":"Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road.","box":[748,970,310,411],"towers":0,"flags":0,"ridges":0,"lead":46,"inside":true}
+PASS labels: 1440: in its own words "Your first ridge. It buried the flag, so its tower shoots at half pace. Drag it onto the road."
+PASS labels: 1440: crowded, wave 2 {"n":1,"id":"soft","t":"Shells block shots until here. On the blue road, shots hit much harder. Try a flag there.","box":[444,650,345,409],"towers":0,"flags":0,"ridges":0,"lead":34,"inside":true}
+PASS labels: 1440: crowded, wave 4 {"n":1,"id":"risk0","t":"Nothing passes here","box":[493,649,388,413],"towers":0,"flags":0,"ridges":0,"lead":34,"inside":true}
+PASS labels: 1440: crowded, wave 6 {"n":1,"id":"risk0","t":"Nothing passes here","box":[372,528,281,306],"towers":0,"flags":0,"ridges":0,"lead":34,"inside":true}
+part labels exit 0
