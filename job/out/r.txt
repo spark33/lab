@@ -1,0 +1,21 @@
+PASS fix27: 390 bow: a safe ridge has no such warning [{"t":"They dig here","box":[215,327,249,274],"reach":[78,false],"go":"Build here","fit":true,"n":1},{"c":[5,4],"safe":[1,7],"onRoad":false}]
+PASS fix27: 390 bow: full warning while choosing {"t":"They dig here, and the bow falls","box":[77,312,189,214],"reach":[49,true],"go":"Build anyway","fit":true,"n":1}
+PASS fix27: 390 bow: same words once built {"t":"They dig here, and the bow falls","box":[77,312,168,193],"reach":null,"go":"Send wave 6","fit":true,"n":2}
+PASS fix27: 390 report, 5 lost [{"real":5,"phase":"cards","gone":true},{"t":"5 lamps went out. They dug out your bow and it fell.","box":[12,378,321,364],"over":false,"bottom":16}]
+PASS fix27: 390 report, 1 lost [{"real":5,"phase":"cards","gone":true},{"t":"One lamp went out. They dug out your bow and it fell.","box":[12,378,321,364],"over":false,"bottom":16}]
+PASS fix27: 390 report, 0 lost [{"real":5,"phase":"cards","gone":true},{"t":"They dug out your bow. It fell with the ridge.","box":[12,378,343,364],"over":false,"bottom":16}]
+PASS fix27: 390: Carry on into the cards drops the title {"was":1,"shown":true,"now":0,"phase":"cards"}
+PASS fix27: 390 frost: a safe ridge has no such warning [{"t":"They dig here","box":[215,327,249,274],"reach":[78,false],"go":"Build here","fit":true,"n":1},{"c":[5,4],"safe":[1,7],"onRoad":false}]
+PASS fix27: 390 frost: full warning while choosing {"t":"They dig here, and the frost falls","box":[75,315,189,214],"reach":[49,true],"go":"Build anyway","fit":true,"n":1}
+PASS fix27: 390 frost: same words once built {"t":"They dig here, and the frost falls","box":[75,315,189,214],"reach":null,"go":"Send wave 6","fit":true,"n":2}
+PASS fix27: 320 bow: a safe ridge has no such warning [{"t":"They dig here","box":[175,287,133,158],"reach":[78,false],"go":"Build here","fit":true,"n":1},{"c":[5,4],"safe":[1,7],"onRoad":false}]
+PASS fix27: 320 bow: full warning while choosing {"t":"They dig here, and the bow falls","box":[42,277,361,386],"reach":[49,true],"go":"Build anyway","fit":true,"n":1}
+PASS fix27: 320 bow: same words once built {"t":"They dig here, and the bow falls","box":[42,277,105,130],"reach":null,"go":"Send wave 6","fit":true,"n":2}
+PASS fix27: 320 report, 5 lost [{"real":5,"phase":"cards","gone":true},{"t":"5 lamps went out. They dug out your bow and it fell.","box":[12,308,179,214],"over":false,"bottom":12}]
+PASS fix27: 320 report, 1 lost [{"real":5,"phase":"cards","gone":true},{"t":"One lamp went out. They dug out your bow and it fell.","box":[12,308,179,214],"over":false,"bottom":12}]
+PASS fix27: 320 report, 0 lost [{"real":5,"phase":"cards","gone":true},{"t":"They dug out your bow. It fell with the ridge.","box":[12,308,179,214],"over":false,"bottom":12}]
+PASS fix27: 320: Carry on into the cards drops the title {"was":1,"shown":true,"now":0,"phase":"cards"}
+PASS fix27: 320 frost: a safe ridge has no such warning [{"t":"They dig here","box":[175,287,132,157],"reach":[78,false],"go":"Build here","fit":true,"n":1},{"c":[5,4],"safe":[1,7],"onRoad":false}]
+PASS fix27: 320 frost: full warning while choosing {"t":"They dig here, and the frost falls","box":[40,280,361,386],"reach":[49,true],"go":"Build anyway","fit":true,"n":1}
+PASS fix27: 320 frost: same words once built {"t":"They dig here, and the frost falls","box":[40,280,105,130],"reach":null,"go":"Send wave 6","fit":true,"n":2}
+part fix27 exit 0
