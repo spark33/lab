@@ -1,0 +1,7 @@
+added 2 packages in 1s
+sw.js fits
+ok oinstall: the whole game is kept, 21 files
+ok oinstall: every kept file is the same as on the server
+ok oinstall: the manifest reads without errors []
+ok oinstall: Chrome would install it 
+ok oinstall: no errors 
