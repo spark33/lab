@@ -1,0 +1,7 @@
+added 2 packages in 2s
+ok 2027-02-09 is the last day: solved, no tag for tomorrow
+ok the day before still has a tomorrow
+ok the day after 2027-02-09: That was the last twig. You can still play these seven.
+ok the first week, all solved
+ok no console errors
+exit 0
