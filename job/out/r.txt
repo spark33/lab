@@ -1,0 +1,9 @@
+PASS mark: 390-sling mark drawn {"e":{"k":"hit","sh":1,"id":3,"x":4.737085573375225,"y":3.8334666666666566,"big":0,"by":"sling","from":2,"mix":1,"more":0.5,"hb":3},"stars":2,"sums":["+50%"]}
+PASS mark: 390-sling plays on
+PASS mark: 390-frost-hook mark drawn {"e":{"k":"hit","sh":1,"id":7,"x":5,"y":6,"big":1,"by":"hook","from":3,"mix":2,"more":1,"hb":13},"stars":1,"sums":["+100%"]}
+PASS mark: 390-frost-hook plays on
+PASS mark: 320-hook mark drawn {"e":{"k":"hit","sh":1,"id":3,"x":4.902266295523177,"y":6.322865143344728,"big":0,"by":"bow","from":1,"mix":1,"more":0.5,"hb":5},"stars":1,"sums":["+50%"]}
+PASS mark: 320-hook plays on
+PASS mark: 1440-sling mark drawn {"e":{"k":"hit","sh":1,"id":3,"x":4.737085573375225,"y":3.8334666666666566,"big":0,"by":"sling","from":2,"mix":1,"more":0.5,"hb":3},"stars":2,"sums":["+50%"]}
+PASS mark: 1440-sling plays on
+exit 0
