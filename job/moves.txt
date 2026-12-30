@@ -1,0 +1,26 @@
+tap 236 1530
+wait 2
+drag 390 712 330 805
+wait 1
+tap 390 1610
+wait 8
+tap 390 1610
+wait 5
+wait 25
+tap 390 1260
+wait 2
+shot a1
+tap 632 760
+wait 2
+shot a2
+tap 632 760
+wait 2
+shot a3
+drag 676 700 690 850
+wait 1
+shot a4
+tap 236 1610
+wait 20
+shot a5
+wait 30
+shot a6
