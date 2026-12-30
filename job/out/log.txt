@@ -1,0 +1,13 @@
+added 2 packages in 1s
+ok the replay starts
+ok no Skip in the first moment
+ok a touch 0.5 s into the replay does nothing (state show)
+ok touching the wall later does nothing either
+ok Skip is a big enough button
+ok Skip ends the replay
+ok a double tap on Skip does not start over
+ok the finished plant stands after Skip
+ok result line: 3 stems, the fewest possible. The pot gets a gold rim.
+ok play shows the replay again
+ok skip: no console errors 
+exit 0
