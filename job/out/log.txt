@@ -1,0 +1,31 @@
+added 2 packages in 1s
+ok 390x844 Clover: two stems do not do it
+ok 390x844 Clover: won with three stems
+ok 390x844 Clover: no jump when the win starts (22 frames before the move, off by 0.0%)
+ok 390x844 Clover: Solved with 3 stems. It can be done in 2.
+ok 390x844 Clover: the plant's top (399) stays under the words (129), sum said 378
+ok 390x844 Clover: and inside the sides (19 to 369 of 390)
+ok 390x844 Clover: the words keep clear of the goals; a step is 33.7
+ok 360x640 Clover: two stems do not do it
+ok 360x640 Clover: won with three stems
+ok 360x640 Clover: no jump when the win starts (23 frames before the move, off by 0.0%)
+ok 360x640 Clover: Solved with 3 stems. It can be done in 2.
+ok 360x640 Clover: the plant's top (249) stays under the words (99), sum said 231
+ok 360x640 Clover: and inside the sides (18 to 341 of 360)
+ok 360x640 Clover: the words keep clear of the goals; a step is 33.7
+ok 844x390 Clover: two stems do not do it
+ok 844x390 Clover: won with three stems
+ok 844x390 Clover: no jump when the win starts (21 frames before the move, off by 0.0%)
+ok 844x390 Clover: Solved with 3 stems. It can be done in 2.
+ok 844x390 Clover: the plant's top (185) stays under the words (63), sum said 175
+ok 844x390 Clover: and inside the sides (336 to 506 of 844)
+ok 844x390 Clover: the words keep clear of the goals; a step is 33.7
+ok 1440x900 Clover: two stems do not do it
+ok 1440x900 Clover: won with three stems
+ok 1440x900 Clover: no jump when the win starts (21 frames before the move, off by 0.0%)
+ok 1440x900 Clover: Solved with 3 stems. It can be done in 2.
+ok 1440x900 Clover: the plant's top (428) stays under the words (145), sum said 405
+ok 1440x900 Clover: and inside the sides (523 to 915 of 1440)
+ok 1440x900 Clover: the words keep clear of the goals; a step is 33.7
+ok wide: no console errors 
+exit 0
