@@ -1,0 +1,12 @@
+added 2 packages in 1s
+ok all fifteen are solved
+ok Tab goes from the last pot to the counter
+ok spoken: Buds copy your twig. Aim for day 3.
+ok spoken: The next stem starts here.
+ok spoken: The next stem is painted. 1 of 3 drops
+ok the keyboard gets as far as the last one
+ok the last one by touch
+ok and back on the counter
+ok no ending from a day
+ok no console errors
+exit 0
