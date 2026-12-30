@@ -1,0 +1,7 @@
+added 2 packages in 2s
+ok 5: how far it gets is lit, the drop has its ring: Fill every drop. Branch on its way. A stem is missing.
+ok words in two rows, clear of the goals
+ok Branch on its way. A stem is missing. The plant is shown on day 2
+   plant size 48
+ok no console errors
+exit 0
