@@ -1,0 +1,9 @@
+added 2 packages in 3s
+ok over midnight the solved plant moves beside the new pot
+ok 04M- 05T+ 06W-*
+ok the next visit draws nothing again
+ok two places for days in the storage: 5|open|2 5|shut|2 5|shut|3 5|shut|4 arch arches arms day eve fork larch reed stair
+ok Enter on a tag opens its day
+ok and the focus comes back to the tag: tag-1
+ok no console errors
+exit 0
