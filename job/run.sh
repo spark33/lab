@@ -1,4 +1,4 @@
-export PARTS=step PIECE=3
+export PARTS=wlook390
 [ -n "$LIFE" ] && { mkdir -p out; npm i playwright 2>&1 | tail -1; timeout 280 node life-test.js; echo "exit $?"; exit 0; }
 [ -n "$WKDAY" ] && { mkdir -p out; npm i playwright 2>&1 | tail -1; npx playwright install --with-deps webkit > /dev/null 2>&1; timeout 280 node wk-day.js; echo "exit $?"; exit 0; }
 [ "$LIST" = old ] && cp first14.js play/daily.js # parts that need certain puzzles run on the first fourteen, kept as a fixture
