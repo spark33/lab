@@ -1,0 +1,13 @@
+added 2 packages in 1s
+ok a stroke along a painted stem changes nothing
+ok it shakes and says so: Fill every drop. Spare the nest. This stem stays.
+ok the answer: clear of the goals, 2 rows: Fill every drop. Spare the nest. This stem stays.
+ok a stroke that goes along them and paints a stem gets no such answer
+ok no line about the nest before one breaks
+ok the first broken nest says it can be tapped
+ok with a broken nest: clear of the goals, 2 rows: Fill every drop. Spare the nest. Tap the nest to see why.
+ok a tap on it lights the way, the line goes, the drawing stays: Fill every drop. Spare the nest.
+ok a hint has the line to itself: Fill every drop. Spare the nest. One stem is missing.
+ok it is not said again
+ok no console errors
+exit 0
