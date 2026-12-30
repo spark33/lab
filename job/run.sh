@@ -1,4 +1,4 @@
-export PARTS=lost
+export PARTS=next
 [ "$LIST" = old ] && cp first14.js play/daily.js # parts that need certain puzzles run on the first fourteen, kept as a fixture
 mkdir -p out; npm i playwright 2>&1 | tail -1
 for f in play/scene.js play/game.js play/shelf.js play/today.js daily-test.js; do [ -f $f ] && { cp $f /tmp/x.mjs; node --check /tmp/x.mjs || exit 3; }; done
