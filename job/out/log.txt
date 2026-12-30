@@ -1,0 +1,20 @@
+added 2 packages in 1s
+ok Bent Grass, one stem to the right: on day 3 a stem would go underground
+ok a dull thud
+ok its tip goes into the soil and throws 6 crumbs
+ok the crumbs are gone, the stub stays
+ok the stub is not counted as a stem
+ok day 2: it has not stopped yet
+ok day 3: there it is again
+ok Undo takes it away
+ok Bamboo: a stem that hits a stone still stops at the stone, without crumbs
+ok reduced motion: the stub without crumbs
+ok Elder: a tap on a stem of the plant lights that stem and the second painted stem: A1
+ok on the pot
+ok and says so
+ok another stem: the first painted stem
+ok nothing is edited
+ok an edit ends the light
+ok Rowan: a stem grown by the white bud lights the white twig's stem
+ok stop: no console errors 
+exit 0
