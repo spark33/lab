@@ -1,0 +1,21 @@
+PASS send: 390 up: the main button asks for the card {"phase":"ready","wave":3,"go":"Use upgrade","box":[51,211,781,831],"skip":[224,339,781,831],"hand":1,"n":1,"wait":false}
+PASS send: 390 up: the card is used, nothing sent {"phase":"ready","wave":3,"go":"Send wave 4","box":[223,341,781,831],"skip":null,"hand":0,"n":1,"wait":false}
+PASS send: 390 up: Send stands clear of the last button, on the screen {"old":[51,211,781,831],"now":[223,341,781,831],"over":-12}
+PASS send: 390 up: three late taps where the last button stood send nothing {"phase":"ready","wave":3,"go":"Send wave 4","box":[223,341,781,831],"skip":null,"hand":0,"n":1,"wait":false}
+PASS send: 390 up: one tap on Send sends {"phase":"wave","wave":4,"go":"Send wave 5","box":null,"skip":null,"hand":0,"n":1,"wait":false}
+PASS send: 390 up wave 12: the main button asks for the card {"phase":"ready","wave":11,"go":"Use upgrade","box":[51,211,781,831],"skip":[224,339,781,831],"hand":1,"n":1,"wait":false}
+PASS send: 390 up wave 12: the card is used, nothing sent {"phase":"ready","wave":11,"go":"Send wave 12","box":[223,349,781,831],"skip":null,"hand":0,"n":1,"wait":false}
+PASS send: 390 up wave 12: Send stands clear of the last button, on the screen {"old":[51,211,781,831],"now":[223,349,781,831],"over":-12}
+PASS send: 390 up wave 12: three late taps where the last button stood send nothing {"phase":"ready","wave":11,"go":"Send wave 12","box":[223,349,781,831],"skip":null,"hand":0,"n":1,"wait":false}
+PASS send: 390 up wave 12: one tap on Send sends {"phase":"wave","wave":12,"go":"Send wave 13","box":null,"skip":null,"hand":0,"n":1,"wait":false}
+PASS send: 390 tower: the main button asks for the card {"phase":"ready","wave":3,"go":"Place your Hook","box":[35,228,781,831],"skip":[241,355,781,831],"hand":1,"n":1,"wait":false}
+PASS send: 390 tower: the card is used, nothing sent {"phase":"ready","wave":3,"go":"Send wave 4","box":[240,358,781,831],"skip":null,"hand":0,"n":2,"wait":false}
+PASS send: 390 tower: Send stands clear of the last button, on the screen {"old":[35,228,781,831],"now":[240,358,781,831],"over":-12}
+PASS send: 390 tower: three late taps where the last button stood send nothing {"phase":"ready","wave":3,"go":"Send wave 4","box":[240,358,781,831],"skip":null,"hand":0,"n":2,"wait":false}
+PASS send: 390 tower: one tap on Send sends {"phase":"wave","wave":4,"go":"Send wave 5","box":null,"skip":null,"hand":0,"n":2,"wait":false}
+PASS send: 390 tower wave 12: the main button asks for the card {"phase":"ready","wave":11,"go":"Place your Hook","box":[74,189,791,821],"skip":[241,355,781,831],"hand":1,"n":1,"wait":false}
+PASS send: 390 tower wave 12: the card is used, nothing sent {"phase":"ready","wave":11,"go":"Send wave 12","box":[240,366,781,831],"skip":null,"hand":0,"n":2,"wait":false}
+PASS send: 390 tower wave 12: Send stands clear of the last button, on the screen {"old":[35,228,781,831],"now":[240,366,781,831],"over":-12}
+PASS send: 390 tower wave 12: three late taps where the last button stood send nothing {"phase":"ready","wave":11,"go":"Send wave 12","box":[240,366,781,831],"skip":null,"hand":0,"n":2,"wait":false}
+PASS send: 390 tower wave 12: one tap on Send sends {"phase":"wave","wave":12,"go":"Send wave 13","box":null,"skip":null,"hand":0,"n":2,"wait":false}
+part send exit 0
