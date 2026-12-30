@@ -1,0 +1,3 @@
+added 2 packages in 3s
+ok walk: no console errors 
+exit 0
