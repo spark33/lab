@@ -1,0 +1,9 @@
+added 2 packages in 2s
+ok 390 evening: 7 tags of 52.0 px, on the screen
+ok 390 evening: 20.8 px of tomorrow's tag, up to 387.4 of 390
+ok 390 missed: 7 tags of 52.0 px, on the screen
+ok 390 first: 1 tags of 52.0 px, on the screen
+ok 390 first: 20.8 px of tomorrow's tag, up to 231.4 of 390
+ok 390 over: 7 tags of 52.0 px, on the screen
+ok no console errors
+exit 0
