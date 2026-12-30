@@ -1,0 +1,24 @@
+[4,0.8716666666666666,false,1]
+[2,0.8716666666666666,false,2]
+[5,0.8716666666666666,false,2]
+empty5@360x640 ms 7982 {"st":"play","calls":62,"tris":50994,"clash":false}
+empty2@360x640 ms 7982 {"st":"play","calls":50,"tris":44058,"clash":false}
+empty4@360x640 ms 7983 {"st":"play","calls":72,"tris":49530,"clash":false}
+[6,0.8716666666666666,false,1]
+[8,0.8716666666666666,false,2]
+[7,0.8716666666666666,false,3]
+empty6@360x640 ms 7750 {"st":"play","calls":75,"tris":64290,"clash":false}
+empty8@360x640 ms 8340 {"st":"play","calls":104,"tris":78456,"clash":false}
+empty7@360x640 ms 8355 {"st":"play","calls":92,"tris":70314,"clash":false}
+[11,0.8716666666666666,false,2]
+empty11@360x640 ms 6662 {"st":"play","calls":44,"tris":43938,"clash":false}
+[10,0.8716666666666666,false,2]
+[12,0.8716666666666666,false,3]
+empty12@360x640 ms 7990 {"st":"play","calls":88,"tris":69510,"clash":false}
+empty10@360x640 ms 8615 {"st":"play","calls":122,"tris":89922,"clash":false}
+[14,0.8716666666666666,false,6]
+empty14@360x640 ms 5750 {"st":"play","calls":116,"tris":74338,"clash":false}
+[8,0.945,false,2]
+[14,0.945,false,5]
+empty8 ms 7329 {"st":"play","calls":104,"tris":78456,"clash":false}
+empty14 ms 7637 {"st":"play","calls":116,"tris":74338,"clash":false}
