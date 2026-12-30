@@ -1,0 +1,6 @@
+added 2 packages in 1s
+  pot scale 0.7997037037037038 first picture 1889
+ok 390: all at least 44 px and on the screen, a tag is 52.0 x 56.2: []
+ok 390: none overlap 
+ok no console errors
+exit 0
