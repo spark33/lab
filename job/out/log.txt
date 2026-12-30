@@ -1,0 +1,7 @@
+added 2 packages in 1s
+sw.js fits
+FAIL oslow page.reload: Timeout 60000ms exceeded.
+Call log:
+  - waiting for navigation until "load"
+
+    at /home/runner/work/lab/lab/job/off-test.js:26:99
