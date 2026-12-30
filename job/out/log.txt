@@ -1,0 +1,21 @@
+added 2 packages in 3s
+ok 390x844: an empty pot doesn't say it
+ok 390x844: the first stem brings it, clear of the goals: Fill every drop. Tap a branch to see its stem.
+ok 390x844: it stays
+ok 390x844: a tap on a branch lights the one stem it copies: A0
+ok 390x844: the line goes, the drawing stays
+ok 390x844: and doesn't come back
+ok 360x640: an empty pot doesn't say it
+ok 360x640: the first stem brings it, clear of the goals: Fill every drop. Tap a branch to see its stem.
+ok 360x640: it stays
+ok 360x640: a tap on a branch lights the one stem it copies: A0
+ok 360x640: the line goes, the drawing stays
+ok 360x640: and doesn't come back
+ok 844x390: an empty pot doesn't say it
+ok 844x390: the first stem brings it, clear of the goals: Fill every drop. Tap a branch to see its stem.
+ok 844x390: it stays
+ok 844x390: a tap on a branch lights the one stem it copies: A0
+ok 844x390: the line goes, the drawing stays
+ok 844x390: and doesn't come back
+ok ask: no console errors 
+exit 0
