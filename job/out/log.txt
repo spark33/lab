@@ -1,0 +1,13 @@
+added 2 packages in 1s
+Horsetail: 2 answers, Hawthorn: 6
+ok Horsetail: every answer has a tip without a bud
+ok Hawthorn: every answer has a bud on a joint
+ok no stem to spare on the first four, Horsetail and Hawthorn
+ok Clover: one twig wins: 1, in 1 ways to set its buds
+ok Elder: one twig wins: 1, in 2 ways to set its buds
+ok Horsetail: no third stem, and two stems with two buds do not win
+ok taking the bud off wins
+ok Hawthorn: no fourth stem, and the hook alone does not win
+ok a bud on the joint wins
+ok count: no console errors 
+exit 0
