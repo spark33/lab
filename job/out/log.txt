@@ -1,0 +1,9 @@
+added 2 packages in 2s
+sw.js fits
+ok safari onew: a new version shows at the first opening online
+ok safari onew: the old copy is thrown away
+FAIL onew page.reload: Could not connect to localhost: Connection refused
+Call log:
+  - waiting for navigation until "load"
+
+    at /home/runner/work/lab/lab/job/off-test.js:28:259
