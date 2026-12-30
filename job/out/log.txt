@@ -1,0 +1,30 @@
+added 2 packages in 1s
+ok an empty pot
+ok 390x844 Reed: a long stroke paints one stem and wins
+ok 390x844 Reed: and nothing shakes or complains
+ok 390x844 Reed: 1 stem, the fewest possible. The pot gets a gold rim.
+ok 390x844 Reed: the plant's top (252) stays under the words (130), sum said 221
+ok 390x844 Reed: and inside the sides (125 to 256 of 390)
+ok 390x844 Reed: the words keep clear of the goals; a step is 60.0
+ok 360x640 Reed: a long stroke paints one stem and wins
+ok 360x640 Reed: and nothing shakes or complains
+ok 360x640 Reed: 1 stem, the fewest possible. The pot gets a gold rim.
+ok 360x640 Reed: the plant's top (168) stays under the words (100), sum said 144
+ok 360x640 Reed: and inside the sides (127 to 226 of 360)
+ok 360x640 Reed: the words keep clear of the goals; a step is 49.5
+ok 844x390 Reed: a long stroke paints one stem and wins
+ok 844x390 Reed: and nothing shakes or complains
+ok 844x390 Reed: 1 stem, the fewest possible. The pot gets a gold rim.
+ok 844x390 Reed: the plant's top (114) stays under the words (63), sum said 98
+ok 844x390 Reed: and inside the sides (389 to 451 of 844)
+ok 844x390 Reed: the words keep clear of the goals; a step is 60.0
+ok 1440x900 Reed: a long stroke paints one stem and wins
+ok 1440x900 Reed: and nothing shakes or complains
+ok 1440x900 Reed: 1 stem, the fewest possible. The pot gets a gold rim.
+ok 1440x900 Reed: the plant's top (263) stays under the words (146), sum said 227
+ok 1440x900 Reed: and inside the sides (641 to 789 of 1440)
+ok 1440x900 Reed: the words keep clear of the goals; a step is 60.0
+ok a long stroke the wrong way paints one stem, and nothing shakes
+ok a second stroke straight up wins
+ok win: no console errors 
+exit 0
