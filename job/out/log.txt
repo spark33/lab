@@ -1,0 +1,3 @@
+empty7@360x640 ms 6541 {"st":"play","calls":92,"tris":70314,"clash":false}
+empty7@844x390 ms 7209 {"st":"play","calls":95,"tris":70320,"clash":false}
+empty7 ms 7575 {"st":"play","calls":92,"tris":70314,"clash":false}
