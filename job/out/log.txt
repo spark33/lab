@@ -1,0 +1,5 @@
+added 2 packages in 1s
+sw.js fits
+ok safari obroken: the new version tried to be kept
+ok safari obroken: one file missing: the old copy stays whole and opens
+ok safari obroken: no errors 
