@@ -1,0 +1,11 @@
+added 2 packages in 1s
+level 8: 38 answers, level 10: 56 answers; with the old budgets 0 and 4
+FAIL Horsetail: every answer has a tip without a bud
+FAIL Hawthorn: every answer has a bud on a joint
+FAIL budgets 2 and 3, the fewest possible
+ok Horsetail: no third stem, and two stems with two buds do not win
+ok taking the bud off wins
+ok Hawthorn: no fourth stem, and the hook alone does not win
+ok a bud on the joint wins
+ok count: no console errors 
+exit 1
