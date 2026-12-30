@@ -1,0 +1,25 @@
+added 2 packages in 2s
+ok 390x844: six shadows, share of each place in %: Spruce 13.5 (45x157), Hawthorn 8.4 (70x98), Yew 20.2 (116x123), Dogwood 10.9 (112x70), Thistle 20.5 (125x120), Rowan 13.2 (125x98)
+ok 390x844: buttons, words and pots keep apart 
+ok 390x844: all of it inside the window []
+ok 390x844: touch areas Buy, $2.99 186x52, Not now 154x52, Restore 82x44
+ok 390x844: nothing to scroll
+ok 390x844: no console errors 
+ok no line before a press
+ok Buy shows the line and says it
+ok the line is really on the screen: 40.6%
+ok Restore too
+ok and nothing is asked from the network 
+ok a still page draws nothing in 6 s
+ok only its three buttons can be reached
+ok Not now lands on the shelf: #shelf&q=0
+ok with its nine plants
+ok a pot opens from there
+ok the address opens it from a level as well
+ok Back returns to the level
+ok from the shelf too; the keyboard walks Buy, $2.99,Not now,Restore
+ok Enter on Not now gives the keyboard to the shelf
+ok no console errors 
+ok without #offer no trace of it: a new player 
+ok without #offer no trace of it: nine solved 
+ok without #offer no trace of it: level 12 

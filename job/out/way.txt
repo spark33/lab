@@ -1,0 +1,18 @@
+ok no line before a press
+ok Buy shows the line and says it
+ok the line is really on the screen: 40.6%
+ok Restore too
+ok and nothing is asked from the network 
+ok a still page draws nothing in 6 s
+ok only its three buttons can be reached
+ok Not now lands on the shelf: #shelf&q=0
+ok with its nine plants
+ok a pot opens from there
+ok the address opens it from a level as well
+ok Back returns to the level
+ok from the shelf too; the keyboard walks Buy, $2.99,Not now,Restore
+ok Enter on Not now gives the keyboard to the shelf
+ok no console errors 
+ok without #offer no trace of it: a new player 
+ok without #offer no trace of it: nine solved 
+ok without #offer no trace of it: level 12 
