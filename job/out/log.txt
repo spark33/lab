@@ -1,0 +1,13 @@
+added 2 packages in 1s
+  at first {"least":15,"lost":0,"stands":[6],"takes":[1032,332],"first":1495} plants 3
+ok nothing stored: the first picture has fifteen pots: 15
+  later {"least":15,"lost":0,"stands":[6],"takes":[1032,332,626,668,638,664,463,692,698,602,575,394,414,511,409],"first":1495}
+ok fifteen plants, never fewer than fifteen pots, no plant went away: 15 15 0
+ok the next visit: fifteen pots at once, fifteen stored plants, none drawn again: 15 15 0, first picture after 544 ms
+ok a storage that never answers: the plants come all the same
+FAIL the last win, never on the shelf before: fifteen pots when the way ends: 0
+ok the ending starts with fifteen plants: 15
+ok and all stay for five more seconds: 15 15 15 0
+  ending {"least":15,"lost":0,"stands":[4],"takes":[377,339,360,453,434,350,476,462,353,467,418,384,369,465],"first":623}
+ok no console errors
+exit 1
