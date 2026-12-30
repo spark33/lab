@@ -1,0 +1,8 @@
+PASS hold: five waves played [5,"cards"]
+PASS hold: flags are buried in wave 6, no button, no pale flags [["wave",6,2],{"phase":"wave","offer":[[20,6,12,6,11],[300,5,1,2,2],[1,5,1,3,1]],"pale":0,"bury":null,"free":false,"say":"","buttons":["pause","speed","mute"]}]
+PASS hold: in a wave the only buttons are the three at the top ["pause","speed","mute"]
+FAIL hold: a buried flag is named on the field null
+PASS hold: the field runs slowly while a flag is held, at 1x and 2x, and normally after [0.0445,0.0167,0.0111,0.0444]
+PASS hold: the drag puts the flag on open road [[20,6,12,6,11],[6,11,false]]
+PASS hold: in a wave there is only field where card three comes up [[195,808],"c"]
+part hold exit 1
