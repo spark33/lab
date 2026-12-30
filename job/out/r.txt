@@ -1,0 +1,28 @@
+PASS small: 280x653 1-first-loss {"b":[{"t":"Try again","r":[43,529,131,579],"hit":true,"spill":false,"lines":2},{"t":"Easier run","r":[141,529,237,579],"hit":true,"spill":false,"lines":2}],"head":356,"key":278,"text":"You held until wave 1. Your Bow never fired: nobody walked into its ring.","W":280,"H":653}
+PASS small: 280x653 Try again works
+PASS small: 280x653 at the cards after wave 11 ["cards",11]
+PASS small: 280x653 2-late-loss {"b":[{"t":"Replay wave 12","r":[75,469,206,519],"hit":true,"spill":false,"lines":2},{"t":"Start over","r":[38,529,136,579],"hit":true,"spill":false,"lines":2},{"t":"Easier run","r":[146,529,242,579],"hit":true,"spill":false,"lines":2}],"head":296,"key":278,"text":"You held until wave 12. Most went to moths, which fly over ridges.","W":280,"H":653}
+PASS small: 280x653 Replay works
+PASS small: 280x653 4-won {"b":[{"t":"Keep going","r":[42,580,140,630],"hit":true,"spill":false,"lines":2},{"t":"New field","r":[150,580,238,630],"hit":true,"spill":false,"lines":2}],"head":385,"key":278,"text":"385 of them are part of the hill now. 7 windows still lit. Can you hold all ten?","W":280,"H":653}
+PASS small: 280x653 Keep going works
+PASS small: 280x653 6-loss-after-win {"b":[{"t":"Replay wave 16","r":[75,520,205,570],"hit":true,"spill":false,"lines":2},{"t":"Start over","r":[91,580,189,630],"hit":true,"spill":false,"lines":2}],"head":348,"key":278,"text":"You held until wave 16. One Bow never fired: nobody walked into its ring.","W":280,"H":653}
+PASS small: 280x653 Start over works
+PASS small: 360x640 1-first-loss {"b":[{"t":"Try again","r":[68,534,170,584],"hit":true,"spill":false,"lines":2},{"t":"Easier run","r":[181,534,292,584],"hit":true,"spill":false,"lines":2}],"head":382,"key":352,"text":"You held until wave 1. Your Bow never fired: nobody walked into its ring.","W":360,"H":640}
+PASS small: 360x640 Try again works
+PASS small: 360x640 at the cards after wave 11 ["cards",11]
+PASS small: 360x640 2-late-loss {"b":[{"t":"Replay wave 12","r":[42,473,193,523],"hit":true,"spill":false,"lines":2},{"t":"Start over","r":[204,473,318,523],"hit":true,"spill":false,"lines":2},{"t":"Easier run","r":[125,534,235,584],"hit":true,"spill":false,"lines":2}],"head":321,"key":356,"text":"You held until wave 12. Most went to moths, which fly over ridges.","W":360,"H":640}
+PASS small: 360x640 Replay works
+PASS small: 360x640 4-won {"b":[{"t":"Keep going","r":[66,567,181,617],"hit":true,"spill":false,"lines":2},{"t":"New field","r":[192,567,294,617],"hit":true,"spill":false,"lines":2}],"head":415,"key":356,"text":"385 of them are part of the hill now. 7 windows still lit. Can you hold all ten?","W":360,"H":640}
+PASS small: 360x640 Keep going works
+PASS small: 360x640 6-loss-after-win {"b":[{"t":"Replay wave 16","r":[42,567,192,617],"hit":true,"spill":false,"lines":2},{"t":"Start over","r":[203,567,318,617],"hit":true,"spill":false,"lines":2}],"head":415,"key":352,"text":"You held until wave 16. One Bow never fired: nobody walked into its ring.","W":360,"H":640}
+PASS small: 360x640 Start over works
+PASS small: 320x568 1-first-loss {"b":[{"t":"Try again","r":[48,444,150,494],"hit":true,"spill":false,"lines":2},{"t":"Easier run","r":[161,444,272,494],"hit":true,"spill":false,"lines":2}],"head":271,"key":318,"text":"You held until wave 1. Your Bow never fired: nobody walked into its ring.","W":320,"H":568}
+PASS small: 320x568 Try again works
+PASS small: 320x568 at the cards after wave 11 ["cards",11]
+PASS small: 320x568 2-late-loss {"b":[{"t":"Replay wave 12","r":[85,383,235,433],"hit":true,"spill":false,"lines":2},{"t":"Start over","r":[42,444,156,494],"hit":true,"spill":false,"lines":2},{"t":"Easier run","r":[167,444,278,494],"hit":true,"spill":false,"lines":2}],"head":230,"key":318,"text":"You held until wave 12. Most went to moths, which fly over ridges.","W":320,"H":568}
+PASS small: 320x568 Replay works
+PASS small: 320x568 4-won {"b":[{"t":"Keep going","r":[46,495,161,545],"hit":true,"spill":false,"lines":2},{"t":"New field","r":[172,495,274,545],"hit":true,"spill":false,"lines":2}],"head":323,"key":318,"text":"385 of them are part of the hill now. 7 windows still lit. Can you hold all ten?","W":320,"H":568}
+PASS small: 320x568 Keep going works
+PASS small: 320x568 6-loss-after-win {"b":[{"t":"Replay wave 16","r":[85,434,235,484],"hit":true,"spill":false,"lines":2},{"t":"Start over","r":[103,495,217,545],"hit":true,"spill":false,"lines":2}],"head":262,"key":318,"text":"You held until wave 16. One Bow never fired: nobody walked into its ring.","W":320,"H":568}
+PASS small: 320x568 Start over works
+part small exit 0
