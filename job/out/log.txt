@@ -1,0 +1,9 @@
+added 2 packages in 1s
+Fill every drop. It grew into the soil. 1
+Fill every drop. All stems used. Tap one to remove it. 1
+ok the soil line comes once
+ok clear of the goals
+ok and goes with the next change
+ok not a second time
+ok soil: no console errors 
+exit 0
