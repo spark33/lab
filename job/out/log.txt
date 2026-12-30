@@ -1,0 +1,4 @@
+spent11 ms 7527 {"st":"play","calls":54,"tris":61472,"clash":false}
+spent8@360x640 ms 10257 {"st":"play","calls":117,"tris":104708,"clash":false}
+spent14 ms 10254 {"st":"play","calls":126,"tris":90768,"clash":false}
+spent2 ms 5747 {"st":"play","calls":62,"tris":52830,"clash":false}
