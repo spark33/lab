@@ -1,0 +1,30 @@
+added 2 packages in 1s
+ok 390x844: a stem is left: nothing
+ok 390x844: the last stem brings it, clear of the plant's things: Fill every drop. All stems used. Tap one to remove it.
+ok 390x844: read out too: 0 of 2 drops. All stems used. Tap one to remove it.
+ok 390x844: still there after a reload
+ok 390x844: a tap takes the stem away, and the line
+ok 390x844: known now, not said again: Fill every drop. Every bud grows your twig again.
+ok 390x844: but a stroke too many gets it
+ok 390x844: gone with the next change
+ok 390x844: the last stem of an answer brings no such line
+ok 360x640: a stem is left: nothing
+ok 360x640: the last stem brings it, clear of the plant's things: Fill every drop. All stems used. Tap one to remove it.
+ok 360x640: read out too: 0 of 2 drops. All stems used. Tap one to remove it.
+ok 360x640: still there after a reload
+ok 360x640: a tap takes the stem away, and the line
+ok 360x640: known now, not said again: Fill every drop. Every bud grows your twig again.
+ok 360x640: but a stroke too many gets it
+ok 360x640: gone with the next change
+ok 360x640: the last stem of an answer brings no such line
+ok 844x390: a stem is left: nothing
+ok 844x390: the last stem brings it, clear of the plant's things: Fill every drop. All stems used. Tap one to remove it.
+ok 844x390: read out too: 0 of 2 drops. All stems used. Tap one to remove it.
+ok 844x390: still there after a reload
+ok 844x390: a tap takes the stem away, and the line
+ok 844x390: known now, not said again: Fill every drop. Every bud grows your twig again.
+ok 844x390: but a stroke too many gets it
+ok 844x390: gone with the next change
+ok 844x390: the last stem of an answer brings no such line
+ok spent: no console errors 
+exit 0
