@@ -1,0 +1,4 @@
+added 2 packages in 3s
+ok 360x640: every button at least 44 px and on screen
+ok sizes1: no console errors 
+exit 0
