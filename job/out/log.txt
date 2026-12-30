@@ -1,0 +1,17 @@
+added 2 packages in 2s
+ok the graphics card is lost
+ok no painting blind while it is gone
+ok the picture comes back (119427 and 119427 bytes)
+ok the plant is still there
+ok painting works again
+ok and the plant grows
+ok after 4 s in the background the days go on where they were: day 1
+ok and run to the end
+ok one stem, finger still down
+ok the address bar comes in: the stroke stays
+ok and goes on under the finger
+ok then the buttons move up into the smaller window
+ok touches land where the picture is
+ok and strokes too
+ok lost: no console errors 
+exit 0
