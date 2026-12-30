@@ -1,0 +1,8 @@
+added 2 packages in 2s
+ok safari day: the shelf stands
+ok safari day: the pot opens the day
+ok safari day: hints stop before the last one: 6
+ok safari day: the last stem by hand wins
+ok safari day: solved on the shelf: Today, Tue 5 Jan, solved in 3 stems
+ok safari day: no errors 
+exit 0
