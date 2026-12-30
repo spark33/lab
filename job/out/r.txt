@@ -1,0 +1,10 @@
+PASS desk: mouse drags the ring [[5,6],[5,3]]
+wave 1 cards 10 1 1 drawn 43s
+wave 2 cards 10 2 2 drawn 43s
+wave 3 cards 10 3 3 drawn 43s
+wave 4 cards 10 4 4 drawn 74s
+wave 5 cards 10 5 5 drawn 111s
+wave 6 cards 10 6 6 drawn 111s
+wave 7 cards 10 7 7 drawn 128s
+PASS desk: seven waves drawn
+exit 0
