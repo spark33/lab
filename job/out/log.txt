@@ -1,0 +1,19 @@
+added 2 packages in 1s
+ok nothing is drawn for 2.5 s after the last movement
+ok then everything with eyes blinks
+ok a blink costs 5 frames
+ok and the eyes are open again
+ok a tap on the pot squashes it by 4.3%
+ok and it springs back
+ok the bird looks where the plant grows
+ok petals fly after a win (24)
+ok they are gone at the end and the faces are glad
+ok reduced motion: nothing is drawn in 8 s
+ok reduced motion: no blink, squash or petals (0 0 0)
+ok 15 pictures stored by the old look
+ok all taken again in the new one
+ok all fifteen plants stand there (15,15,45)
+ok the save is untouched
+ok and the next time they come from the store
+ok no console errors 
+exit 0
