@@ -34,6 +34,15 @@
     n08: 'arms',      // a horn on each side
     n09: 'yew',       // a honeycomb
     s04: 'fork',      // one long boom
+    p01: 'larch',     // a candlestick
+    p02: 'lantern',   // two umbrellas
+    p03: 'stair',     // a garden gate
+    p04: 'arches',    // a lightning bolt
+    p05: 'spruce',    // half a fir
+    p06: 'dogwood',   // antlers
+    p07: 'larch',     // a rocket with two boosters
+    p08: 'thistle',   // a cactus
+    t01: 'rowan',     // a parasol
   };
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
