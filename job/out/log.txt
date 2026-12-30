@@ -1,0 +1,33 @@
+added 2 packages in 1s
+ok seven tags, today last: 06W+ 07T+ 08F+ 09S- 10S+ 11M+ 12T-*
+ok Monday 11 January, solved | Saturday 9 January, not solved | Today, Tuesday 12 January, not solved
+ok yesterday's plant stands there: Yesterday, Mon 11 Jan, solved in 3 stems, the fewest
+ok Today Tue 12 Jan
+ok draws in 3 s (one wiggle at most): 0
+ok a tap on it: the finished view of the 11th, #day=2027-01-12&past=2027-01-11
+  words: 3 stems, the fewest possible.
+ok Back returns to the shelf
+ok the tag of the 6th opens its finished view
+ok also after a reload
+ok the missed 9th can be played
+  words: 5 stems, the fewest possible.
+ok and lands on its tag: 06W+ 07T+ 08F+ 09S+ 10S+ 11M+ 12T-*
+ok today's tag opens today
+ok a Monday has the week before it: 05T+ 06W+ 07T- 08F+ 09S- 10S+ 11M-*
+ok solved with hints: no gold rim, Yesterday, Sun 10 Jan, solved in 5 stems
+ok yesterday missed: the plant of the 4th stays; three tags: Mon 4 Jan, solved in 3 stems, the fewest 04M+ 05T- 06W-*
+ok the first day has one tag
+ok 17 January: 11M+ 12T+ 13W- 14T+ 15F+ 16S+ 17S+*
+ok 17: Today Sun 17 Jan
+ok 17: the plant of the 16th stands there
+ok 18 January: 11M+ 12T+ 13W- 14T+ 15F+ 16S+ 17S+
+ok 18: That was the last twig. You can still play these seven.
+ok 18: the plant of the 17th stands there
+ok the missed 13th can still be played
+ok the last plant opens
+ok the address of today opens no repeated day
+ok 25 January: 11M+ 12T+ 13W- 14T+ 15F+ 16S+ 17S+
+ok 25: That was the last twig. You can still play these seven.
+ok 25: the plant of the 17th stands there
+ok no console errors
+exit 0
