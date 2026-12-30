@@ -1,4 +1,4 @@
-export PART=ooff ENGINE=webkit
+export PART=oslow ENGINE=webkit
 # go=PART=ooff ENGINE=chrome
 mkdir -p out; npm i playwright 2>&1 | tail -1; [ "$ENGINE" = webkit ] && npx playwright install --with-deps webkit > /dev/null 2>&1
 python3 stamp.py --check || exit 4
