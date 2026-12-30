@@ -1,0 +1,4 @@
+added 2 packages in 1s
+ok 1440x900: every button at least 44 px and on screen
+ok desk: no console errors 
+exit 0
