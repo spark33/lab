@@ -1,0 +1,9 @@
+added 2 packages in 2s
+ok 390 shelf: 7 touch areas, days apart, on the screen, at least 40 px 
+ok 390 level 1: 11 touch areas, days apart, on the screen, at least 40 px 
+ok 390 level 4: 9 touch areas, days apart, on the screen, at least 40 px 
+ok 390 level 6: 10 touch areas, days apart, on the screen, at least 40 px 
+ok 390 level 13: 11 touch areas, days apart, on the screen, at least 40 px 
+ok 390 daily pot: 10 touch areas, days apart, on the screen, at least 40 px 
+ok no console errors
+exit 0
