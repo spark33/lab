@@ -1,0 +1,5 @@
+added 2 packages in 2s
+sw.js fits
+FAIL safari oinstall: the whole game is kept, 0 files
+FAIL oinstall page.evaluate: TypeError: undefined is not an object (evaluating '(await c.match('./' + f)).arrayBuffer')
+    at /home/runner/work/lab/lab/job/off-test.js:20:16
