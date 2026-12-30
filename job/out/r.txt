@@ -1,0 +1,12 @@
+PASS first: thumb drags the ring [[5,6],[5,3]]
+PASS first: wave one starts
+PASS first: cards shown
+PASS first: a ridge of bodies can hold a tower after wave one [[5,3]]
+PASS first: kiln hint is true "The kiln burns bodies to nothing, so it builds no ridge. Drag its flag onto the road."
+PASS first: tap builds a tower on it
+PASS first: kiln flag clear of the bow flag 7
+PASS first: sling flag clear of the rest [2.23606797749979,3,"What the sling kills piles up at its flag. Drag it where you want a ridge."]
+PASS first: hook flag clear of the rest [2,4,"The hook drags them to its flag, and they pile up there. Put it where you want a ridge."]
+PASS first: frost flag clear of the rest [2,5,"Frost kills nothing, so it builds no ridge. Drag its flag to where another tower shoots."]
+PASS first: bow flag clear of the rest [2,6,"Each tower has its own flag. Drag this one where you want a ridge."]
+part first exit 0
