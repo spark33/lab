@@ -1,0 +1,23 @@
+added 2 packages in 1s
+ok 390x844 two stems used: its own line stays
+ok 390x844 a stroke too many: Fill every drop. All stems used. Tap a stem to remove it. (rows 2)
+ok 390x844 gone with the next change
+ok 390x844 beside the bud: nothing
+ok 390x844 well above the bud: nothing
+ok 390x844 its tip: turned white, {"0,1":"B"}
+ok 360x640 two stems used: its own line stays
+ok 360x640 a stroke too many: Fill every drop. All stems used. Tap a stem to remove it. (rows 2)
+ok 360x640 gone with the next change
+ok 360x640 beside the bud: nothing
+ok 360x640 well above the bud: nothing
+ok 360x640 its tip: turned white, {"0,1":"B"}
+ok 844x390 two stems used: its own line stays
+ok 844x390 a stroke too many: Fill every drop. All stems used. Tap a stem to remove it. (rows 2)
+ok 844x390 gone with the next change
+FAIL 844x390 beside the bud: nothing
+FAIL 844x390 well above the bud: nothing
+ok 844x390 its tip: turned white, {"0,1":"B"}
+ok Thistle: the middle of a stem still removes the stem
+ok Reed: solved as before
+ok tip: no console errors 
+exit 1
