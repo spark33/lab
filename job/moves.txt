@@ -1,0 +1,65 @@
+tap 530 1535
+wait 2
+drag 390 700 332 810
+tap 390 1610
+wait 9.6
+drag 328 790 625 765
+wait 1
+wait 15
+wait 10
+tap 390 1250
+wait 3
+wait 1
+tap 331 920
+wait 1
+tap 235 1610
+wait 2
+tap 390 1610
+wait 6
+wait 6
+wait 20
+tap 390 1300
+wait 2
+tap 625 730
+wait 1
+tap 235 1610
+wait 2
+drag 721 740 600 700
+wait 1
+tap 390 1610
+wait 12
+drag 600 680 350 730
+drag 643 710 400 730
+wait 1
+wait 15
+wait 12
+tap 390 1300
+wait 2
+tap 444 662
+wait 1
+tap 330 1610
+wait 2
+drag 355 625 272 710
+drag 421 640 400 860
+wait 1
+tap 390 1610
+wait 9
+wait 9
+drag 267 712 560 650
+drag 366 889 690 780
+wait 1
+shot i0
+wait 8
+shot i1
+wait 25
+shot i2
+tap 390 1300
+wait 1
+tap 444 662
+wait 1
+shot i3
+tap 390 1610
+wait 12
+shot i4
+wait 25
+shot i5
