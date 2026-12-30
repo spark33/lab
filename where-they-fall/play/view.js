@@ -254,6 +254,8 @@ function titleTex() { const c = document.createElement('canvas'), cw = 1000, ch 
   V.solid = s => { const px = V.cellPx(), out = [];
     for (let c = 0; c < G.N; c++) if (!s.rock[c] && s.heft[c] >= G.RIDGE) { const x = G.X(c), z = G.Y(c), p = V.project(x, z); out.push([p[0] - .5 * px, p[0] + .5 * px, V.project(x, z - .45)[1], V.project(x, z + .45)[1]]); }
     for (const t of s.towers) { const x = G.X(t.c), z = G.Y(t.c), h = sampleH(x, z), p = V.project(x, z, h); out.push([p[0] - .6 * px, p[0] + .6 * px, V.project(x, z, h + 1.7)[1], p[1] + .25 * px]); if (t.type !== 'drum') { const g = sampleH(t.mx, t.my), f = V.project(t.mx, t.my, g); out.push([f[0] - .25 * px, f[0] + .55 * px, V.project(t.mx, t.my, g + 1.3)[1], f[1] + .25 * px]); } }
+    /* the small numbers that pair a flag with its tower, where badge() draws them */
+    for (const t of s.towers) if (V.num(s, t)) { const r = .28 * px * (t.id === V.sel ? 1.35 : 1), x = G.X(t.c), z = G.Y(t.c); for (const p of [V.project(x, z + .42, sampleH(x, z) + .12), V.project(t.mx + (V.slip(s, t) || -.36), t.my + .4, sampleH(t.mx, t.my) + .07)]) out.push([p[0] - r, p[0] + r, p[1] - r, p[1] + r]); }
     for (const g of s.cr) if (g.kind === 'giant' && !g.dead) { const v = vis.get(g.id) || g, p = V.project(v.x, v.y, sampleH(v.x, v.y) + 2.5); out.push([p[0] - px, p[0] + px, p[1] - .22 * px, p[1] + .22 * px]); } return out; };
   const words = () => [...document.querySelectorAll('.tag, #say')].filter(e => !e.hidden && e.offsetWidth).map(e => { const b = e.getBoundingClientRect(); return [b.left, b.right, b.top, b.bottom]; });
   /* a figure stays where it is written: over the head, at the shoulder, or further out on a chalk line. With no clear spot only the star is drawn, and the next hit tries again */
