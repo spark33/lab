@@ -1,0 +1,26 @@
+added 2 packages in 2s
+ok a new pot has no Undo
+ok 1 steps
+ok after a reload the drawing and its steps are there
+ok after the shelf too
+ok Undo gives drawing 0 back
+ok then it is grey
+ok and stays grey after a reload
+ok a word: 0 steps
+ok broken steps: 0 steps
+ok stems that hang nowhere: 0 steps
+ok no list at all: 0 steps
+ok null: 0 steps
+ok a step over the budget is dropped: 1 steps
+ok a step without the painted stems is dropped: 1 steps
+ok a long list is cut: 12 steps
+ok none: 0 steps
+ok solved: the kept steps are gone
+ok opened solved: no Undo
+ok Again starts without steps
+ok a level: one step
+ok there after a reload
+ok Undo takes the stem back, then it is grey
+ok only the last four pots keep steps: c,d,e,stair
+ok no console errors
+exit 0
