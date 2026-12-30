@@ -1,0 +1,20 @@
+added 2 packages in 1s
+ok with three solved the shelf opens
+ok three solved, the fourth open, eleven not yet
+  few [ true, true, true ] ms per picture [936,516,753,637,564,704,553,571]
+ok an old save with three stems on Clover, where two are allowed now: Clover, solved in 2 stems, the fewest
+ok Bent Grass, solved in 2 stems, the fewest
+ok a pot that is not open does nothing
+ok Clover opens in its end view with two stems
+ok 2 stems, the fewest possible.
+ok with Again and Next
+ok Back returns to the shelf
+ok the next one opens empty
+ok and can be painted
+ok the sign leads back
+ok Again works after coming from the shelf
+ok after Again the shelf still has the solved Bent Grass
+ok reload keeps the three
+ok and takes no picture again: 0
+ok no console errors
+exit 0
