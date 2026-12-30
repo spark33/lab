@@ -1,0 +1,9 @@
+added 2 packages in 1s
+sw.js fits
+ok ooff: the first level opens with the server gone
+ok ooff: Reed is won without a connection
+ok ooff: the pot of the day opens without a connection
+ok ooff: the solved plant is still there
+ok ooff: the lettering is there
+ok ooff: back online it opens as before
+ok ooff: no errors 
