@@ -1,0 +1,9 @@
+added 2 packages in 2s
+ok level=6 at 750: after the bar moves everything stands where a fresh page puts it: b-undo 13 643, b-clear 87 643, b-play 13 691, b-day0 95 691 | b-undo 13 643, b-clear 87 643, b-play 13 690, b-day0 95 690
+ok level=6 at 664: after the bar moves everything stands where a fresh page puts it: b-undo 20 565, b-clear 91 565, b-play 20 609, b-day0 99 609 | b-undo 20 565, b-clear 91 565, b-play 20 610, b-day0 99 610
+ok level=15 at 750: after the bar moves everything stands where a fresh page puts it: b-undo 13 643, b-clear 87 643, b-play 13 691, b-day0 95 691, b-card 9 430 | b-undo 13 643, b-clear 87 643, b-play 13 690, b-day0 95 690, b-card 9 430
+ok level=15 at 664: after the bar moves everything stands where a fresh page puts it: b-undo 20 565, b-clear 91 565, b-play 20 609, b-day0 99 609, b-card 16 362 | b-undo 20 565, b-clear 91 565, b-play 20 610, b-day0 99 610, b-card 16 362
+ok day=2027-01-05 at 750: after the bar moves everything stands where a fresh page puts it: b-undo 13 643, b-clear 87 643, b-play 13 691, b-day0 149 691, b-hint 161 643 | b-undo 13 643, b-clear 87 643, b-play 13 690, b-day0 149 690, b-hint 161 643
+ok day=2027-01-05 at 664: after the bar moves everything stands where a fresh page puts it: b-undo 20 565, b-clear 91 565, b-play 20 609, b-day0 151 609, b-hint 162 565 | b-undo 20 565, b-clear 91 565, b-play 20 610, b-day0 151 610, b-hint 162 565
+ok bar: no console errors 
+exit 0
