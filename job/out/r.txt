@@ -1,0 +1,25 @@
+NOTE press: two frames after the ridge took 601 ms
+PASS press: 390 seed 5 at 8 s: two or more flags under one ridge, one button [[5,4,3,29,"wave"],"Move 3 flags to the road",[[3,4,7],[1,5,9],[2,1,6]]]
+PASS press: 390 seed 5 at 8 s: one press never puts two flags on one cell while another is free [{"to":[4,7],"shared":false,"others":1,"met":true,"could":true},{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[1,6],"shared":false,"others":5,"met":true,"could":true}]
+PASS press: 390 seed 5 at 8 s: each goes where living creatures are still to walk [{"to":[4,7],"shared":false,"others":1,"met":true,"could":true},{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[1,6],"shared":false,"others":5,"met":true,"could":true}]
+NOTE press: two frames after the press took 1808 ms
+PASS press: 390 seed 5 at 8 s: the flags stand where the pale ones stood [[[1,5,9],[2,1,6],[3,4,7]],[[1,5,9],[2,1,6],[3,4,7]]]
+NOTE press: two frames after the ridge took 579 ms
+PASS press: 390 seed 5 at 14 s: two or more flags under one ridge, one button [[5,4,3,42,"wave"],"Move 3 flags to the road",[[3,4,7],[1,5,9],[2,4,9]]]
+PASS press: 390 seed 5 at 14 s: one press never puts two flags on one cell while another is free [{"to":[4,7],"shared":false,"others":1,"met":true,"could":true},{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,9],"shared":false,"others":5,"met":true,"could":true}]
+PASS press: 390 seed 5 at 14 s: each goes where living creatures are still to walk [{"to":[4,7],"shared":false,"others":1,"met":true,"could":true},{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,9],"shared":false,"others":5,"met":true,"could":true}]
+NOTE press: two frames after the press took 559 ms
+PASS press: 390 seed 5 at 14 s: the flags stand where the pale ones stood [[[1,5,9],[2,4,9],[3,4,7]],[[1,5,9],[2,4,9],[3,4,7]]]
+NOTE press: two frames after the ridge took 563 ms
+PASS press: 320 seed 52 at 11 s: two or more flags under one ridge, one button [[5,4,3,40,"wave"],"Move 3 flags to the road",[[3,4,7],[1,5,9],[2,4,8]]]
+PASS press: 320 seed 52 at 11 s: one press never puts two flags on one cell while another is free [{"to":[4,7],"shared":false,"others":1,"met":true,"could":true},{"to":[5,9],"shared":false,"others":2,"met":true,"could":true},{"to":[4,8],"shared":false,"others":5,"met":true,"could":true}]
+PASS press: 320 seed 52 at 11 s: each goes where living creatures are still to walk [{"to":[4,7],"shared":false,"others":1,"met":true,"could":true},{"to":[5,9],"shared":false,"others":2,"met":true,"could":true},{"to":[4,8],"shared":false,"others":5,"met":true,"could":true}]
+NOTE press: two frames after the press took 1141 ms
+PASS press: 320 seed 52 at 11 s: the flags stand where the pale ones stood [[[1,5,9],[2,4,8],[3,4,7]],[[1,5,9],[2,4,8],[3,4,7]]]
+NOTE press: two frames after the ridge took 857 ms
+PASS press: 1440 seed 52 at 18 s: two or more flags under one ridge, one button [[5,4,3,42,"wave"],"Move 3 flags to the road",[[3,4,7],[1,5,9],[2,4,9]]]
+PASS press: 1440 seed 52 at 18 s: one press never puts two flags on one cell while another is free [{"to":[4,7],"shared":false,"others":1,"met":true,"could":true},{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,9],"shared":false,"others":5,"met":true,"could":true}]
+PASS press: 1440 seed 52 at 18 s: each goes where living creatures are still to walk [{"to":[4,7],"shared":false,"others":1,"met":true,"could":true},{"to":[5,9],"shared":false,"others":3,"met":true,"could":true},{"to":[4,9],"shared":false,"others":5,"met":true,"could":true}]
+NOTE press: two frames after the press took 1009 ms
+PASS press: 1440 seed 52 at 18 s: the flags stand where the pale ones stood [[[1,5,9],[2,4,9],[3,4,7]],[[1,5,9],[2,4,9],[3,4,7]]]
+exit 0
