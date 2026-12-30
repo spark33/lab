@@ -1,0 +1,19 @@
+added 2 packages in 3s
+ok 390x844 Bramble: won with four stems, twelve high
+ok 390x844 Bramble: the plant's top (185) stays under the words (129), sum said 175
+ok 390x844 Bramble: and inside the sides (65 to 383 of 390)
+ok 390x844 Bramble: the words keep clear of the goals; a step is 31.2
+ok 360x640 Bramble: won with four stems, twelve high
+ok 360x640 Bramble: the plant's top (110) stays under the words (99), sum said 105
+ok 360x640 Bramble: and inside the sides (60 to 311 of 360)
+ok 360x640 Bramble: the words keep clear of the goals; a step is 26.0
+ok 844x390 Bramble: won with four stems, twelve high
+ok 844x390 Bramble: the plant's top (74) stays under the words (63), sum said 68
+ok 844x390 Bramble: and inside the sides (358 to 519 of 844)
+ok 844x390 Bramble: the words keep clear of the goals; a step is 32.5
+ok 1440x900 Bramble: won with four stems, twelve high
+ok 1440x900 Bramble: the plant's top (170) stays under the words (145), sum said 157
+ok 1440x900 Bramble: and inside the sides (573 to 943 of 1440)
+ok 1440x900 Bramble: the words keep clear of the goals; a step is 32.5
+ok tall: no console errors 
+exit 0
