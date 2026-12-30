@@ -1,0 +1,11 @@
+59s PASS new touch pile of 4 tap on the number, any flag chosen before [was, touched, got] 
+60s PASS new touch pile of 4 tap on the pole, any flag chosen before [was, touched, got] 
+61s PASS new touch pile of 4 tap on the cloth, any flag chosen before [was, touched, got] 
+68s PASS new touch pile of 4 drag by the number [was, touched, moved] 
+68s   moved right 8 of 8 ; landed within a cell of the finger 8
+70s PASS new touch pile of 4 drag by the pole [was, touched, moved] 
+70s   moved right 8 of 8 ; landed within a cell of the finger 8
+71s PASS new touch pile of 4 drag by the cloth [was, touched, moved] 
+71s   moved right 8 of 8 ; landed within a cell of the finger 8
+done, faults 0
+exit 0
