@@ -1,0 +1,6 @@
+spent8 ms 8221 {"st":"play","calls":117,"tris":104708,"clash":false}
+spent14 ms 9865 {"st":"play","calls":126,"tris":90768,"clash":false}
+spent10@360x640 ms 9866 {"st":"play","calls":132,"tris":114704,"clash":false}
+spent12 ms 7031 {"st":"play","calls":100,"tris":97758,"clash":false}
+spent11 ms 7526 {"st":"play","calls":54,"tris":61472,"clash":false}
+spent15@360x640 ms 8927 {"st":"play","calls":122,"tris":124212,"clash":false}
