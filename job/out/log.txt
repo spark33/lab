@@ -1,0 +1,24 @@
+added 2 packages in 2s
+ok first words: Paint a stem on the pot. Fill the drops.
+ok the name says 1 of 15
+ok the day row is hidden on an empty pot
+ok the ghost stroke plays by itself, 1905 ms after the first picture
+ok and paints nothing
+ok a tap in the middle of the pot plays the ghost stroke
+ok a tap on the wall plays it too
+ok a tap on an empty drop is answered by the drop alone
+ok touching the bud in the soil wiggles it together with the painted one
+ok touching the painted bud wiggles the one in the soil too
+ok a stroke up and to the left in the middle of the pot paints that stem at the bud
+ok the day row comes with the first stem
+ok and stands
+ok then the goal: Fill every drop.
+ok Clear hides the days again
+ok a stroke on the wall, up and to the right, paints that stem at the bud
+ok with a twig on the pot a stroke starts where the finger is; Reed has one stem only, so the count shakes
+ok and a stroke from the bud takes the old stem's place
+ok which Undo gives back
+ok and a tap on the wall no longer plays the ghost
+ok someone who has painted before is not shown the ghost by itself
+ok first: no console errors 
+exit 0
