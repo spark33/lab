@@ -1,0 +1,5 @@
+46s FAIL pile of 4 each tap takes its own flag [[1,901],[901,902],[902,903],[903,1]]
+100s FAIL pile of 6 each tap takes its own flag [[1,901],[901,902],[902,903],[903,904],[904,905],[905,1]]
+160s FAIL pile of 9 each tap takes its own flag [[1,901],[901,902],[902,903],[903,904],[904,905],[905,906],[906,907],[907,908],[908,1]]
+done, errors 3
+exit 1
