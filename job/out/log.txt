@@ -1,0 +1,11 @@
+added 2 packages in 1s
+webgl2 WebGL 2.0
+ok safari: three stems painted
+ok safari: the wrong answer tips a nest
+ok safari: Clear by touch
+ok safari: solved
+ok safari: the Skip tile comes up
+ok safari: the replay ends
+ok safari: Skip by touch
+ok safari: Again by touch
+ok safari: no errors 
