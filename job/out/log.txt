@@ -1,0 +1,31 @@
+added 2 packages in 1s
+ok 390x844 Clover: one stem does not do it
+ok 390x844 Clover: won with two stems
+ok 390x844 Clover: no jump when the win starts (19 frames before the move, off by 0.0%)
+ok 390x844 Clover: 2 stems, the fewest possible. The pot gets a gold rim.
+ok 390x844 Clover: the plant's top (430) stays under the words (129), sum said 404
+ok 390x844 Clover: and inside the sides (30 to 363 of 390)
+ok 390x844 Clover: the words keep clear of the goals; a step is 44.1
+ok 360x640 Clover: one stem does not do it
+ok 360x640 Clover: won with two stems
+ok 360x640 Clover: no jump when the win starts (18 frames before the move, off by 0.0%)
+ok 360x640 Clover: 2 stems, the fewest possible. The pot gets a gold rim.
+ok 360x640 Clover: the plant's top (277) stays under the words (99), sum said 255
+ok 360x640 Clover: and inside the sides (27 to 335 of 360)
+ok 360x640 Clover: the words keep clear of the goals; a step is 44.1
+ok 844x390 Clover: one stem does not do it
+ok 844x390 Clover: won with two stems
+ok 844x390 Clover: no jump when the win starts (26 frames before the move, off by 0.0%)
+ok 844x390 Clover: 2 stems, the fewest possible. The pot gets a gold rim.
+ok 844x390 Clover: the plant's top (200) stays under the words (63), sum said 188
+ok 844x390 Clover: and inside the sides (353 to 501 of 844)
+ok 844x390 Clover: the words keep clear of the goals; a step is 44.1
+ok 1440x900 Clover: one stem does not do it
+ok 1440x900 Clover: won with two stems
+ok 1440x900 Clover: no jump when the win starts (21 frames before the move, off by 0.0%)
+ok 1440x900 Clover: 2 stems, the fewest possible. The pot gets a gold rim.
+ok 1440x900 Clover: the plant's top (462) stays under the words (145), sum said 434
+ok 1440x900 Clover: and inside the sides (534 to 909 of 1440)
+ok 1440x900 Clover: the words keep clear of the goals; a step is 44.1
+ok wide: no console errors 
+exit 0
