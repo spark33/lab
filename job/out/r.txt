@@ -1,0 +1,51 @@
+PASS easy: 390 title fits, nothing overlaps [["Start",54,740,182,794,false],["Easier run",195,740,336,794,false],["Easier run: creatures have 35% less health.",50,812,340,831,false]]
+PASS easy: 390 HUD names it "Wave 1 of 15Easier run"
+PASS easy: 390 HUD fits, nothing overlaps [["Wave 1 of 15Easier run",13,11,114,49,false],["",124,13,201,48,false],["",250,8,294,52,false],["1×",294,8,338,52,false],["",338,8,382,52,false]]
+PASS easy: 390 creatures are softer 0.65
+390 got to [ 11, 'cards' ]
+PASS easy: 390 late HUD fits, nothing overlaps [["Wave 11 of 15Easier run",13,11,124,49,false],["",134,13,211,48,false],["",250,8,294,52,false],["1×",294,8,338,52,false],["",338,8,382,52,false]]
+PASS easy: 390 the save says which run it is "Carry on, wave 12 (easier)"
+PASS easy: 390 title with a save fits, nothing overlaps [["Start",54,673,182,727,false],["Easier run",195,673,336,727,false],["Carry on, wave 12 (easier)",50,740,340,794,false],["Easier run: creatures have 35% less health.",50,812,340,831,false]]
+PASS easy: 390 carried on as easier
+PASS easy: 390 easier loss offers "Replay wave 12,Start over,Normal run"
+You held until wave 12 of an easier run. Most went to moths, which fly over ridges.
+PASS easy: 390 easier loss fits, nothing overlaps [["The house is dark",63,513,327,559,false],["You held until wave 12 of an easier run. Most went to moths, which fly over ridges.",37,571,353,635,false],["Replay wave 12",34,648,209,698,false],["Start over",222,648,356,698,false],["Normal run",126,711,264,761,false],["Normal run: creatures have their full health.",56,775,334,812,false]]
+PASS easy: 390 no normal best from an easier run [null,null,null]
+PASS easy: 390 replay stays easier
+PASS easy: 390 easier win keeps its own record [null,null,6]
+PASS easy: 390 easier win fits, nothing overlaps [["You held till morning",46,513,344,559,false],["That was an easier run. 303 of them are part of the hill now. 6 windows still lit. Can you hold all ten?",37,571,353,635,false],["Keep going",61,648,195,698,false],["New field",208,648,329,698,false],["Normal run",126,711,264,761,false],["Normal run: creatures have their full health.",56,775,334,812,false]]
+Keep going,New field,Normal run | That was an easier run. 303 of them are part of the hill now. 6 windows still lit. Can you hold all ten?
+PASS easy: 390 Normal run is normal "Wave 1 of 15"
+PASS easy: 390 full health there 1
+PASS easy: 390 normal win keeps its own record [15,4,6]
+PASS easy: 390 does not compare with the easier one "0 of them are part of the hill now. 4 windows still lit. Can you hold all ten?"
+PASS easy: 390 New field stays normal
+PASS easy: 390 normal loss offers "Try again,Easier run"
+PASS easy: 390 normal loss fits, nothing overlaps [["The house is dark",63,598,327,643,false],["You held until wave 1. Your Bow never fired: nobody walked into its ring.",37,655,353,698,false],["Try again",63,711,184,761,false],["Easier run",197,711,327,761,false],["Easier run: creatures have 35% less health.",56,775,334,812,false]]
+PASS easy: 390 Easier run from a loss
+PASS easy: 320 title fits, nothing overlaps [["Start",19,466,147,520,false],["Easier run",160,466,301,520,false],["Easier run: creatures have 35% less health.",15,537,305,556,false]]
+PASS easy: 320 HUD names it "Wave 1 of 15Easier run"
+PASS easy: 320 HUD fits, nothing overlaps [["Wave 1 of 15Easier run",9,12,98,48,false],["",106,17,162,43,false],["",198,8,238,52,false],["1×",238,8,278,52,false],["",278,8,318,52,false]]
+PASS easy: 320 creatures are softer 0.65
+320 got to [ 11, 'cards' ]
+PASS easy: 320 late HUD fits, nothing overlaps [["Wave 11 of 15Easier run",9,12,107,48,false],["",115,17,171,43,false],["",198,8,238,52,false],["1×",238,8,278,52,false],["",278,8,318,52,false]]
+PASS easy: 320 the save says which run it is "Carry on, wave 12 (easier)"
+PASS easy: 320 title with a save fits, nothing overlaps [["Start",19,399,147,453,false],["Easier run",160,399,301,453,false],["Carry on, wave 12 (easier)",15,466,305,520,false],["Easier run: creatures have 35% less health.",15,537,305,556,false]]
+PASS easy: 320 carried on as easier
+PASS easy: 320 easier loss offers "Replay wave 12,Start over,Normal run"
+You held until wave 12 of an easier run. Most went to moths, which fly over ridges.
+PASS easy: 320 easier loss fits, nothing overlaps [["The house is dark",51,268,269,305,false],["You held until wave 12 of an easier run. Most went to moths, which fly over ridges.",28,313,292,373,false],["Replay wave 12",85,383,235,433,false],["Start over",39,444,153,494,false],["Normal run",164,444,281,494,false],["Normal run: creatures have their full health.",28,508,292,545,false]]
+PASS easy: 320 no normal best from an easier run [null,null,null]
+PASS easy: 320 replay stays easier
+PASS easy: 320 easier win keeps its own record [null,null,6]
+PASS easy: 320 easier win fits, nothing overlaps [["You held till morning",37,268,283,305,false],["That was an easier run. 303 of them are part of the hill now. 6 windows still lit. Can you hold all ten?",28,313,292,373,false],["Keep going",46,383,161,433,false],["New field",172,383,274,433,false],["Normal run",101,444,219,494,false],["Normal run: creatures have their full health.",28,508,292,545,false]]
+Keep going,New field,Normal run | That was an easier run. 303 of them are part of the hill now. 6 windows still lit. Can you hold all ten?
+PASS easy: 320 Normal run is normal "Wave 1 of 15"
+PASS easy: 320 full health there 1
+PASS easy: 320 normal win keeps its own record [15,4,6]
+PASS easy: 320 does not compare with the easier one "0 of them are part of the hill now. 4 windows still lit. Can you hold all ten?"
+PASS easy: 320 New field stays normal
+PASS easy: 320 normal loss offers "Try again,Easier run"
+PASS easy: 320 normal loss fits, nothing overlaps [["The house is dark",51,329,269,366,false],["You held until wave 1. Your Bow never fired: nobody walked into its ring.",28,374,292,434,false],["Try again",48,444,150,494,false],["Easier run",161,444,272,494,false],["Easier run: creatures have 35% less health.",28,508,292,545,false]]
+PASS easy: 320 Easier run from a loss
+part easy exit 0
