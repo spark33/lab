@@ -1,0 +1,6 @@
+part7 ms 19769 {"st":"play","calls":72,"tris":48474,"clash":false}
+empty7 ms 21539 {"st":"play","calls":65,"tris":47308,"clash":false}
+wrong7 ms 24051 {"st":"play","calls":76,"tris":91098,"clash":false}
+won7 ms 24024 {"st":"won","calls":68,"tris":97866,"clash":false}
+won8 ms 27374 {"st":"won","calls":76,"tris":87266,"clash":false}
+shelf9 ms 68552 {"st":"shelf","calls":75,"tris":33518,"clash":false}
