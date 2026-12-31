@@ -1,0 +1,3 @@
+daisy 4867 ms
+bud 4340 ms
+hand 5270 ms
