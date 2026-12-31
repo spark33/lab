@@ -1,0 +1,65 @@
+<!doctype html><meta charset=utf-8><body style="margin:0"><script>
+// Moulded-plastic shapes for the icon and the store pictures, traced per pixel (signed distances): daisy, bud, hand. draw(shape, size, view) gives a see-through canvas.
+const FS = `#version 300 es
+precision highp float; out vec4 O; uniform vec2 uR; uniform vec4 uV; uniform int uS; uniform vec2 uJ; uniform vec3 uTone;
+const vec3 INK=vec3(.165,.09,.30);
+float smin(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
+float smax(float a,float b,float k){ return -smin(-a,-b,k); }
+float ell(vec3 p,vec3 r){ float k0=length(p/r),k1=length(p/(r*r)); return k0*(k0-1.)/k1; }
+float cap(vec3 p,vec3 a,vec3 b,float r){ vec3 q=p-a,d=b-a; return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.))-r; }
+float cone(vec3 p,float r1,float r2,float h){ float b=(r1-r2)/h,a=sqrt(1.-b*b); vec2 q=vec2(length(p.xz),p.y); float k=dot(q,vec2(-b,a)); if(k<0.)return length(q)-r1; if(k>a*h)return length(q-vec2(0.,h))-r2; return dot(q,vec2(a,b))-r1; }
+float box(vec3 p,vec3 b,float r){ vec3 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r; }
+mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,s,-s,c); }
+vec2 U(vec2 a,vec2 b){ return a.x<b.x?a:b; }
+// what a point is made of: 1 pink petal, 2 yellow face, 3 pink bud, 4 leaf, 5 skin, 6 white cuff, 7 sleeve, 8 eye, 9 mouth
+vec2 eyes(vec3 p,vec3 c,float w,vec3 r){ vec3 q=vec3(abs(p.x)-w,p.y-c.y,p.z-c.z); q.xz=rot(-.22)*q.xz; return vec2(ell(q,r),8.); }
+vec2 mouth(vec3 p,float R,float y,float z,float t,float sp){ vec2 q=p.xy-vec2(0.,y); float a=atan(q.x,-q.y); a=clamp(a,-sp,sp); vec2 e=vec2(sin(a),-cos(a))*R; return vec2(length(vec3(q-e,p.z-z+abs(e.x)*abs(e.x)*.9))-t,9.); }
+vec2 map(vec3 p){ vec2 d=vec2(9.,0.);
+ if(uS==0){ // the daisy: eight fat petals, a round face
+  float a=atan(p.x,p.y),k=floor(a/.785398+.5); for(float i=-1.;i<=1.;i++){ float n=k+i,b=n*.785398; vec3 q=p; q.xy=rot(b)*q.xy; q.y-=.70; q.z-=mod(n,2.)<.5?-.02:-.10; q.yz=rot(-.16)*q.yz; float e=ell(q,vec3(.285+.05*q.y,.375,.20)); d=U(d,vec2(e*.9,1.)); }
+  vec2 f=vec2(ell(p-vec3(0.,0.,.10),vec3(.56,.54,.36)),2.); d=U(d,f);
+  d=U(d,eyes(p,vec3(0.,.06,.405),.20,vec3(.092,.135,.06))); d=U(d,mouth(p,.125,-.105,.452,.027,1.15)); }
+ if(uS==1){ // the bud: a drop with three wrapped petals, two leaves
+  vec3 q=p-vec3(0.,-.14,0.); float b=cone(q,.60,.05,1.02); b=smin(b,ell(q-vec3(0.,.28,0.),vec3(.50,.52,.5)),.18);
+  d=vec2(b*.9,3.);
+  for(float s=-1.;s<=1.;s+=2.){ vec3 l=p-vec3(s*.60,-.56,.16); l.xy=rot(s*1.02)*l.xy; l.xz=rot(-s*.25)*l.xz; float w=.27*(1.-.42*smoothstep(-.1,.5,l.y)); float e=ell(l,vec3(w,.50,.15)); e+=.02*exp(-pow(l.x/.03,2.))*smoothstep(.45,.1,abs(l.y)); d=U(d,vec2(e*.8,4.)); }
+  d=U(d,eyes(p,vec3(0.,-.10,.585),.225,vec3(.10,.148,.06))); d=U(d,mouth(p,.13,-.275,.612,.028,1.15)); }
+ if(uS==2){ // a hand from the front, the fingertip at 0,0
+  float r=.155; float h=cap(p,vec3(0.,-.15,.10),vec3(.03,-1.05,0.),r); h=smin(h,box(p-vec3(.40,-1.28,-.02),vec3(.50,.40,.20),.19),.14);
+  float t=cap(p,vec3(-.02,-1.38,.08),vec3(-.30,-1.02,.14),.145); h=smin(h,t,.12);
+  float f=cap(p,vec3(.315,-.84,.10),vec3(.32,-1.06,.17),.150); f=min(f,cap(p,vec3(.595,-.87,.08),vec3(.59,-1.08,.15),.143)); f=min(f,cap(p,vec3(.845,-.95,.05),vec3(.83,-1.12,.11),.125)); h=smin(h,f,.045); d=vec2(h,5.);
+  d=U(d,vec2(box(p-vec3(.42,-1.76,-.02),vec3(.56,.135,.30),.13),6.)); d=U(d,vec2(box(p-vec3(.42,-3.4,-.06),vec3(.47,1.62,.24),.2),7.)); }
+ return d; }
+vec3 nor(vec3 p){ vec2 e=vec2(.0012,-.0012); return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x); }
+float shade(vec3 p,vec3 l){ float r=1.,t=.03; for(int i=0;i<34;i++){ float h=map(p+l*t).x; r=min(r,3.6*h/t); t+=clamp(h,.012,.09); if(r<.002||t>1.6)break; } r=clamp(r,0.,1.); return r*r*(3.-2.*r); }
+float ao(vec3 p,vec3 n){ float o=0.,s=1.; for(int i=1;i<=5;i++){ float h=.045*float(i); o+=(h-map(p+n*h).x)*s; s*=.75; } return clamp(1.-1.7*o,0.,1.); }
+vec3 ramp(vec3 a,vec3 b,vec3 c,float t){ return t<.5?mix(a,b,smoothstep(0.,.5,t)):mix(b,c,smoothstep(.5,1.,t)); }
+void main(){ vec2 f=(gl_FragCoord.xy+uJ)/uR; vec2 xy=vec2(uV.x,uV.y)+(f-.5)*uV.z*vec2(uR.x/uR.y,1.); vec3 ro=vec3(xy*.86,6.),rd=normalize(vec3(xy*1.0,0.)-ro+vec3(0.)); 
+ float t=4.6; vec2 h; bool hit=false; for(int i=0;i<120;i++){ h=map(ro+rd*t); if(h.x<.0009){hit=true;break;} t+=h.x*.85; if(t>8.)break; } if(!hit){O=vec4(0.);return;}
+ vec3 p=ro+rd*t,n=nor(p),v=-rd,l=normalize(vec3(-.48,.72,.72)); float m=h.y,sh=shade(p+n*.004,l),oc=ao(p,n),df=max(0.,dot(n,l)),up=.5+.5*n.y,fr=pow(1.-max(0.,dot(n,v)),3.);
+ float lit=clamp(.18+.62*df*mix(.55,1.,sh)+.30*up*oc,0.,1.)*mix(.62,1.,oc); vec3 deep,mid,hi; float gl=1.;
+ if(m<1.5){ deep=vec3(.80,.03,.36);mid=vec3(1.,.25,.55);hi=vec3(1.,.55,.76);float r=length(p.xy);mid=mix(vec3(.95,.12,.45),mid,smoothstep(.45,.85,r)); }
+ else if(m<2.5){ deep=vec3(.95,.45,.0);mid=vec3(1.,.76,.08);hi=vec3(1.,.90,.32);float c=length((vec2(abs(p.x),p.y)-vec2(.335,-.12))/vec2(.095,.07));float k=smoothstep(1.,.45,c);mid=mix(mid,vec3(1.,.50,.22),k*.75);hi=mix(hi,vec3(1.,.60,.35),k*.7); }
+ else if(m<3.5){ deep=vec3(.74,.02,.33);mid=vec3(1.,.22,.52);hi=vec3(1.,.50,.72);float c=length((vec2(abs(p.x),p.y)-vec2(.375,-.27))/vec2(.10,.07));mid=mix(mid,vec3(1.,.52,.66),smoothstep(1.,.4,c)*.7); }
+ else if(m<4.5){ deep=vec3(.05,.47,.16);mid=vec3(.28,.76,.18);hi=vec3(.70,.95,.32); }
+ else if(m<5.5){ deep=vec3(.80,.40,.22);mid=vec3(1.,.74,.54);hi=vec3(1.,.88,.74);gl=.45; }
+ else if(m<6.5){ deep=vec3(.66,.66,.90);mid=vec3(.95,.95,1.);hi=vec3(1.);gl=.5; }
+ else if(m<7.5){ deep=uTone*.62;mid=uTone;hi=mix(uTone,vec3(1.),.3);gl=.6; }
+ else if(m<8.5){ deep=INK*.6;mid=INK;hi=INK*1.5;gl=.0; } else { deep=INK*.7;mid=INK;hi=INK*1.1;gl=0.; }
+ vec3 c=ramp(deep,mid,hi,lit);
+ vec3 rf=reflect(rd,n); // one round highlight from a big soft lamp above left, a thin light edge below right
+ float lamp=smoothstep(.90,.965,dot(rf,normalize(vec3(-.50,.70,.62))))*mix(.3,1.,sh); c=mix(c,vec3(1.),lamp*.80*gl);
+ c+=gl*fr*.30*(m<4.5&&m>3.5?vec3(.6,1.,.4):m<2.5&&m>1.5?vec3(1.,.8,.3):vec3(1.,.55,.8))*(.4+.6*up);
+ if(m>7.5&&m<8.5){ // eyes: painted glints, the same at every size
+  float w=uS==0?.196:.222,ey=uS==0?.06:-.10,k=uS==0?1.25:1.37; vec2 q=vec2(p.x-sign(p.x)*w,p.y-ey)/k; c=mix(c,vec3(1.),smoothstep(.034,.027,length(q-vec2(-.020,.044)))); c=mix(c,vec3(.75,.70,1.),smoothstep(.017,.012,length(q-vec2(.022,-.048)))); }
+ O=vec4(c,1.); }`;
+const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }, pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); gl_Position=vec4(p,0.,1.); }')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr); gl.useProgram(pr); const un = (n) => gl.getUniformLocation(pr, n);
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+// w, h: size wanted; view: [x, y, height] of the part of the world that is shown. Traced at twice the size, then halved.
+async function shape(id, w, h, view, tone = '#ff4a8d') { const W = w * 2, H = h * 2; cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); gl.uniform1i(un('uS'), { daisy: 0, bud: 1, hand: 2 }[id]); gl.uniform2f(un('uR'), W, H); gl.uniform4f(un('uV'), ...view, 0); gl.uniform2f(un('uJ'), 0, 0); gl.uniform3f(un('uTone'), ...rgb(tone)); gl.enable(gl.SCISSOR_TEST);
+  for (let y = 0; y < H; y += 128) { for (let x = 0; x < W; x += 256) { gl.scissor(x, y, 256, 128); gl.drawArrays(gl.TRIANGLES, 0, 3); } gl.finish(); await new Promise((r) => setTimeout(r)); }
+  const o = new OffscreenCanvas(w, h), g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(cv, 0, 0, w, h); return o; }
+const url = async (c) => { const b = await c.convertToBlob({ type: 'image/png' }); return new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
+</script>

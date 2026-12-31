@@ -1,0 +1,5 @@
+// node icon.js: out/<shape>.png, see-through; backgrounds and sizes are put together by icon.py
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const JOBS = JSON.parse(process.env.JOBS || '[["daisy",1024,1024,[0,0,2.6]],["bud",1024,1024,[0,0,2.6]],["hand",900,1500,[0.35,-1.4,3.4]]]');
+(async () => { const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', (e) => console.log('ERROR', e)); p.on('console', (m) => console.log(m.text())); await p.goto('file://' + path.join(__dirname, 'shapes.html'));
+  for (const [id, w, h, v, tone, name] of JOBS) { const t = Date.now(), u = await p.evaluate(async ([id, w, h, v, tone]) => url(await shape(id, w, h, v, tone || undefined)), [id, w, h, v, tone]); fs.writeFileSync(`out/${name || id}.png`, Buffer.from(u.split(',')[1], 'base64')); console.log(name || id, Date.now() - t, 'ms'); } await b.close(); })();
